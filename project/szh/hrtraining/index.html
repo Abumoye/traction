@@ -115,28 +115,7 @@
   .hub-card p { flex-grow: 1; }
   .hub-card .hub-cta { margin-top: 8px; }
   .hub-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-  /* Exam card after the paper has been submitted on this browser */
-  .hub-card.hub-used { background: #ECECEC; color: #8A8A8A; cursor: not-allowed; box-shadow: none; pointer-events: none; }
-  .hub-card.hub-used .icon-badge { filter: grayscale(1); opacity: .55; }
-  .hub-card.hub-used .hub-cta { background: #BDBDBD; border-color: #BDBDBD; color: #fff; box-shadow: none; }
 </style>
-<script>
-  /* exams.tolnigeria.com leaves a small marker (no name, no code) once a paper is submitted on this browser. */
-  (function () {
-    try {
-      if (!/(?:^|;\s*)tol_exam_done=1/.test(document.cookie)) return;
-      var card = document.getElementById('examCard'); if (!card) return;
-      card.classList.add('hub-used');
-      card.removeAttribute('href');
-      card.setAttribute('aria-disabled', 'true');
-      card.setAttribute('tabindex', '-1');
-      var cta = document.getElementById('examCardCta');
-      if (cta) cta.textContent = 'Exam submitted';
-      var p = card.querySelector('p');
-      if (p) p.textContent = 'Your exam paper has been submitted. Your result will be sent to your email after the review.';
-    } catch (e) {}
-  })();
-</script>
 
   </main>
   
