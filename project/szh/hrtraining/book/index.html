@@ -131,7 +131,7 @@
         <div class="bk-error" id="bkLoadError" role="alert" hidden></div>
         <div class="bk-slots" id="bkSlots" role="radiogroup" aria-label="Exam dates" hidden></div>
         <p class="bk-muted" id="bkNone" hidden style="margin-top:12px">No dates are open for booking right now. Please speak to your trainer.</p>
-        <p class="bk-muted" id="bkRule" hidden style="margin:14px 0 0;font-size:14px">Times are Nigerian time (WAT). The exam lasts 2 hours. A date closes for booking 24 hours before it starts.</p>
+        <p class="bk-muted" id="bkRule" hidden style="margin:14px 0 0;font-size:14px">The exam lasts 2 hours. A date closes for booking 24 hours before it starts.</p>
       </div>
 
       <form class="bk-card" id="bkDetails" autocomplete="on" novalidate hidden>
@@ -154,8 +154,8 @@
       <h1 id="bkDoneTitle">Thank you</h1>
       <div class="bk-detail">
         <div><b>Exam date</b><span id="bkDDate"></span></div>
-        <div><b>Starting time</b><span id="bkDTime"></span> (Nigerian time)</div>
-        <div><b>Duration</b>2 hours</div>
+        <div><b>Starting time</b><span id="bkDTime"></span></div>
+        <div><b>Exam Duration</b>2 hours</div>
         <div><b>Email sent to</b><span id="bkDEmail"></span></div>
       </div>
       <p id="bkMailOk">We have emailed you the exam link and your personal access code. If you do not see it within a few minutes, please check your junk or spam folder.</p>
@@ -241,7 +241,7 @@
       var input = document.createElement('input'); input.type = 'radio'; input.name = 'slot'; input.value = s.id; input.disabled = !open;
       var txt = document.createElement('span');
       var b = document.createElement('b'); b.textContent = s.date;
-      var sm = document.createElement('small'); sm.textContent = s.time + ' (Nigerian time)';
+      var sm = document.createElement('small'); sm.textContent = s.time;
       txt.appendChild(b); txt.appendChild(sm);
       var tag = document.createElement('span'); tag.className = 'bk-tag';
       tag.textContent = open ? 'Available' : (s.state === 'booked' ? 'Taken' : 'Closed');
@@ -257,7 +257,7 @@
   function choose(s) {
     chosen = s;
     Array.prototype.forEach.call($('bkSlots').children, function (l) { l.classList.toggle('bk-on', l.querySelector('input').value === String(s.id)); });
-    $('bkChosen').textContent = 'Selected: ' + s.date + ' at ' + s.time + ' (Nigerian time)';
+    $('bkChosen').textContent = 'Selected: ' + s.date + ' at ' + s.time;
     $('bkDetails').hidden = false; showErr($('bkError'), '');
     $('bkDetails').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
