@@ -1,8 +1,8 @@
 {
   "_route": {
     "template": "flex.html",
-    "output": "brands/properties/houses-for-sale/index.html",
-    "url": "/brands/properties/houses-for-sale/"
+    "output": "real-estate/houses-for-sale/index.html",
+    "url": "/real-estate/houses-for-sale/"
   },
   "brand": "properties",
   "meta": {
@@ -16,7 +16,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "Traction Properties and Managers",
-      "url": "https://tolnigeria.com/brands/properties/"
+      "url": "https://tolnigeria.com/real-estate/"
     },
     {
       "@context": "https://schema.org",
@@ -32,13 +32,13 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Traction Properties",
-          "item": "https://tolnigeria.com/brands/properties/"
+          "item": "https://tolnigeria.com/real-estate/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Houses For Sale in Abuja",
-          "item": "https://tolnigeria.com/brands/properties/houses-for-sale/"
+          "item": "https://tolnigeria.com/real-estate/houses-for-sale/"
         }
       ]
     },
@@ -47,13 +47,13 @@
       "@type": "Service",
       "name": "Houses For Sale in Abuja",
       "description": "Traction Properties and Managers helps buyers find verified houses for sale across Abuja, with clear title documentation and full acquisition support.",
-      "url": "https://tolnigeria.com/brands/properties/houses-for-sale/",
+      "url": "https://tolnigeria.com/real-estate/houses-for-sale/",
       "serviceType": "Residential Property Sale",
       "areaServed": "Abuja, Nigeria",
       "provider": {
         "@type": "RealEstateAgent",
         "name": "Traction Properties and Managers",
-        "url": "https://tolnigeria.com/brands/properties/"
+        "url": "https://tolnigeria.com/real-estate/"
       },
       "image": "https://tolnigeria.com/images/og/og-traction-properties.jpg"
     }
@@ -112,31 +112,39 @@
       "entries": [
         {
           "title": "Luxury 4-Bedroom Semi-Detached",
+          "property_id": "S-102AB",
+          "product_type": "4 Bedroom Semi-Detached",
           "location": "Kado, Abuja",
           "bedrooms": "4 Bedroom",
           "house_type": "",
           "road_access": "",
           "description": "Land size: xx0 SQM.",
           "price": "₦ 380,000,000",
+          "price_value": 380000000,
+          "price_currency": "NGN",
           "images": [
             "/images/property-sale1.jpeg"
           ],
           "cta": "Enquire About This Home",
-          "popup": "luxury 4-bedroom semi-detached for sale in Kado, Abuja"
+          "popup": "luxury 4-bedroom semi-detached for sale in Kado, Abuja (ID: S-102AB)"
         },
         {
           "title": "Premium 4-Bedroom Terrace Duplex",
+          "property_id": "S-103AB",
+          "product_type": "4 Bedroom Duplex",
           "location": "Mabushi, Abuja",
           "bedrooms": "4 Bedroom",
           "house_type": "Duplex",
           "road_access": "",
           "description": "Land size: xx0 SQM.",
           "price": "₦ 350,000,000",
+          "price_value": 350000000,
+          "price_currency": "NGN",
           "images": [
             "/images/property-sale2.jpeg"
           ],
           "cta": "Enquire About This Home",
-          "popup": "premium 4-bedroom terrace duplex for sale in Mabushi, Abuja"
+          "popup": "premium 4-bedroom terrace duplex for sale in Mabushi, Abuja (ID: S-103AB)"
         }
       ]
     },
@@ -176,6 +184,7 @@
   "lead_popup": {
     "title": "Enquire About A Property",
     "sub": "Leave your details and a property consultant from our team will reach out.",
-    "button": "Submit Enquiry"
+    "button": "Submit Enquiry",
+    "product_page": "House for sale"
   }
 }

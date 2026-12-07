@@ -1,5 +1,5 @@
 {% if lead_popup %}
-<dialog id="leadPopupModal" class="resource-modal training-form-modal" aria-labelledby="leadPopupTitle">
+<dialog id="leadPopupModal" class="resource-modal training-form-modal" aria-labelledby="leadPopupTitle"{% if lead_popup.product_page %} data-lead-sheet="real-estate" data-product-page="{{ lead_popup.product_page }}"{% endif %}>
   <form id="leadPopupForm" class="resource-modal-form" novalidate>
     <button type="button" class="resource-modal-close" data-close-dialog aria-label="Close">&times;</button>
     <h3 id="leadPopupTitle">{{ lead_popup.title | default('Request A Free Consultation') }}</h3>
@@ -8,7 +8,9 @@
     <div style="display:grid;gap:14px;">
       <input name="name" type="text" placeholder="Full Name" aria-label="Full Name" autocomplete="name" required style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline);font-family:var(--font);">
       <input name="phone" type="tel" placeholder="Phone Number" aria-label="Phone Number" autocomplete="tel" required style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline);font-family:var(--font);">
+{% if not lead_popup.product_page %}
       <input name="companyName" type="text" placeholder="Company Name" aria-label="Company Name" autocomplete="organization" required style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline);font-family:var(--font);">
+      {% endif %}
       <input name="email" type="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email" required style="padding:14px 16px;border-radius:12px;border:1px solid var(--hairline);font-family:var(--font);">
       <button type="submit" class="btn btn-primary" id="leadPopupSubmit" style="width:100%;justify-content:center;">{{ lead_popup.button | default('Submit & Request Consultation') }}</button>
       <p id="leadPopupStatus" style="text-align:center;font-size:13.5px;margin:0;" aria-live="polite"></p>
