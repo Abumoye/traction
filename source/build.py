@@ -54,6 +54,7 @@ BREADCRUMB_SECTIONS = {
     "articles": ("Articles", "/articles/"),
     "services": ("Our Services", "/"),
     "partnerships": ("Partnerships", "/partnerships/"),
+    "real-estate": ("Real Estate", "/real-estate/"),
 }
 
 MINOR_WORDS = {"a", "an", "the", "in", "of", "for", "and", "to", "on", "at", "&"}
@@ -274,17 +275,21 @@ def build_realestate_listing_schema(data, route):
                 "mainEntity": accommodation,
                 "offers": {
                     "@type": "Offer",
-                    "businessFunction": "http://purl.org/goodrelations/v1#LeaseOut",
+                    # A listing with a price_period (e.g. "year") is a rental;
+                    # one without is a one-off sale price.
+                    "businessFunction": "http://purl.org/goodrelations/v1#" + ("LeaseOut" if e.get("price_period") else "Sell"),
                     "price": e["price_value"],
                     "priceCurrency": e.get("price_currency", "NGN"),
-                    "priceSpecification": {
-                        "@type": "UnitPriceSpecification",
-                        "price": e["price_value"],
-                        "priceCurrency": e.get("price_currency", "NGN"),
-                        "unitText": e.get("price_period", "year"),
-                    },
+                    "url": SITE_URL + route["url"] + "?enquire=" + e["property_id"],
                 },
             }
+            if e.get("price_period"):
+                listing["offers"]["priceSpecification"] = {
+                    "@type": "UnitPriceSpecification",
+                    "price": e["price_value"],
+                    "priceCurrency": e.get("price_currency", "NGN"),
+                    "unitText": e["price_period"],
+                }
 
             # Any additional listing fees (agency/legal, caution/security
             # deposit, etc.) authored on the entry as e.g.
@@ -777,7 +782,7 @@ SEARCH_KEYWORDS = {
     "/services/corporate-restructuring/": "restructuring restructure turnaround reorganization organogram merger",
     "/services/business-advisory/": "advisory consulting consultant strategy business growth",
     "/services/recruitment/": "recruitment recruiting recruiter hire hiring talent staffing placement ath recruiters abuja talent hub",
-    "/brands/properties/": "real estate property properties land house houses rent buy sale estate",
+    "/real-estate/": "real estate property properties land house houses rent buy sale estate",
 }
 
 SEARCH_TITLE_SUFFIX = re.compile(r"\s*[|–—-]\s*Traction Outsourcing(?: Limited)?\s*$", re.I)
@@ -861,6 +866,8 @@ def _search_type(url):
         return "Job"
     if url.startswith("/brands/"):
         return "Brand"
+    if url.startswith("/real-estate/"):
+        return "Real Estate"
     if url.startswith("/partnerships"):
         return "Partnership"
     if url.startswith("/resources"):

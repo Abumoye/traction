@@ -112,11 +112,12 @@
             <p style="font-size:14.5px;color:var(--ink-faint);margin:0;">{{ e.label }}</p>
           </div>
           {% else %}
-          <div class="card reveal">
+          <div class="card reveal"{% if e.property_id %} data-property-id="{{ e.property_id }}" id="{{ e.property_id }}"{% endif %}>
             {% if e.icon %}<div class="icon-badge"><i class="fas {{ e.icon }}"></i></div>{% endif %}
+            {% if e.property_id %}<span class="property-id-badge property-id-badge-inline">ID: {{ e.property_id }}</span>{% endif %}
             <h3>{{ e.title }}</h3>
             <p>{{ e.text }}</p>
-            {% if e.popup %}<a href="#request-consultation" class="link-arrow" data-open-lead-popup data-popup-subject="{{ e.popup if e.popup is string else '' }}">{{ e.cta }} <i class="fas fa-arrow-right"></i></a>{% elif e.cta %}<a href="{{ e.href }}" class="link-arrow">{{ e.cta }} <i class="fas fa-arrow-right"></i></a>{% endif %}
+            {% if e.popup %}<a href="#request-consultation" class="link-arrow" data-open-lead-popup data-popup-subject="{{ e.popup if e.popup is string else '' }}"{% if e.property_id %} data-product-code="{{ e.property_id }}" data-product-type="{{ e.product_type | default('') }}" data-product-name="{{ e.title }}"{% endif %}>{{ e.cta }} <i class="fas fa-arrow-right"></i></a>{% elif e.cta %}<a href="{{ e.href }}" class="link-arrow">{{ e.cta }} <i class="fas fa-arrow-right"></i></a>{% endif %}
           </div>
           {% endif %}
         {% endfor %}
@@ -201,7 +202,7 @@
              data-bedrooms="{{ e.bedrooms | default('') }}"
              data-house-type="{{ e.house_type | default('') }}"
              data-road-access="{{ e.road_access | default('') }}"
-             data-property-id="{{ e.property_id | default('') }}">
+             data-property-id="{{ e.property_id | default('') }}"{% if e.property_id %} id="{{ e.property_id }}"{% endif %}>
           <div class="property-carousel" data-carousel>
             {% if e.images %}
               {% for img in e.images %}
@@ -241,7 +242,7 @@
             {% elif e.price %}
             <p class="property-price">{{ e.price }}</p>
             {% endif %}
-            {% if e.popup %}<a href="#request-consultation" class="btn btn-primary" data-open-lead-popup data-popup-subject="{{ e.popup if e.popup is string else '' }}">{{ e.cta | default('Enquire About This Home') }}</a>{% elif e.href %}<a href="{{ e.href }}" class="btn btn-primary" target="_blank" rel="noopener">{{ e.cta | default('Enquire About This Home') }}</a>{% endif %}
+            {% if e.popup %}<a href="#request-consultation" class="btn btn-primary" data-open-lead-popup data-popup-subject="{{ e.popup if e.popup is string else '' }}" data-product-code="{{ e.property_id | default('') }}" data-product-type="{{ e.product_type | default('') }}" data-product-name="{{ e.title }}{% if e.location %}, {{ e.location }}{% endif %}">{{ e.cta | default('Enquire About This Home') }}</a>{% elif e.href %}<a href="{{ e.href }}" class="btn btn-primary" target="_blank" rel="noopener">{{ e.cta | default('Enquire About This Home') }}</a>{% endif %}
           </div>
         </div>
         {% endfor %}

@@ -1,8 +1,8 @@
 {
   "_route": {
     "template": "flex.html",
-    "output": "brands/properties/index.html",
-    "url": "/brands/properties/"
+    "output": "real-estate/index.html",
+    "url": "/real-estate/"
   },
   "brand": "properties",
   "meta": {
@@ -32,7 +32,7 @@
           "@type": "ListItem",
           "position": 3,
           "name": "Traction Properties",
-          "item": "https://tolnigeria.com/brands/properties/"
+          "item": "https://tolnigeria.com/real-estate/"
         }
       ]
     },
@@ -42,7 +42,7 @@
       "name": "Traction Properties and Managers",
       "alternateName": "Traction Properties",
       "description": "Traction Properties and Managers is a premium property management and real estate brokerage firm based in Abuja, Nigeria, offering property management, commercial brokerage, and real estate advisory services, including properties for sale and rent, tenant management, and facility management.",
-      "url": "https://tolnigeria.com/brands/properties/",
+      "url": "https://tolnigeria.com/real-estate/",
       "telephone": "+234-805-203-3145",
       "email": "properties@tolnigeria.com",
       "address": {
@@ -88,21 +88,21 @@
           "title": "Houses For Rent",
           "text": "Rent your next home directly from us. No middleman.",
           "cta": "Learn More",
-          "href": "/brands/properties/for-rent/"
+          "href": "/real-estate/for-rent/"
         },
         {
           "icon": "fa-home",
           "title": "Houses For Sale",
           "text": "Buy your next home. Experience our stress-free sales process.",
           "cta": "Learn More",
-          "href": "/brands/properties/houses-for-sale/"
+          "href": "/real-estate/houses-for-sale/"
         },
         {
           "icon": "fa-map-marked-alt",
           "title": "Estate Lands",
           "text": "Buy lands to build, invest, or for landbanking.",
           "cta": "Learn More",
-          "href": "/brands/properties/estate-lands/"
+          "href": "/real-estate/estate-lands/"
         }
       ]
     },
@@ -178,6 +178,7 @@
   "lead_popup": {
     "title": "Speak With A Property Manager",
     "sub": "Leave your details and a property manager from our team will reach out.",
-    "button": "Submit"
+    "button": "Submit",
+    "product_page": "Real estate overview"
   }
 }

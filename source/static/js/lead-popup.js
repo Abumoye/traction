@@ -18,9 +18,23 @@
    system can match the booking to the email and the person. The email details
    are kept for the visit (sessionStorage), so a booking made later on the same
    visit is still credited to the email.
+
+   REAL ESTATE (/real-estate/ pages): the page JSON's lead_popup has a
+   "product_page" (House for rent, House for sale, Land for sale), so the
+   dialog carries data-lead-sheet="real-estate". Those enquiries go to the
+   separate "Traction Properties Leads" sheet (REAL_ESTATE_SCRIPT_URL) with
+   five extra fields: section (the part of the page the button was in),
+   productPage, productType, productCode (short code, e.g. R-100AB) and
+   productName. Company Name is not asked for on those pages.
+   Enquiry links: /real-estate/<page>/?enquire=<short code> opens the form
+   for that listing straight away (used in llms.txt and listing schema so
+   AI assistants can send people to the right form).
    ========================================================= */
 (function () {
     var LEAD_FORM_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyeu2T0WE1M-4d2erYY9IUazEKTsWPmuG9cnIYK61PQkdfY8OqvvOTubLFcFJRfdL5iVw/exec";
+    // Traction Properties Leads sheet (see docs/real-estate-lead-handler.gs).
+    // While empty, real estate enquiries fall back to the main Leads sheet.
+    var REAL_ESTATE_SCRIPT_URL = "";
 
     function $(id) { return document.getElementById(id); }
     var modal = $('leadPopupModal');
@@ -33,6 +47,33 @@
     var defaultBtnText = submitBtn.innerText;
     var subjectEl = $('leadPopupSubject');
     var subject = '';   // what the visitor is enquiring about (a property, plot or plan), if the button says
+    var isRealEstate = modal.getAttribute('data-lead-sheet') === 'real-estate';
+    var productPage = modal.getAttribute('data-product-page') || '';
+    var product = { code: '', type: '', name: '', section: '' };
+
+    // The part of the page the button sits in: its section heading, or Hero / Menu / Footer.
+    function sectionOf(el) {
+        var marked = el.closest('[data-lead-section]');
+        if (marked) return marked.getAttribute('data-lead-section');
+        if (el.closest('.hero, .page-hero')) return 'Hero';
+        if (el.closest('.final-cta, .cta-band')) return 'Final call to action';
+        if (el.closest('header, nav')) return 'Menu';
+        if (el.closest('footer')) return 'Footer';
+        var sec = el.closest('section');
+        if (!sec) return 'Page';
+        var h = sec.querySelector('h1, h2');
+        var t = h ? h.innerHTML.replace(/<br\s*\/?>/gi, ' - ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim() : '';
+        return (t || sec.id || 'Page').slice(0, 120);
+    }
+    function readProduct(opener) {
+        var card = opener.closest('[data-property-id]');
+        return {
+            code: opener.getAttribute('data-product-code') || (card ? card.getAttribute('data-property-id') : '') || '',
+            type: opener.getAttribute('data-product-type') || '',
+            name: opener.getAttribute('data-product-name') || '',
+            section: sectionOf(opener)
+        };
+    }
 
     // ---- Email campaign reference ----
     var EMAIL_KEY = 'toEmailRef';
@@ -84,6 +125,7 @@
         if (!opener) return;
         e.preventDefault();
         subject = (opener.getAttribute('data-popup-subject') || '').trim();
+        product = readProduct(opener);
         openPopup();
     });
 
@@ -91,6 +133,20 @@
     // then remove book=1 from the address bar so a refresh does not reopen it.
     try {
         var params = new URLSearchParams(window.location.search);
+        var enquire = (params.get('enquire') || '').trim().toUpperCase();
+        var target = enquire && /^[A-Z]-?\d{3}[A-Z]{2}$/.test(enquire) ? document.querySelector('[data-open-lead-popup][data-product-code="' + enquire + '"]') : null;
+        if (target) {
+            subject = (target.getAttribute('data-popup-subject') || '').trim();
+            product = readProduct(target);
+            product.section = 'Enquiry link (' + (params.get('utm_source') || 'direct') + ')';
+            var card = target.closest('[data-property-id]');
+            if (card && card.scrollIntoView) card.scrollIntoView({ block: 'center' });
+            setTimeout(openPopup, 500);
+        } else if (enquire && isRealEstate) {
+            subject = '';
+            product = { code: /^[A-Z]-?\d{3}[A-Z]{2}$/.test(enquire) ? enquire : '', type: '', name: '', section: 'Enquiry link (' + (params.get('utm_source') || 'direct') + ')' };
+            setTimeout(openPopup, 500);
+        }
         if (params.get('book') === '1') {
             subject = '';
             setTimeout(openPopup, 400);
@@ -111,12 +167,21 @@
             sourcePage: window.location.pathname + emailTag() + (subject ? ' | ' + subject : ''),
             name: form.name.value.trim(),
             phone: form.phone.value.trim(),
-            companyName: form.companyName.value.trim(),
+            companyName: form.companyName ? form.companyName.value.trim() : '',
             email: form.email.value.trim()
         };
+        if (isRealEstate) {
+            data.formType = 'real-estate';
+            data.section = product.section || 'Page';
+            data.productPage = productPage;
+            data.productType = product.type;
+            data.productCode = product.code;
+            data.productName = product.name || subject;
+            data.pageUrl = window.location.href.split('#')[0];
+        }
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
 
-        if (!(data.name && data.phone && data.companyName && data.email)) {
+        if (!(data.name && data.phone && (data.companyName || !form.companyName) && data.email)) {
             statusEl.textContent = 'Please fill in every field before submitting.';
             statusEl.style.color = '#c0392b';
             return;
@@ -131,7 +196,7 @@
         submitBtn.innerText = 'Submitting...';
         statusEl.textContent = '';
 
-        fetch(LEAD_FORM_SCRIPT_URL, {
+        fetch((isRealEstate && REAL_ESTATE_SCRIPT_URL) || LEAD_FORM_SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
