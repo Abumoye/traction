@@ -41,7 +41,7 @@ column shows "Enquiry link (whatsapp)".
 The code is `docs/real-estate-lead-handler.gs`, in the sheet under
 Extensions -> Apps Script, deployed as a web app (Execute as: Me, Who has
 access: Anyone). Its /exec URL is `REAL_ESTATE_SCRIPT_URL` in
-`source/static/js/lead-popup.js`. While that is empty, real estate
+`source/static/js/lead-popup.js` (Apps Script project "Traction Properties Lead Handler", owned by tractionoutsourcing@gmail.com). While that is empty, real estate
 enquiries go to the main Traction Outsourcing Leads sheet instead.
 After editing the script, deploy a **new version** (Deploy -> Manage
 deployments -> pencil -> New version), or the site keeps the old code.
