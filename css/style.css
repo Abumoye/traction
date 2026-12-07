@@ -353,6 +353,13 @@ p { margin: 0 0 16px; color: var(--ink-soft); }
   background: rgba(29,29,31,0.78); color: var(--white); font-size: 11px; font-weight: 700;
   letter-spacing: 0.4px; padding: 5px 10px; border-radius: var(--r-pill);
 }
+/* Short code on cards without a photo (e.g. estate land plots): sits in the
+   card flow, in the brand colour, instead of floating over an image. */
+.property-id-badge-inline {
+  position: static; display: inline-block; margin-bottom: 12px;
+  background: var(--orange-soft); color: var(--orange);
+}
+.card[data-property-id], .property-card[data-property-id] { scroll-margin-top: 110px; }
 .property-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12.5px; color: var(--ink-faint); margin-bottom: 14px !important; }
 .property-meta span { display: inline-flex; align-items: center; gap: 5px; }
 .property-meta span:not(:first-child)::before { content: "|"; font-weight: 800; color: rgba(29,29,31,0.3); margin-right: 8px; }
