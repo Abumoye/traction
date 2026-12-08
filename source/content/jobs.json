@@ -2,6 +2,84 @@
   "_comment": "Single source of truth for open roles. build.py turns each OPEN job into JobPosting structured data on its page, an ItemList on /apply/, and the /jobs.json + /jobs.xml feeds. Jobs have no expiry date: a role stays open until you set its status to \"closed\" (it then disappears from all of them and its card is greyed out). Keep every fact here identical to what is visible on the job page. \"remote\": true marks a fully remote role.",
   "jobs": [
     {
+      "id": "mining-internship",
+      "status": "open",
+      "title": "Mining Internship",
+      "url": "/apply/mining-internship/",
+      "locality": "Bauchi",
+      "region": "Bauchi",
+      "locations": [
+        {
+          "locality": "Bauchi",
+          "region": "Bauchi"
+        },
+        {
+          "locality": "Jos",
+          "region": "Plateau"
+        },
+        {
+          "locality": "Nasarawa",
+          "region": "Nasarawa"
+        }
+      ],
+      "locationLabel": "Bauchi, Jos and Nasarawa",
+      "datePosted": "2026-12-08",
+      "employmentType": "INTERN",
+      "industry": "Mining",
+      "summary": "Paid mining internship in Bauchi, Jos and Nasarawa. Learn practical mining operations on site for 6 to 12 months while being paid. You get a monthly allowance, free transportation and free accommodation. No experience needed.",
+      "responsibilities": [
+        "Learn practical mining operations on site, over 6 to 12 months.",
+        "Work alongside experienced people and be trained from the start.",
+        "Support the site team with day-to-day tasks as you learn.",
+        "No experience is needed: you will be trained."
+      ],
+      "qualifications": [
+        "Aged 18 or above",
+        "Willing to live and work at a mining site in Bauchi, Jos or Nasarawa",
+        "No previous experience needed",
+        "Good communication skills and a willingness to learn"
+      ],
+      "benefits": [
+        "Monthly allowance.",
+        "Free transportation.",
+        "Free accommodation."
+      ]
+    },
+    {
+      "id": "personal-driver",
+      "status": "open",
+      "title": "Personal Driver",
+      "url": "/apply/personal-driver/",
+      "locality": "Kado Estate",
+      "region": "FCT",
+      "datePosted": "2026-12-08",
+      "employmentType": "FULL_TIME",
+      "industry": "Domestic Services",
+      "salary": {
+        "value": 120000,
+        "currency": "NGN",
+        "unit": "MONTH"
+      },
+      "summary": "We are hiring a Personal Driver in Kado Estate, Abuja. The role pays ₦120,000 a month (negotiable), Monday to Saturday. Accommodation is not provided.",
+      "responsibilities": [
+        "Drive your employer and their family safely to where they need to go, on time.",
+        "Keep the car clean, fuelled and in good working order, and report any fault early.",
+        "Know your routes around Abuja and plan journeys to avoid delays.",
+        "Run errands when asked."
+      ],
+      "qualifications": [
+        "Experience as a driver",
+        "A valid driver's license",
+        "Safe, careful and punctual",
+        "Honest, well presented and able to work with little to no supervision",
+        "Able to work Monday to Saturday at Kado Estate, Abuja (accommodation is not provided)"
+      ],
+      "benefits": [
+        "₦120,000 monthly salary (negotiable).",
+        "Monday to Saturday schedule."
+      ]
+    },
+    {
       "id": "field-sales-officer",
       "status": "open",
       "title": "Field Sales Officer",

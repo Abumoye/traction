@@ -40,6 +40,26 @@
       "type": "job-cards",
       "jobs": [
         {
+          "title": "Mining Internship",
+          "location": "Bauchi, Jos and Nasarawa",
+          "salary": "Paid internship, 6 to 12 months",
+          "href": "/apply/mining-internship/",
+          "active": true,
+          "icon": "fa-hard-hat",
+          "image": "/images/jobs/mining-internship.jpg",
+          "image_alt": "Smiling man in a yellow hard hat with a headlamp and an orange safety vest beside the Traction Outsourcing logo and an Apply Now button, for the Mining Internship"
+        },
+        {
+          "title": "Personal Driver",
+          "location": "Kado Estate, Abuja",
+          "salary": "₦120,000/month (negotiable)",
+          "href": "/apply/personal-driver/",
+          "active": true,
+          "icon": "fa-car",
+          "image": "/images/jobs/personal-driver.jpg",
+          "image_alt": "Smiling bearded man in a denim shirt behind the wheel of a car beside the Traction Outsourcing logo and an Apply Now button, for the Personal Driver job"
+        },
+        {
           "title": "Field Sales Officer",
           "location": "Abuja",
           "salary": "₦100,000/month + commission",
