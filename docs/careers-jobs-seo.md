@@ -41,3 +41,7 @@ Each role card on `/apply/` (the `job-cards` section of `source/content/pages/ap
 ### Share image (WhatsApp / Facebook)
 
 Each job page uses the same 1200 x 630 image as its card: `meta.image` = `/images/jobs/<job-id>.jpg`, `meta.image_height` = 630, `meta.image_alt` describing the picture. Do this for every new role (card `image` and the job page `meta.image` point at the same file). Social apps cache by URL, so after replacing a picture use a new file name or re-scrape with the Facebook Sharing Debugger.
+
+## Office address on job postings
+
+Every `JobPosting` carries the head office (26, Algiers Street, Wuse Zone 5, FCT, Abuja, 900285) as the EMPLOYER's address (`hiringOrganization.address`), and `/jobs.json` carries it under `publisher.address`. It is NOT the job's work location: `jobLocation` still comes from each job's own `locality`/`region` (or `locations`) in `jobs.json`. Do not copy the office address into a job's `streetAddress` unless people in that role really work at the office. The address is the `SITE_ADDRESS` constant at the top of `source/build.py`; change it there if the office moves.
