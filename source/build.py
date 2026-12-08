@@ -1083,6 +1083,10 @@ def main():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
 
+    # Number of open roles, shown in the menu as "Careers (N)" on every page
+    # (templates/partials/nav.html). Counted from jobs.json on every build.
+    env.globals["open_job_count"] = len(load_open_jobs())
+
     # ---- Static assets ----
     shutil.copytree(ROOT / "static" / "css", DIST / "css")
     shutil.copytree(ROOT / "static" / "js", DIST / "js")
