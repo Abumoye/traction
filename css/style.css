@@ -1183,3 +1183,77 @@ a.insight-card .body > .tag-pill { align-self: flex-start; }
 
 /* ---------------- Answer box (short, quotable summary at the top of a service page) ---------------- */
 .answer-box { font-size: 18px; font-weight: 500; line-height: 1.6; border-left: 4px solid var(--orange); background: var(--ash, #f5f4f2); padding: 18px 22px; border-radius: 0 14px 14px 0; }
+
+/* ---------------- Homepage service cards (Our Services) ----------------
+   Equal-height cards with the button pinned to the bottom, a stronger lift and
+   darker shadow on hover, and a raised dark "Learn more about ..." button.
+   Scoped to .svc-card so every other card on the site is unchanged. The
+   .reveal.in-view selectors are repeated because the scroll-reveal rule would
+   otherwise cancel the hover lift (same specificity, defined later). */
+.svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
+.svc-card {
+  min-width: 0;
+  container-type: inline-size;
+  display: flex; flex-direction: column;
+  border-color: rgba(29,29,31,0.09);
+  box-shadow: 0 1px 2px rgba(29,29,31,0.06), 0 8px 22px rgba(29,29,31,0.07);
+}
+.svc-card.reveal {
+  transition: opacity 0.7s var(--ease), transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s ease;
+}
+.svc-card.reveal.in-view:hover,
+.svc-card.reveal.in-view:focus-within {
+  transform: translateY(-12px);
+  border-color: rgba(29,29,31,0.16);
+  box-shadow: 0 2px 4px rgba(29,29,31,0.16), 0 18px 32px rgba(29,29,31,0.20), 0 38px 64px rgba(29,29,31,0.26);
+}
+@media (min-width: 641px) { .svc-card h3 { min-height: 2.5em; } }
+.svc-card h3 { line-height: 1.25; }
+.svc-card p { flex: 1 1 auto; margin-bottom: 24px; }
+.svc-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 14px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(180deg, #4a4a50 0%, #2a2a2e 48%, #151517 100%);
+  border: 1px solid #0b0b0c;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.28),
+    inset 0 -3px 0 rgba(0,0,0,0.45),
+    0 2px 0 #050506,
+    0 8px 14px rgba(29,29,31,0.30),
+    0 16px 26px rgba(29,29,31,0.16);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s ease;
+}
+.svc-lbl { overflow: hidden; text-overflow: ellipsis; }
+/* "Learn more about <service>": the full service name when the card is wide enough
+   to keep it on one line, a shorter name (one word) when the card is narrower. */
+.svc-lbl-short { display: none; }
+@container (max-width: 283px) {
+  .svc-lbl-full { display: none; }
+  .svc-lbl-short { display: inline; }
+}
+.svc-btn i { flex: 0 0 auto; font-size: 12px; transition: transform 0.3s var(--ease); }
+.svc-btn:hover, .svc-btn:focus-visible {
+  transform: translateY(-3px);
+  background: linear-gradient(180deg, #5a5a61 0%, #36363b 48%, #1b1b1e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.34),
+    inset 0 -3px 0 rgba(0,0,0,0.5),
+    0 4px 0 #050506,
+    0 14px 22px rgba(29,29,31,0.36),
+    0 26px 36px rgba(29,29,31,0.20);
+}
+.svc-btn:hover i, .svc-btn:focus-visible i { transform: translateX(4px); }
+.svc-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.svc-btn:active {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #1b1b1e 0%, #2a2a2e 100%);
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.55), 0 1px 0 #050506, 0 2px 4px rgba(29,29,31,0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-card.reveal.in-view:hover, .svc-card.reveal.in-view:focus-within, .svc-btn:hover, .svc-btn:focus-visible { transform: none; }
+}
