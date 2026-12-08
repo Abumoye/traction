@@ -58,6 +58,17 @@ sheet used by the other forms on the site. It powers:
   Phone, Email, Can you resume immediately, Do you currently live in Abuja, Years of sales experience, CV upload as
   PDF). formType `apply-field-sales-officer`; entries are saved on their own tab named **Field Sales Officer**.
 
+- `/apply/mining-internship/` — the **Mining Internship (Bauchi, Jos and Nasarawa)** application, 10 questions (Full Name,
+  Gender, Age 18 or above, Phone, Email, Which location do you prefer (Bauchi, Jos or Nasarawa), Your current city and
+  state, Highest qualification (SSCE, OND, HND, Bachelor's degree, Master's degree), Are you willing to live in the
+  site accommodation provided Yes/No, CV upload as PDF, OPTIONAL). formType `apply-mining-internship`; entries are
+  saved on their own tab named **Mining Internship**. If no CV is attached the CV Link cell stays empty.
+- `/apply/personal-driver/` — the **Personal Driver (Kado Estate, Abuja)** application, 9 questions (Full Name, Gender, Age
+  18 or above, Phone, Email, Where do you live in Abuja as an Area Council dropdown, Do you live near Kado Yes/No, Years
+  of driving experience, Do you have a valid driver's license as two tick boxes Yes/No where only one can be ticked).
+  There is NO CV on this form. formType `apply-personal-driver`; entries are saved on their
+  own tab named **Personal Driver**.
+
 Every submission is saved as a row in a Google Sheet, and the uploaded CV
 is saved as a PDF file in a dedicated Google Drive folder, with a link to
 that file placed in the Sheet row. No automated email or WhatsApp message
@@ -174,6 +185,14 @@ function doPost(e) {
 
   if (data.formType === 'apply-field-sales-officer') {
     return handleApplyFieldSalesOfficer(data);
+  }
+
+  if (data.formType === 'apply-mining-internship') {
+    return handleApplyMiningInternship(data);
+  }
+
+  if (data.formType === 'apply-personal-driver') {
+    return handleApplyPersonalDriver(data);
   }
 
   return ContentService.createTextOutput(
@@ -840,6 +859,128 @@ function handleApplyFieldSalesOfficer(data) {
   }
 
   sheet.appendRow([new Date(), FSO_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink]);
+  var row = sheet.getLastRow();
+  sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
+  sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
+
+  return ContentService.createTextOutput(
+    JSON.stringify({ status: 'success' })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ================= MINING INTERNSHIP (BAUCHI, JOS AND NASARAWA) ================= */
+
+// Own tab in this spreadsheet ("Mining Internship"), created automatically with its header row on the
+// first application. The CV is OPTIONAL: when one is attached it must be a real PDF and is saved in the
+// same Drive folder as the other CVs; when there is none the CV Link cell is left empty.
+// Free-text answers are kept as plain text so nothing a visitor types can run as a formula.
+var MI_ROLE = 'Mining Internship';
+var MI_HEADERS = [
+  'Timestamp', 'Role', 'Full Name', 'Gender', 'Age',
+  'Phone Number', 'Email', 'Preferred Location', 'Current City and State',
+  'Highest Qualification', 'Willing to Live at Site Accommodation', 'CV Link'
+];
+
+function getMiningInternshipSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(MI_ROLE);
+  if (!sheet) sheet = ss.insertSheet(MI_ROLE);
+
+  var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, MI_HEADERS.length).getValues()[0] : [];
+  if (current.join('|') !== MI_HEADERS.join('|')) {
+    sheet.getRange(1, 1, 1, MI_HEADERS.length).setValues([MI_HEADERS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    // Phone column is plain text so the leading 0 (e.g. 08052033145) is kept.
+    sheet.getRange(2, 6, sheet.getMaxRows() - 1, 1).setNumberFormat('@');
+  }
+  return sheet;
+}
+
+function handleApplyMiningInternship(data) {
+  var sheet = getMiningInternshipSheet();
+
+  var fullName = (data.fullName || '').toString().trim().slice(0, 120);
+  var gender = (data.gender || '').toString().trim();
+  var age = Number((data.age || '').toString().replace(/\D/g, '')) || '';
+  var phone = (data.phone || '').toString().replace(/\D/g, '');
+  var email = (data.email || '').toString().trim().slice(0, 200);
+  var preferredLocation = (data.preferredLocation || '').toString().trim();
+  var currentLocation = (data.currentLocation || '').toString().trim().slice(0, 120);
+  var qualification = (data.qualification || '').toString().trim();
+  var siteAccommodation = (data.siteAccommodation || '').toString().trim();
+
+  // Never let a typed answer turn into a formula.
+  if (/^[=+\-@]/.test(fullName)) fullName = "'" + fullName;
+  if (/^[=+\-@]/.test(currentLocation)) currentLocation = "'" + currentLocation;
+
+  // CV (optional): PDF only. Anything that is not a real PDF is not saved to Drive, and
+  // the row says so (the website already blocks these; this is the backstop).
+  var cvLink = '';
+  if (data.cvBase64) {
+    try {
+      cvLink = saveCvToDrive(data.cvBase64, data.cvFileName, 'application/pdf', fullName, true);
+    } catch (err) {
+      Logger.log('CV upload failed: ' + err);
+      cvLink = 'Upload failed or not a PDF - contact applicant for CV';
+    }
+  }
+
+  sheet.appendRow([new Date(), MI_ROLE, fullName, gender, age, phone, email, preferredLocation, currentLocation, qualification, siteAccommodation, cvLink]);
+  var row = sheet.getLastRow();
+  sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
+
+  return ContentService.createTextOutput(
+    JSON.stringify({ status: 'success' })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ================= PERSONAL DRIVER (KADO ESTATE, ABUJA) ================= */
+
+// Own tab in this spreadsheet ("Personal Driver"), created automatically with its header row on the
+// first application. There is no CV on this form. "Where do you live in Abuja?" is an Area Council
+// dropdown (Abaji, Abuja Municipal (AMAC), Bwari, Gwagwalada, Kuje, Kwali); "Do you live near Kado?"
+// is Yes/No; years of driving experience is a drop-down answer ("Less than 1 year", "1 to 2 years",
+// ...) saved as text so Sheets never turns it into a date. "Valid driver's license" is two tick boxes
+// on the website (only one can be ticked) and arrives as "Yes" or "No".
+var PD_ROLE = 'Personal Driver';
+var PD_HEADERS = [
+  'Timestamp', 'Role', 'Full Name', 'Gender', 'Age',
+  'Phone Number', 'Email', 'Area Council (LGA)', 'Lives Near Kado',
+  'Years of Driving Experience', 'Valid Driver\'s License'
+];
+
+function getPersonalDriverSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(PD_ROLE);
+  if (!sheet) sheet = ss.insertSheet(PD_ROLE);
+
+  var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, PD_HEADERS.length).getValues()[0] : [];
+  if (current.join('|') !== PD_HEADERS.join('|')) {
+    sheet.getRange(1, 1, 1, PD_HEADERS.length).setValues([PD_HEADERS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    // Phone column is plain text so the leading 0 (e.g. 08052033145) is kept.
+    sheet.getRange(2, 6, sheet.getMaxRows() - 1, 1).setNumberFormat('@');
+  }
+  return sheet;
+}
+
+function handleApplyPersonalDriver(data) {
+  var sheet = getPersonalDriverSheet();
+
+  var fullName = (data.fullName || '').toString().trim().slice(0, 120);
+  var gender = (data.gender || '').toString().trim();
+  var age = Number((data.age || '').toString().replace(/\D/g, '')) || '';
+  var phone = (data.phone || '').toString().replace(/\D/g, '');
+  var email = (data.email || '').toString().trim().slice(0, 200);
+  var areaCouncil = (data.areaCouncil || '').toString().trim();
+  var livesNearKado = (data.livesNearKado || '').toString().trim();
+  var yearsExperience = (data.yearsExperience || '').toString().trim();
+  var validLicense = (data.validLicense || '').toString().trim();   // "Yes" or "No"
+
+  // Never let a typed answer turn into a formula.
+  if (/^[=+\-@]/.test(fullName)) fullName = "'" + fullName;
+
+  sheet.appendRow([new Date(), PD_ROLE, fullName, gender, age, phone, email, areaCouncil, livesNearKado, yearsExperience, validLicense]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
