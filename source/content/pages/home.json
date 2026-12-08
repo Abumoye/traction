@@ -186,43 +186,55 @@
     {
       "icon": "fa-user-check",
       "title": "HR, Recruitment, & Workforce Outsourcing",
-      "text": "Outsource your recruitment, onboarding, and payroll to local experts. We manage statutory compliance including ITF, NSITF, and PenCom so you can scale without the legal liabilities.",
-      "cta": "Explore Outsourcing Options",
+      "text": "Hand recruitment, onboarding and payroll to Nigerian experts. We manage statutory compliance, including ITF, NSITF and PenCom, so you scale without legal liabilities.",
+      "cta": "Learn more about",
+      "cta_name": "HR & Recruitment",
+      "cta_short": "HR",
       "href": "/services/staff-outsourcing/"
     },
     {
       "icon": "fa-plane",
       "title": "Corporate Retreats & Events",
-      "text": "High-end international retreats combining executive strategy sessions with premier travel. Our next retreat: T-ICR 2026 in Kigali, Rwanda, November 22-30.",
-      "cta": "Learn More",
+      "text": "High-end international retreats that combine executive strategy sessions with premier travel, so your leadership team can plan, reset and return with clear priorities.",
+      "cta": "Learn more about",
+      "cta_name": "Corporate Retreats",
+      "cta_short": "Retreats",
       "href": "/services/events/"
     },
     {
       "icon": "fa-chalkboard-user",
       "title": "Corporate and Professional Trainings",
-      "text": "We design and deliver targeted training programmes that close skill gaps, shift workplace culture, and build the internal capacity your business needs to operate without constant senior-level intervention.",
-      "cta": "Learn More",
+      "text": "Targeted training programmes that close skill gaps, shift workplace culture and build the capacity your business needs to run without constant senior-level intervention.",
+      "cta": "Learn more about",
+      "cta_name": "Corporate Training",
+      "cta_short": "Training",
       "href": "/services/employee-training/"
     },
     {
       "icon": "fa-sitemap",
       "title": "Startup Structuring & Governance",
-      "text": "Build your business on a rock-solid foundation. We guide you through compliant CAC registration, co-founder equity agreements, IP protection, and governance frameworks that appeal to investors.",
-      "cta": "Learn More About Startup Setup",
+      "text": "Build on a rock-solid foundation with professionals. Get compliant CAC registration, co-founder equity agreements, IP protection and governance that appeals to investors.",
+      "cta": "Learn more about",
+      "cta_name": "Startup Structuring",
+      "cta_short": "Startups",
       "href": "/services/startup-structuring/"
     },
     {
       "icon": "fa-diagram-project",
       "title": "Operations & Corporate Restructuring",
-      "text": "Stop operational chaos. We analyze your workflows, eliminate redundancies, and design clear organograms so every team member knows exactly who they report to and what they own.",
-      "cta": "Streamline Your Operations",
+      "text": "Stop operational chaos today. We analyze workflows, create appraisal systems, remove redundancies and design organograms so everyone knows who they report to and what they own.",
+      "cta": "Learn more about",
+      "cta_name": "Restructuring",
+      "cta_short": "Restructuring",
       "href": "/services/corporate-restructuring/"
     },
     {
       "icon": "fa-compass",
       "title": "Business Advisory",
-      "text": "Strategic planning, feasibility studies, and negotiation support for entrepreneurs navigating growth, market entry, and critical structural decisions.",
-      "cta": "Learn More",
+      "text": "Practical strategic planning, feasibility studies and negotiation support for entrepreneurs navigating growth, market entry and critical structural business decisions.",
+      "cta": "Learn more about",
+      "cta_name": "Business Advisory",
+      "cta_short": "Advisory",
       "href": "/services/business-advisory/"
     }
   ],
