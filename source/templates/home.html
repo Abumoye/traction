@@ -20,13 +20,13 @@
   <div class="container">
     <h2 class="section-title reveal">Our Services</h2>
     <p class="section-sub reveal">Six ways we build, staff, and structure high-performance businesses across Nigeria.</p>
-    <div class="grid grid-3">
+    <div class="grid grid-3 svc-grid">
       {% for s in services %}
-      <div class="card reveal">
+      <div class="card svc-card reveal">
         <div class="icon-badge"><i class="fas {{ s.icon }}"></i></div>
         <h3>{{ s.title }}</h3>
         <p>{{ s.text }}</p>
-        <a href="{{ s.href }}" class="link-arrow">{{ s.cta }} <i class="fas fa-arrow-right"></i></a>
+        <a href="{{ s.href }}" class="svc-btn" aria-label="{{ s.cta }} {{ s.cta_name }}"><span class="svc-lbl svc-lbl-full">{{ s.cta }} {{ s.cta_name }}</span><span class="svc-lbl svc-lbl-short" aria-hidden="true">{{ s.cta }} {{ s.cta_short }}</span> <i class="fas fa-arrow-right"></i></a>
       </div>
       {% endfor %}
     </div>
