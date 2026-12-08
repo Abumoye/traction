@@ -224,3 +224,7 @@ file `@emailjs/browser@4.4.1` (`dist/email.min.js`, BSD-3-Clause, licence text n
 changed package on a third-party CDN from running code on the site. To upgrade: `npm pack @emailjs/browser@<version>`,
 copy `package/dist/email.min.js` and `package/LICENSE` into `static/js/` under the new version number, update
 the `<script>` line in `flex.html`, delete the old file, and test one real download request.
+
+## "Careers (N)" in the main menu
+
+`templates/partials/nav.html` has a Careers link to `/apply/` after Articles. The number is the count of open roles (`status` open in `content/jobs.json`), set once per build as the template variable `open_job_count` in `main()` of `build.py`; the nightly rebuild keeps it current, and a role set to closed drops out of the count. It appears on every page that uses the main menu. The Traction Properties pages (`nav-properties.html`) have their own short menu and do not show it. With 7 items the menu no longer fits beside the logo below about 1215px, so the hamburger menu now starts at 1220px (`@media (max-width: 1220px)` in `style.css` and the matching number in `static/js/nav.js`; keep the two in step if items are added).

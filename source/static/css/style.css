@@ -222,7 +222,9 @@ p { margin: 0 0 16px; color: var(--ink-soft); }
 .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 10px; }
 .hamburger span { display: block; width: 20px; height: 2px; background: var(--ink); margin: 4px 0; border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
 
-@media (max-width: 900px) {
+/* The menu collapses into the hamburger below 1220px (it has 7 items since
+   "Careers" was added; keep this number in step with nav.js). */
+@media (max-width: 1220px) {
   .nav-links { position: fixed; top: 88px; left: 16px; right: 16px; flex-direction: column; align-items: stretch;
     background: var(--glass-bg-strong); backdrop-filter: blur(24px); border: 1px solid var(--glass-border);
     border-radius: var(--r-lg); padding: 14px; box-shadow: var(--glass-shadow);

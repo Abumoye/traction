@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Mobile dropdown toggles (desktop uses :hover via CSS)
   document.querySelectorAll('.dropdown > button').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
-      if (window.innerWidth > 900) return; // desktop handled by hover
+      if (window.innerWidth > 1220) return; // desktop handled by hover (same breakpoint as style.css)
       e.preventDefault();
       var parent = btn.closest('.dropdown');
       var wasOpen = parent.classList.contains('open');
