@@ -63,10 +63,11 @@ sheet used by the other forms on the site. It powers:
   state, Highest qualification (SSCE, OND, HND, Bachelor's degree, Master's degree), Are you willing to live in the
   site accommodation provided Yes/No, CV upload as PDF, OPTIONAL). formType `apply-mining-internship`; entries are
   saved on their own tab named **Mining Internship**. If no CV is attached the CV Link cell stays empty.
-- `/apply/personal-driver/` — the **Personal Driver (Kado Estate, Abuja)** application, 9 questions (Full Name, Gender, Age
+- `/apply/personal-driver/` — the **Personal Driver (Kado Estate, Abuja)** application, 10 questions (Full Name, Gender, Age
   18 or above, Phone, Email, Where do you live in Abuja as an Area Council dropdown, Do you live near Kado Yes/No, Years
-  of driving experience, Do you have a valid driver's license as two tick boxes Yes/No where only one can be ticked).
-  There is NO CV on this form. formType `apply-personal-driver`; entries are saved on their
+  of driving experience, Do you have a valid driver's license as two tick boxes Yes/No where only one can be ticked,
+  CV upload as PDF, COMPULSORY, max 5MB).
+  formType `apply-personal-driver`; entries are saved on their
   own tab named **Personal Driver**.
 
 Every submission is saved as a row in a Google Sheet, and the uploaded CV
@@ -937,7 +938,7 @@ function handleApplyMiningInternship(data) {
 /* ================= PERSONAL DRIVER (KADO ESTATE, ABUJA) ================= */
 
 // Own tab in this spreadsheet ("Personal Driver"), created automatically with its header row on the
-// first application. There is no CV on this form. "Where do you live in Abuja?" is an Area Council
+// first application. The CV is compulsory (PDF only, saved in the same Drive folder as the other CVs). "Where do you live in Abuja?" is an Area Council
 // dropdown (Abaji, Abuja Municipal (AMAC), Bwari, Gwagwalada, Kuje, Kwali); "Do you live near Kado?"
 // is Yes/No; years of driving experience is a drop-down answer ("Less than 1 year", "1 to 2 years",
 // ...) saved as text so Sheets never turns it into a date. "Valid driver's license" is two tick boxes
@@ -946,7 +947,7 @@ var PD_ROLE = 'Personal Driver';
 var PD_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age',
   'Phone Number', 'Email', 'Area Council (LGA)', 'Lives Near Kado',
-  'Years of Driving Experience', 'Valid Driver\'s License'
+  'Years of Driving Experience', 'Valid Driver\'s License', 'CV Link'
 ];
 
 function getPersonalDriverSheet() {
@@ -977,10 +978,20 @@ function handleApplyPersonalDriver(data) {
   var yearsExperience = (data.yearsExperience || '').toString().trim();
   var validLicense = (data.validLicense || '').toString().trim();   // "Yes" or "No"
 
+  // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
+  // the row says so (the website already blocks these; this is the backstop).
+  var cvLink = '';
+  try {
+    cvLink = saveCvToDrive(data.cvBase64, data.cvFileName, 'application/pdf', fullName, true);
+  } catch (err) {
+    Logger.log('CV upload failed: ' + err);
+    cvLink = 'Upload failed or not a PDF - contact applicant for CV';
+  }
+
   // Never let a typed answer turn into a formula.
   if (/^[=+\-@]/.test(fullName)) fullName = "'" + fullName;
 
-  sheet.appendRow([new Date(), PD_ROLE, fullName, gender, age, phone, email, areaCouncil, livesNearKado, yearsExperience, validLicense]);
+  sheet.appendRow([new Date(), PD_ROLE, fullName, gender, age, phone, email, areaCouncil, livesNearKado, yearsExperience, validLicense, cvLink]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);

@@ -206,6 +206,14 @@
             "No"
           ],
           "help": "Tick one box."
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
         }
       ]
     }
