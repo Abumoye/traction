@@ -38,6 +38,17 @@ DIST = ROOT / "dist"
 SITE_NAME = "Traction Outsourcing Limited"
 SITE_URL = "https://tolnigeria.com"
 SITE_LOGO = "https://tolnigeria.com/images/traction-outsourcing-logo.png"
+# Head office. Used ONLY as the employer's address on job postings (the
+# hiringOrganization), never as a job's work location (jobLocation), so each
+# role keeps its own place of work (Kado Estate, Bauchi, Wuse 2 ...).
+SITE_ADDRESS = {
+    "@type": "PostalAddress",
+    "streetAddress": "26, Algiers Street, Wuse Zone 5",
+    "addressLocality": "Abuja",
+    "addressRegion": "FCT",
+    "postalCode": "900285",
+    "addressCountry": "NG",
+}
 # Public profiles that identify the organization to search engines (schema.org
 # sameAs). Only profiles linked from the site footer belong here.
 SITE_SOCIAL_PROFILES = [
@@ -433,6 +444,7 @@ def build_jobposting_schema(job):
             "name": SITE_NAME,
             "sameAs": SITE_URL + "/",
             "logo": SITE_LOGO,
+            "address": SITE_ADDRESS,
         },
         **(
             {
@@ -605,7 +617,8 @@ def write_job_feeds(open_jobs):
     written, so rebuilding without changes produces identical files."""
     updated = max((j["datePosted"] for j in open_jobs), default="")
     feed = {
-        "publisher": {"name": SITE_NAME, "url": SITE_URL + "/", "logo": SITE_LOGO},
+        "publisher": {"name": SITE_NAME, "url": SITE_URL + "/", "logo": SITE_LOGO,
+                      "address": {k: v for k, v in SITE_ADDRESS.items() if k != "@type"}},
         "careersPage": SITE_URL + "/apply/",
         "lastUpdated": updated,
         "jobs": [],
