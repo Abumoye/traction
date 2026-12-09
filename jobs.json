@@ -12,7 +12,7 @@
     }
   },
   "careersPage": "https://tolnigeria.com/apply/",
-  "lastUpdated": "2026-12-08",
+  "lastUpdated": "2026-12-09",
   "jobs": [
     {
       "id": "mining-internship",
@@ -88,6 +88,43 @@
         "Monday to Saturday schedule."
       ],
       "industry": "Domestic Services"
+    },
+    {
+      "id": "sales-communications-interns",
+      "title": "Sales Communications Interns",
+      "url": "https://tolnigeria.com/apply/sales-communications-interns/",
+      "applyUrl": "https://tolnigeria.com/apply/sales-communications-interns/",
+      "company": "Traction Outsourcing Limited",
+      "location": {
+        "city": "Lagos",
+        "state": "Lagos",
+        "country": "Nigeria",
+        "countryCode": "NG"
+      },
+      "employmentType": "INTERN",
+      "datePosted": "2026-12-09",
+      "salary": null,
+      "description": "Sales Communications Interns wanted in Lagos and Abuja to join the sales team of one of our client companies in real estate, construction or mining. You contact leads by phone, WhatsApp and email and help write sales messages. Salary plus commission, accommodation available, no experience needed.\nResponsibilities: Contact new and existing leads for our client company by phone, WhatsApp and email. Follow up enquiries quickly and politely, and help buyers move to the next step. Write short, clear sales messages, adverts and social media captions with the sales team. Keep an accurate record of every lead and conversation. Learn how to sell in real estate, construction or mining, with training from the start.\nRequirements: Aged 18 or above Good spoken and written English Comfortable speaking to people by phone, WhatsApp and email Willing to work in Lagos or Abuja No previous experience needed\nBenefits: Salary plus commission. Accommodation available. Hands-on sales training.",
+      "responsibilities": [
+        "Contact new and existing leads for our client company by phone, WhatsApp and email.",
+        "Follow up enquiries quickly and politely, and help buyers move to the next step.",
+        "Write short, clear sales messages, adverts and social media captions with the sales team.",
+        "Keep an accurate record of every lead and conversation.",
+        "Learn how to sell in real estate, construction or mining, with training from the start."
+      ],
+      "qualifications": [
+        "Aged 18 or above",
+        "Good spoken and written English",
+        "Comfortable speaking to people by phone, WhatsApp and email",
+        "Willing to work in Lagos or Abuja",
+        "No previous experience needed"
+      ],
+      "benefits": [
+        "Salary plus commission.",
+        "Accommodation available.",
+        "Hands-on sales training."
+      ],
+      "industry": "Real Estate, Construction and Mining"
     },
     {
       "id": "field-sales-officer",
