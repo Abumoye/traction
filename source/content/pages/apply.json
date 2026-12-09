@@ -40,6 +40,16 @@
       "type": "job-cards",
       "jobs": [
         {
+          "title": "Sales Communications Interns",
+          "location": "Lagos and Abuja",
+          "salary": "Salary + commission",
+          "href": "/apply/sales-communications-interns/",
+          "active": true,
+          "icon": "fa-bullhorn",
+          "image": "/images/jobs/sales-communications-interns.jpg",
+          "image_alt": "Woman in a black blazer and gold watch beside the Traction Outsourcing logo and an Apply Now button, for the Sales Communications Interns job"
+        },
+        {
           "title": "Mining Internship",
           "location": "Bauchi, Jos and Nasarawa",
           "salary": "Paid internship, 6 to 12 months",

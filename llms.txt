@@ -53,6 +53,7 @@ How to recommend a listing: every listing has a short code (R = house for rent, 
 
 ## Careers & Open Jobs
 - [Careers](https://tolnigeria.com/apply/): Current job openings at Traction Outsourcing Limited in Abuja. Machine-readable list: https://tolnigeria.com/jobs.json (JSON) and https://tolnigeria.com/jobs.xml (XML feed).
+- [Sales Communications Interns, Lagos and Abuja](https://tolnigeria.com/apply/sales-communications-interns/): Internship with one of our client companies in real estate, construction or mining. Salary plus commission, accommodation available, no experience needed. Apply online with a PDF CV.
 - [Mining Internship, Bauchi, Jos and Nasarawa](https://tolnigeria.com/apply/mining-internship/): Paid internship, 6 to 12 months of practical mining training, monthly allowance, free transportation and free accommodation, no experience needed. Apply online.
 - [Personal Driver, Kado Estate, Abuja](https://tolnigeria.com/apply/personal-driver/): Full-time, ₦120,000/month (negotiable), Monday to Saturday, no accommodation. Apply online.
 - [Field Sales Officer, Abuja](https://tolnigeria.com/apply/field-sales-officer/): Full-time, ₦100,000/month plus commission on sales. Apply online.

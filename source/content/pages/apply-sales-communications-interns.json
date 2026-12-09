@@ -1,0 +1,222 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/sales-communications-interns/index.html",
+    "url": "/apply/sales-communications-interns/"
+  },
+  "meta": {
+    "title": "Sales Communications Interns in Lagos and Abuja | Traction Outsourcing",
+    "description": "Sales Communications Interns wanted in Lagos and Abuja. Salary plus commission, accommodation available, no experience needed. Apply online with your CV.",
+    "image": "/images/jobs/sales-communications-interns.jpg",
+    "image_height": 630,
+    "image_alt": "Woman in a black blazer and gold watch beside the Traction Outsourcing logo and an Apply Now button, for the Sales Communications Interns job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sales Communications Interns",
+          "item": "https://tolnigeria.com/apply/sales-communications-interns/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Sales Communications Interns",
+    "sub": "Join the sales team of one of our client companies as a Sales Communications Intern in Lagos or Abuja. Salary plus commission, and accommodation is available."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Lagos & Abuja",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-graduate",
+          "title": "Internship",
+          "text": ""
+        },
+        {
+          "icon": "fa-money-bill-wave",
+          "title": "Salary + Commission",
+          "text": ""
+        },
+        {
+          "icon": "fa-home",
+          "title": "Accommodation Available",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Job Description",
+          "items": [
+            "Contact new and existing leads for our client company by phone, WhatsApp and email.",
+            "Follow up enquiries quickly and politely, and help buyers move to the next step.",
+            "Write short, clear sales messages, adverts and social media captions with the sales team.",
+            "Keep an accurate record of every lead and conversation.",
+            "Learn how to sell in real estate, construction or mining, with training from the start."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "items": [
+            "Aged 18 or above.",
+            "Good spoken and written English.",
+            "Comfortable speaking to people by phone, WhatsApp and email.",
+            "Willing to work in Lagos or Abuja.",
+            "No previous experience needed: you will be trained."
+          ]
+        },
+        {
+          "heading": "Benefits",
+          "items": [
+            "Salary plus commission.",
+            "Accommodation available.",
+            "Hands-on sales training."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV is required and must be a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age",
+          "input_type": "number",
+          "required": true,
+          "min": 18,
+          "max": 70,
+          "title": "Enter your age in years (18 or above)"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "required": true,
+          "digits": 11,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "preferredLocation",
+          "placeholder": "Choose preferred location",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Abuja",
+            "Lagos"
+          ]
+        },
+        {
+          "name": "nyscServed",
+          "placeholder": "Have you served (NYSC)?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "industry",
+          "placeholder": "Choose an industry",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Real Estate",
+            "Construction",
+            "Mining"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "required": true,
+          "accept": ".pdf,application/pdf",
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-sales-communications-interns-form.js"
+  ]
+}
