@@ -58,6 +58,11 @@ sheet used by the other forms on the site. It powers:
   Phone, Email, Can you resume immediately, Do you currently live in Abuja, Years of sales experience, CV upload as
   PDF). formType `apply-field-sales-officer`; entries are saved on their own tab named **Field Sales Officer**.
 
+- `/apply/sales-communications-interns/` — the **Sales Communications Interns (Lagos and Abuja)** application, 10 questions (Full Name,
+  Gender, Age 18 or above, Phone, Email, Can you resume immediately Yes/No, Choose preferred location (Abuja or Lagos),
+  Have you served (NYSC) Yes/No, Choose an industry (Real Estate, Construction or Mining), CV upload as PDF,
+  COMPULSORY, max 5MB). formType `apply-sales-communications-interns`; entries are saved on their own tab named
+  **Sales Communications Interns**.
 - `/apply/mining-internship/` — the **Mining Internship (Bauchi, Jos and Nasarawa)** application, 10 questions (Full Name,
   Gender, Age 18 or above, Phone, Email, Which location do you prefer (Bauchi, Jos or Nasarawa), Your current city and
   state, Highest qualification (SSCE, OND, HND, Bachelor's degree, Master's degree), Are you willing to live in the
@@ -194,6 +199,10 @@ function doPost(e) {
 
   if (data.formType === 'apply-personal-driver') {
     return handleApplyPersonalDriver(data);
+  }
+
+  if (data.formType === 'apply-sales-communications-interns') {
+    return handleApplySalesCommunicationsInterns(data);
   }
 
   return ContentService.createTextOutput(
@@ -995,6 +1004,69 @@ function handleApplyPersonalDriver(data) {
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
+
+  return ContentService.createTextOutput(
+    JSON.stringify({ status: 'success' })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ================= SALES COMMUNICATIONS INTERNS (LAGOS AND ABUJA) ================= */
+
+// Own tab in this spreadsheet ("Sales Communications Interns"), created automatically with its header row on
+// the first application. The CV is compulsory (PDF only, saved in the same Drive folder as the other CVs).
+// Preferred location is Abuja or Lagos, NYSC served and Can resume immediately are Yes/No, and the industry
+// is Real Estate, Construction or Mining. Typed answers are kept as plain text so nothing can run as a formula.
+var SCI_ROLE = 'Sales Communications Interns';
+var SCI_HEADERS = [
+  'Timestamp', 'Role', 'Full Name', 'Gender', 'Age',
+  'Phone Number', 'Email', 'Can Resume Immediately', 'Preferred Location',
+  'NYSC Served', 'Industry', 'CV Link'
+];
+
+function getSalesCommunicationsInternsSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SCI_ROLE);
+  if (!sheet) sheet = ss.insertSheet(SCI_ROLE);
+
+  var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, SCI_HEADERS.length).getValues()[0] : [];
+  if (current.join('|') !== SCI_HEADERS.join('|')) {
+    sheet.getRange(1, 1, 1, SCI_HEADERS.length).setValues([SCI_HEADERS]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    // Phone column is plain text so the leading 0 (e.g. 08052033145) is kept.
+    sheet.getRange(2, 6, sheet.getMaxRows() - 1, 1).setNumberFormat('@');
+  }
+  return sheet;
+}
+
+function handleApplySalesCommunicationsInterns(data) {
+  var sheet = getSalesCommunicationsInternsSheet();
+
+  var fullName = (data.fullName || '').toString().trim().slice(0, 120);
+  var gender = (data.gender || '').toString().trim();
+  var age = Number((data.age || '').toString().replace(/\D/g, '')) || '';
+  var phone = (data.phone || '').toString().replace(/\D/g, '');
+  var email = (data.email || '').toString().trim().slice(0, 200);
+  var resumeImmediately = (data.resumeImmediately || '').toString().trim();
+  var preferredLocation = (data.preferredLocation || '').toString().trim();
+  var nyscServed = (data.nyscServed || '').toString().trim();
+  var industry = (data.industry || '').toString().trim();
+
+  // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
+  // the row says so (the website already blocks these; this is the backstop).
+  var cvLink = '';
+  try {
+    cvLink = saveCvToDrive(data.cvBase64, data.cvFileName, 'application/pdf', fullName, true);
+  } catch (err) {
+    Logger.log('CV upload failed: ' + err);
+    cvLink = 'Upload failed or not a PDF - contact applicant for CV';
+  }
+
+  // Never let a typed answer turn into a formula.
+  if (/^[=+\-@]/.test(fullName)) fullName = "'" + fullName;
+
+  sheet.appendRow([new Date(), SCI_ROLE, fullName, gender, age, phone, email, resumeImmediately, preferredLocation, nyscServed, industry, cvLink]);
+  var row = sheet.getLastRow();
+  sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
 
   return ContentService.createTextOutput(
     JSON.stringify({ status: 'success' })
