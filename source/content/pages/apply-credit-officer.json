@@ -1,0 +1,229 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/credit-officer/index.html",
+    "url": "/apply/credit-officer/"
+  },
+  "meta": {
+    "title": "Credit Officer Job, Wuye, Abuja | Traction Outsourcing",
+    "description": "Credit Officer / Loan Processing Officer job in Wuye, Abuja. Full-time role. 2 to 3 years in a bank or lender required. Apply online at Traction Outsourcing.",
+    "image": "/images/jobs/credit-officer.jpg",
+    "image_height": 630,
+    "image_alt": "Bearded man in a grey suit and grey tie beside the Traction Outsourcing logo and an Apply Now button, for the Credit Officer job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Credit Officer",
+          "item": "https://tolnigeria.com/apply/credit-officer/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Credit Officer / Financial Services and Loan Processing Officer",
+    "sub": "We are hiring a Credit Officer / Financial Services and Loan Processing Officer in Wuye, Abuja. Full-time role."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Wuye, Abuja",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Role",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "2 to 3 Years' Experience",
+          "text": ""
+        },
+        {
+          "icon": "fa-file-invoice-dollar",
+          "title": "Loan Processing",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Required Skills and Competencies",
+          "items": [
+            "Loan Packaging: Must understand how to prepare, package and process loan applications for individuals and corporate organisations.",
+            "Credit Assessment: Ability to evaluate clients' financial positions, repayment capacity, turnover and creditworthiness.",
+            "Financial Documentation: Familiarity with bank statements, management accounts, audited financial statements, cash flow projections and other loan requirements.",
+            "Financial Institutions: Must understand the operations, lending procedures and credit requirements of commercial banks and other financial institutions.",
+            "Loan Structuring: Ability to identify suitable financing options based on clients' financial needs and business operations.",
+            "Credit Risk Assessment: Ability to identify potential credit risks and assess the viability of loan applications.",
+            "Business Development: Ability to identify prospective clients, engage businesses and develop relationships with financial institutions.",
+            "Financial Analysis: Basic knowledge of financial modelling, financial ratios, cash flow analysis and business valuation.",
+            "Documentation and Reporting: Ability to prepare professional credit reports, loan proposals, financial summaries and transaction documentation.",
+            "Communication and Negotiation: Good presentation, articulation, negotiation and client relationship management skills."
+          ]
+        },
+        {
+          "heading": "Qualifications and Experience",
+          "items": [
+            "Minimum of HND or Bachelor's degree in Banking and Finance, Accounting, Economics, Business Administration, Finance or any related discipline.",
+            "Professional banking or financial certifications will be an added advantage.",
+            "Minimum of 2–3 years of working experience in a commercial bank, microfinance bank, financial institution, lending company or credit organisation.",
+            "Must have practical experience in loan packaging, credit analysis and loan documentation.",
+            "Previous experience processing and facilitating business loans, corporate loans or SME financing is highly desirable."
+          ]
+        },
+        {
+          "heading": "Additional Advantage",
+          "items": [
+            "Existing professional relationships with banks and lending institutions.",
+            "Experience with Fidelity Bank, Access Bank, UBA, FirstBank, Zenith Bank or other commercial banks.",
+            "Experience in SME financing, corporate lending, project financing and asset-backed lending.",
+            "Ability to work independently and follow up on loan applications until completion."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age",
+          "input_type": "number",
+          "required": true,
+          "min": 16,
+          "max": 70,
+          "title": "Enter your age in years"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "livesInAbuja",
+          "placeholder": "Do you currently live in Abuja?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "Years of experience",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 2 years",
+            "2 to 3 years",
+            "4 to 5 years",
+            "More than 5 years"
+          ]
+        },
+        {
+          "name": "roleAnswer",
+          "placeholder": "Have you worked in a bank or lending institution?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-wuye-office-form.js"
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/risk-analyst-compliance-officer/index.html",
+    "url": "/apply/risk-analyst-compliance-officer/"
+  },
+  "meta": {
+    "title": "Risk Analyst / Compliance Officer Job, Wuye, Abuja | Traction",
+    "description": "Risk Analyst / Compliance Officer job in Wuye, Abuja. Full-time role. 3 to 5 years in banking or financial services. Apply online at Traction Outsourcing.",
+    "image": "/images/jobs/risk-analyst-compliance-officer.jpg",
+    "image_height": 630,
+    "image_alt": "Smiling man in glasses and a blue suit beside the Traction Outsourcing logo and an Apply Now button, for the Risk Analyst and Compliance Officer job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Risk Analyst / Compliance Officer",
+          "item": "https://tolnigeria.com/apply/risk-analyst-compliance-officer/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Risk Analyst / Compliance Officer",
+    "sub": "We are hiring a Risk Analyst / Compliance Officer in Wuye, Abuja. Full-time role."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Wuye, Abuja",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Role",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "3 to 5 Years' Experience",
+          "text": ""
+        },
+        {
+          "icon": "fa-shield-alt",
+          "title": "Risk & Compliance",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "tight": true,
+      "heading": "Job Summary",
+      "paragraphs": [
+        "Experience level: 3–5 years. Qualification: Bachelor's Degree/HND. Preferred background: Banking and Finance, Accounting, Economics, Business Administration, Risk Management or related disciplines. Industry experience: Banking, Financial Services, Credit and Loan Facilitation.",
+        "We are seeking a competent, analytical and experienced Risk Analyst/Compliance Officer with a strong background in banking, financial services, credit analysis and loan facilitation.",
+        "The ideal candidate must have practical experience in credit assessment, loan processing, financial risk evaluation, compliance monitoring and financial documentation.",
+        "The successful candidate will be responsible for identifying and mitigating financial and operational risks, assessing credit facilities, monitoring loan transactions and ensuring compliance with relevant financial regulations, internal policies and industry standards."
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Key Responsibilities",
+          "items": [
+            "Conduct risk assessments and identify potential financial, operational and credit-related risks.",
+            "Evaluate loan applications, assess borrowers' creditworthiness and analyse financial records.",
+            "Review and verify credit documentation, loan applications and supporting financial information.",
+            "Monitor loan facilities, repayment schedules and outstanding credit obligations.",
+            "Assess the risks associated with credit and loan facilitation transactions.",
+            "Develop and implement appropriate risk management and compliance procedures.",
+            "Ensure adherence to applicable banking regulations, financial policies and regulatory requirements.",
+            "Conduct due diligence on clients, borrowers and business transactions.",
+            "Monitor financial transactions and identify suspicious activities, irregularities or potential fraudulent practices.",
+            "Prepare risk assessment reports, credit analysis reports and compliance documentation for management.",
+            "Identify compliance gaps and recommend appropriate corrective measures.",
+            "Liaise with financial institutions, banks and other relevant stakeholders on credit-related matters.",
+            "Maintain proper records of loan transactions, credit facilities and compliance activities.",
+            "Support internal audits, compliance reviews and regulatory assessments.",
+            "Provide recommendations to management on credit exposure, financial risks and risk mitigation strategies."
+          ]
+        },
+        {
+          "heading": "Requirements and Qualifications",
+          "items": [
+            "Bachelor's Degree or HND in Banking and Finance, Accounting, Economics, Business Administration, Finance, Risk Management or a related discipline.",
+            "Previous working experience in a commercial bank, microfinance bank, financial institution, lending organisation or financial services company.",
+            "Demonstrable experience in credit analysis, loan processing, credit administration or loan facilitation.",
+            "Good understanding of banking operations, credit risk assessment and financial transactions.",
+            "Experience reviewing loan applications, assessing creditworthiness and evaluating financial documents.",
+            "Knowledge of compliance procedures, financial regulations and risk management frameworks.",
+            "Strong analytical, numerical and problem-solving skills.",
+            "Proficiency in Microsoft Excel, Word and other relevant financial applications.",
+            "Excellent report-writing, documentation and communication skills.",
+            "High level of integrity, attention to detail and professional judgement.",
+            "Ability to work independently and meet deadlines."
+          ]
+        },
+        {
+          "heading": "Added Advantage",
+          "items": [
+            "Experience working in credit and loan departments of commercial banks or financial institutions.",
+            "Previous involvement in loan sourcing, loan facilitation, credit administration and recovery.",
+            "Experience dealing with banks, lending institutions and corporate borrowers.",
+            "Knowledge of Know Your Customer (KYC), Anti-Money Laundering (AML) and Customer Due Diligence (CDD) procedures.",
+            "Relevant professional certifications in banking, finance, risk management or compliance."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age",
+          "input_type": "number",
+          "required": true,
+          "min": 16,
+          "max": 70,
+          "title": "Enter your age in years"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "livesInAbuja",
+          "placeholder": "Do you currently live in Abuja?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "Years of experience",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 3 years",
+            "3 to 5 years",
+            "6 to 8 years",
+            "More than 8 years"
+          ]
+        },
+        {
+          "name": "roleAnswer",
+          "placeholder": "Have you worked in a bank or lending institution?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-wuye-office-form.js"
+  ]
+}

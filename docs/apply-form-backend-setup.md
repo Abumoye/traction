@@ -36,6 +36,16 @@ sheet used by the other forms on the site. It powers:
   immediately, Do you currently live in Abuja, Years of experience 2 to 5 or Above 5, CV upload as PDF).
   Both use formType `apply-wellness-wuse2`; entries are saved on their own tabs named **Operations Manager**
   and **Customer Service**.
+- `/apply/credit-officer/`, `/apply/front-desk-receptionist/`, `/apply/risk-analyst-compliance-officer/`,
+  `/apply/personal-assistant/` and `/apply/experienced-lawyer/` — the five **Wuye, Abuja office roles** (added 14 Dec 2026),
+  10 questions each (Full Name, Gender, Age, Phone, Email, Can you resume immediately, Do you currently live in Abuja,
+  Years of experience with options fitted to the role, one role question, CV upload as PDF). The role question is
+  "Have you worked in a bank or lending institution" (Credit Officer, Risk Analyst), "Have you worked in a front desk,
+  customer service or office role" (Front Desk Receptionist), "Have you worked as a personal or executive assistant
+  before" (Personal Assistant) and "Year you were called to the Bar" (Experienced Lawyer, a four-digit year). All five
+  use formType `apply-wuye-office-roles` and one shared form script (`/js/apply-wuye-office-form.js`, which picks the role
+  from the page address); entries are saved on their own tabs named **Credit Officer**, **Front Desk Receptionist**,
+  **Risk Analyst - Compliance Officer**, **Personal Assistant** and **Experienced Lawyer**.
 - `/apply/sports-product-manager/` — the **Sports Sales Manager (Wuye, Abuja, full time)** application (this role was called
   Sports Product Manager until 24 Nov 2026; the page address and formType kept the old name), 12 questions
   (Full Name, Gender, Age as at 31 October 2026, Phone, Email, Can you resume immediately, Do you currently live
@@ -171,6 +181,10 @@ function doPost(e) {
 
   if (data.formType === 'apply-wellness-wuse2') {
     return handleApplyWellnessWuse2(data);
+  }
+
+  if (data.formType === 'apply-wuye-office-roles') {
+    return handleApplyWuyeOfficeRoles(data);
   }
 
   if (data.formType === 'apply-sports-product-manager') {
@@ -682,6 +696,82 @@ function handleApplyWellnessWuse2(data) {
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   // Keep "2", "3"... as text so Sheets never turns the answer into a number or date.
   sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
+
+  return ContentService.createTextOutput(
+    JSON.stringify({ status: 'success' })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ===================== WUYE OFFICE ROLES (CREDIT OFFICER, FRONT DESK RECEPTIONIST, RISK ANALYST / COMPLIANCE OFFICER, PERSONAL ASSISTANT, EXPERIENCED LAWYER) ===================== */
+
+// The five Wuye, Abuja office roles share one handler. Each role gets its own tab in this
+// spreadsheet, created automatically with its header row on the first application. Only the
+// five role names below are accepted, so nobody can create stray tabs. Each role has one extra
+// question (column "Role Question") whose heading is different per role.
+// "Years of Experience" is saved as sent (for example "2 to 3 years"). CV is PDF only.
+var WUYE_OFFICE_ROLES = {
+  'Credit Officer': { tab: 'Credit Officer', question: 'Worked in a Bank or Lender' },
+  'Front Desk Receptionist': { tab: 'Front Desk Receptionist', question: 'Front Desk / Office Experience' },
+  'Risk Analyst / Compliance Officer': { tab: 'Risk Analyst - Compliance Officer', question: 'Worked in a Bank or Lender' },
+  'Personal Assistant': { tab: 'Personal Assistant', question: 'Assistant Experience' },
+  'Experienced Lawyer': { tab: 'Experienced Lawyer', question: 'Year Called to the Bar' }
+};
+
+function getWuyeOfficeSheet(config) {
+  var headers = [
+    'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 14 Dec 2026)',
+    'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
+    'Years of Experience', config.question, 'CV Link'
+  ];
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(config.tab);
+  if (!sheet) sheet = ss.insertSheet(config.tab);
+
+  var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, headers.length).getValues()[0] : [];
+  if (current.join('|') !== headers.join('|')) {
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    // Phone column is plain text so the leading 0 (e.g. 08052033145) is kept.
+    sheet.getRange(2, 6, sheet.getMaxRows() - 1, 1).setNumberFormat('@');
+  }
+  return sheet;
+}
+
+function handleApplyWuyeOfficeRoles(data) {
+  var role = (data.role || '').toString().trim();
+  if (!Object.prototype.hasOwnProperty.call(WUYE_OFFICE_ROLES, role)) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'error', message: 'Unknown role.' })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+  var sheet = getWuyeOfficeSheet(WUYE_OFFICE_ROLES[role]);
+
+  var fullName = (data.fullName || '').toString().trim();
+  var gender = (data.gender || '').toString().trim();
+  var age = Number((data.age || '').toString().replace(/\D/g, '')) || '';
+  var phone = (data.phone || '').toString().replace(/\D/g, '');
+  var email = (data.email || '').toString().trim();
+  var resumeImmediately = (data.resumeImmediately || '').toString().trim();
+  var livesInAbuja = (data.livesInAbuja || '').toString().trim();
+  var yearsExperience = (data.yearsExperience || '').toString().trim();
+  var roleAnswer = (data.roleAnswer || '').toString().trim();
+
+  // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
+  // the row says so (the website already blocks these; this is the backstop).
+  var cvLink = '';
+  try {
+    cvLink = saveCvToDrive(data.cvBase64, data.cvFileName, 'application/pdf', fullName, true);
+  } catch (err) {
+    Logger.log('CV upload failed: ' + err);
+    cvLink = 'Upload failed or not a PDF - contact applicant for CV';
+  }
+
+  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, roleAnswer, cvLink]);
+  var row = sheet.getLastRow();
+  sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
+  // Keep the answers as text so Sheets never turns "2 to 3 years" or a year into a date or number.
+  sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
+  sheet.getRange(row, 11).setNumberFormat('@').setValue(roleAnswer);
 
   return ContentService.createTextOutput(
     JSON.stringify({ status: 'success' })

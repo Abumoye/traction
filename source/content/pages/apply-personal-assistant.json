@@ -1,0 +1,235 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/personal-assistant/index.html",
+    "url": "/apply/personal-assistant/"
+  },
+  "meta": {
+    "title": "Personal Assistant Job, Wuye, Abuja | Traction Outsourcing",
+    "description": "Personal Assistant job in Wuye, Abuja, supporting the Managing Director. Full-time role for male candidates. 2 to 4 years' experience. Apply online.",
+    "image": "/images/jobs/personal-assistant.jpg",
+    "image_height": 630,
+    "image_alt": "Smiling woman with braids in a grey and blue check top beside the Traction Outsourcing logo and an Apply Now button, for the Personal Assistant job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Personal Assistant",
+          "item": "https://tolnigeria.com/apply/personal-assistant/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Personal Assistant",
+    "sub": "We are hiring a Personal Assistant to support the Managing Director in Wuye, Abuja. Male candidates. Full-time role."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Wuye, Abuja",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Role",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "2 to 4 Years' Experience",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-tie",
+          "title": "Gender: Male",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "tight": true,
+      "heading": "Job Summary",
+      "paragraphs": [
+        "Gender: Male. Experience level: 2–4 years. Qualification: Bachelor's Degree or HND.",
+        "We are seeking a smart, proactive, highly organised and result-oriented male Personal Assistant to provide administrative, operational and executive support to the Managing Director.",
+        "The ideal candidate must possess excellent communication skills, demonstrate a high level of professionalism and confidentiality, and be capable of managing multiple responsibilities efficiently."
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Key Responsibilities",
+          "items": [
+            "Manage the Managing Director's daily schedule, appointments and meetings.",
+            "Handle correspondence, emails, phone calls and other official communications.",
+            "Organise meetings, prepare meeting notes and follow up on assigned tasks.",
+            "Coordinate travel arrangements, bookings and itineraries.",
+            "Assist with administrative duties, documentation and report preparation.",
+            "Act as a liaison between the Managing Director, clients, staff and external stakeholders.",
+            "Monitor deadlines and ensure timely execution of assigned tasks.",
+            "Handle confidential information with discretion and professionalism.",
+            "Run official errands and provide general executive support when required.",
+            "Perform other duties as may be assigned by the Managing Director."
+          ]
+        },
+        {
+          "heading": "Requirements and Qualifications",
+          "items": [
+            "Bachelor's Degree or HND in Business Administration, Management, Public Administration or a related discipline.",
+            "Minimum of 2–4 years' experience as a Personal Assistant, Executive Assistant, Administrative Officer or in a similar role.",
+            "Excellent written and verbal communication skills.",
+            "Strong organisational, time-management and multitasking abilities.",
+            "Good knowledge of Microsoft Office (Word, Excel and PowerPoint).",
+            "Ability to draft professional emails, letters and reports.",
+            "Good interpersonal and problem-solving skills.",
+            "High level of integrity, discretion and confidentiality.",
+            "Ability to work with minimal supervision and under pressure.",
+            "Must be proactive, presentable, responsible and detail-oriented."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age",
+          "input_type": "number",
+          "required": true,
+          "min": 16,
+          "max": 70,
+          "title": "Enter your age in years"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "livesInAbuja",
+          "placeholder": "Do you currently live in Abuja?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "Years of experience",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 2 years",
+            "2 to 4 years",
+            "5 to 7 years",
+            "More than 7 years"
+          ]
+        },
+        {
+          "name": "roleAnswer",
+          "placeholder": "Have you worked as a personal or executive assistant before?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-wuye-office-form.js"
+  ]
+}

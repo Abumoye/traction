@@ -1,0 +1,247 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/experienced-lawyer/index.html",
+    "url": "/apply/experienced-lawyer/"
+  },
+  "meta": {
+    "title": "Experienced Lawyer Job, Wuye, Abuja | Traction Outsourcing",
+    "description": "Experienced Lawyer job in Wuye, Abuja. Full-time role. LL.B and BL, 5 to 8 years post-call, called to the Nigerian Bar. Apply online at Traction Outsourcing.",
+    "image": "/images/jobs/experienced-lawyer.jpg",
+    "image_height": 630,
+    "image_alt": "Woman in a barrister wig and gown beside the Traction Outsourcing logo and an Apply Now button, for the Experienced Lawyer job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Experienced Lawyer",
+          "item": "https://tolnigeria.com/apply/experienced-lawyer/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Experienced Lawyer",
+    "sub": "We are hiring an Experienced Lawyer in Wuye, Abuja. Full-time role for a practitioner called to the Nigerian Bar."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Wuye, Abuja",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Role",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "5 to 8 Years Post-Call",
+          "text": ""
+        },
+        {
+          "icon": "fa-gavel",
+          "title": "Called to the Nigerian Bar",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "tight": true,
+      "heading": "Job Summary",
+      "paragraphs": [
+        "Experience level: 5–8 years post-call experience. Qualification: LL.B and BL. Professional membership: must be called to the Nigerian Bar.",
+        "We are seeking a highly experienced, knowledgeable and results-driven Legal Practitioner to provide legal advisory services, manage corporate legal matters and ensure the organisation's compliance with applicable laws and regulatory requirements.",
+        "The ideal candidate must possess strong legal research, negotiation, drafting and analytical skills, with proven experience in corporate law, commercial transactions, contract management and legal risk assessment."
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Key Responsibilities",
+          "items": [
+            "Provide legal advice and guidance to management on corporate, commercial and operational matters.",
+            "Draft, review and negotiate contracts, agreements, memoranda and other legal documents.",
+            "Ensure the company's activities comply with relevant laws, regulations and statutory requirements.",
+            "Represent and protect the company's legal interests in negotiations and dispute resolution.",
+            "Manage legal risks and advise management on potential legal exposures.",
+            "Handle corporate governance matters and ensure proper legal documentation.",
+            "Liaise with external solicitors, regulatory agencies, government institutions and other stakeholders.",
+            "Conduct legal research and provide opinions on relevant legal and regulatory developments.",
+            "Review business transactions and identify potential legal implications.",
+            "Handle litigation matters and coordinate with external legal counsel where necessary.",
+            "Assist with the preparation and review of company policies and legal frameworks.",
+            "Ensure proper custody and management of corporate legal documents and records."
+          ]
+        },
+        {
+          "heading": "Requirements and Qualifications",
+          "items": [
+            "Bachelor of Laws (LL.B) degree.",
+            "Barrister-at-Law (BL) qualification.",
+            "Must be a duly called-to-the-Nigerian-Bar legal practitioner.",
+            "Minimum of 5–8 years post-call experience.",
+            "Proven experience in corporate and commercial law.",
+            "Strong knowledge of contract drafting, review and negotiation.",
+            "Good understanding of corporate governance and regulatory compliance.",
+            "Excellent legal research, writing and analytical skills.",
+            "Strong negotiation, communication and interpersonal skills.",
+            "Ability to provide practical legal solutions to business challenges.",
+            "High level of professionalism, integrity and confidentiality.",
+            "Ability to work independently and manage multiple legal assignments."
+          ]
+        },
+        {
+          "heading": "Added Advantage",
+          "items": [
+            "Experience advising corporate organisations or financial institutions.",
+            "Experience in litigation, commercial transactions and dispute resolution.",
+            "Knowledge of regulatory frameworks governing business operations in Nigeria.",
+            "Membership of relevant professional legal associations."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age",
+          "input_type": "number",
+          "required": true,
+          "min": 16,
+          "max": 70,
+          "title": "Enter your age in years"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "livesInAbuja",
+          "placeholder": "Do you currently live in Abuja?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "Years of experience (since your call to the Bar)",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 5 years",
+            "5 to 8 years",
+            "9 to 12 years",
+            "More than 12 years"
+          ]
+        },
+        {
+          "name": "roleAnswer",
+          "placeholder": "Year you were called to the Bar (e.g. 2018)",
+          "input_type": "number",
+          "required": true,
+          "min": 1970,
+          "max": 2026,
+          "title": "Enter the four-digit year you were called to the Bar"
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-wuye-office-form.js"
+  ]
+}
