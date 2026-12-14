@@ -91,7 +91,8 @@ document.addEventListener('DOMContentLoaded', function () {
             resumeImmediately: form.resumeImmediately.value.trim(),
             livesInAbuja: form.livesInAbuja.value.trim(),
             icanCertified: form.icanCertified.value.trim(),
-            yearsExperience: form.yearsExperience.value.trim() // total years since NYSC
+            yearsExperience: form.yearsExperience.value.trim(), // total years since NYSC
+            graduationClass: form.graduationClass.value.trim()
         };
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
 
@@ -102,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!(data.fullName && data.gender && data.age && data.phone && data.email
               && data.resumeImmediately && data.livesInAbuja && data.icanCertified
-              && data.yearsExperience && cvFile)) {
+              && data.yearsExperience && data.graduationClass && cvFile)) {
             setStatus("Please fill in every field and attach your CV before submitting.", true);
             return;
         }

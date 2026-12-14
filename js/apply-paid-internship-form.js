@@ -93,7 +93,8 @@ document.addEventListener('DOMContentLoaded', function () {
             location: form.applicantLocation.value.trim(),
             graduationYear: form.graduationYear.value.trim(),
             university: form.university.value.trim(),
-            universityOther: form.universityOther ? form.universityOther.value.trim() : ""
+            universityOther: form.universityOther ? form.universityOther.value.trim() : "",
+            graduationClass: form.graduationClass.value.trim()
         };
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
 
@@ -104,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!(data.fullName && data.gender && data.age && data.phone && data.email
               && data.resumeImmediately && data.location && data.graduationYear
-              && data.university && cvFile)) {
+              && data.university && data.graduationClass && cvFile)) {
             setStatus("Please fill in every field and attach your CV before submitting.", true);
             return;
         }
