@@ -1,0 +1,225 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/front-desk-receptionist/index.html",
+    "url": "/apply/front-desk-receptionist/"
+  },
+  "meta": {
+    "title": "Front Desk Receptionist Job, Wuye, Abuja | Traction Outsourcing",
+    "description": "Front Desk Receptionist / Administrative Assistant job in Wuye, Abuja. Full-time role. 1 to 2 years' experience. Apply online at Traction Outsourcing.",
+    "image": "/images/jobs/front-desk-receptionist.jpg",
+    "image_height": 630,
+    "image_alt": "Smiling woman in a houndstooth blazer and pink top beside the Traction Outsourcing logo and an Apply Now button, for the Front Desk Receptionist job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Front Desk Receptionist",
+          "item": "https://tolnigeria.com/apply/front-desk-receptionist/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Front Desk Receptionist / Administrative Assistant",
+    "sub": "We are hiring a Front Desk Receptionist / Administrative Assistant in Wuye, Abuja. Full-time role."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Wuye, Abuja",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Role",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "1 to 2 Years' Experience",
+          "text": ""
+        },
+        {
+          "icon": "fa-concierge-bell",
+          "title": "Front Desk & Admin",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Required Skills and Competencies",
+          "items": [
+            "Excellent communication and interpersonal skills.",
+            "Good appearance, neatness and professional dressing.",
+            "Good telephone etiquette and ability to receive visitors professionally.",
+            "Ability to manage incoming and outgoing correspondence.",
+            "Good organisational and administrative skills.",
+            "Ability to manage appointments, meetings and office schedules.",
+            "Proficiency in Microsoft Office and basic office equipment.",
+            "Ability to handle WhatsApp Business and other official communication channels.",
+            "Good customer relationship and client management skills.",
+            "Punctuality, honesty, discipline and confidentiality."
+          ]
+        },
+        {
+          "heading": "Educational Qualifications",
+          "items": [
+            "Minimum of OND or HND in Business Administration, Office Technology and Management, Mass Communication or any related discipline.",
+            "Good command of spoken and written English.",
+            "Basic computer literacy and proficiency in Microsoft Word, Excel and email communication."
+          ]
+        },
+        {
+          "heading": "Experience",
+          "items": [
+            "Minimum of 1–2 years of experience in front desk operations, customer service or office administration.",
+            "Previous experience working in a corporate organisation or consultancy firm is an added advantage."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age",
+          "input_type": "number",
+          "required": true,
+          "min": 16,
+          "max": 70,
+          "title": "Enter your age in years"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "livesInAbuja",
+          "placeholder": "Do you currently live in Abuja?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "Years of experience",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 1 year",
+            "1 to 2 years",
+            "3 to 5 years",
+            "More than 5 years"
+          ]
+        },
+        {
+          "name": "roleAnswer",
+          "placeholder": "Have you worked in a front desk, customer service or office role?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-wuye-office-form.js"
+  ]
+}

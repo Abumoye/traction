@@ -40,6 +40,51 @@
       "type": "job-cards",
       "jobs": [
         {
+          "title": "Credit Officer / Financial Services and Loan Processing Officer",
+          "location": "Wuye, Abuja",
+          "href": "/apply/credit-officer/",
+          "active": true,
+          "icon": "fa-file-invoice-dollar",
+          "image": "/images/jobs/credit-officer.jpg",
+          "image_alt": "Bearded man in a grey suit and grey tie beside the Traction Outsourcing logo and an Apply Now button, for the Credit Officer job"
+        },
+        {
+          "title": "Front Desk Receptionist / Administrative Assistant",
+          "location": "Wuye, Abuja",
+          "href": "/apply/front-desk-receptionist/",
+          "active": true,
+          "icon": "fa-concierge-bell",
+          "image": "/images/jobs/front-desk-receptionist.jpg",
+          "image_alt": "Smiling woman in a houndstooth blazer and pink top beside the Traction Outsourcing logo and an Apply Now button, for the Front Desk Receptionist job"
+        },
+        {
+          "title": "Risk Analyst / Compliance Officer",
+          "location": "Wuye, Abuja",
+          "href": "/apply/risk-analyst-compliance-officer/",
+          "active": true,
+          "icon": "fa-shield-alt",
+          "image": "/images/jobs/risk-analyst-compliance-officer.jpg",
+          "image_alt": "Smiling man in glasses and a blue suit beside the Traction Outsourcing logo and an Apply Now button, for the Risk Analyst and Compliance Officer job"
+        },
+        {
+          "title": "Personal Assistant",
+          "location": "Wuye, Abuja",
+          "href": "/apply/personal-assistant/",
+          "active": true,
+          "icon": "fa-user-tie",
+          "image": "/images/jobs/personal-assistant.jpg",
+          "image_alt": "Smiling woman with braids in a grey and blue check top beside the Traction Outsourcing logo and an Apply Now button, for the Personal Assistant job"
+        },
+        {
+          "title": "Experienced Lawyer",
+          "location": "Wuye, Abuja",
+          "href": "/apply/experienced-lawyer/",
+          "active": true,
+          "icon": "fa-gavel",
+          "image": "/images/jobs/experienced-lawyer.jpg",
+          "image_alt": "Woman in a barrister wig and gown beside the Traction Outsourcing logo and an Apply Now button, for the Experienced Lawyer job"
+        },
+        {
           "title": "Sales Communications Interns",
           "location": "Lagos and Abuja",
           "salary": "Salary + commission",
