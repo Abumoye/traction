@@ -218,6 +218,20 @@
           "title": "Enter your Instagram handle, for example @joan.12. Type NONE if you do not have one."
         },
         {
+          "name": "graduationClass",
+          "placeholder": "Graduation Class",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "First class",
+            "Second Class Upper",
+            "Second Class Lower",
+            "Lower Class",
+            "Pass",
+            "Not applicable (no degree)"
+          ]
+        },
+        {
           "name": "cv",
           "placeholder": "Upload Your CV",
           "input_type": "file",

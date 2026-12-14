@@ -46,6 +46,16 @@ sheet used by the other forms on the site. It powers:
   use formType `apply-wuye-office-roles` and one shared form script (`/js/apply-wuye-office-form.js`, which picks the role
   from the page address); entries are saved on their own tabs named **Credit Officer**, **Front Desk Receptionist**,
   **Risk Analyst - Compliance Officer**, **Personal Assistant** and **Experienced Lawyer**.
+- **Graduation Class (added 14 Dec 2026):** these forms have a compulsory dropdown "Graduation Class" (First class, Second Class
+  Upper, Second Class Lower, Lower Class, Pass, Not applicable (no degree)), placed just above the CV upload and sent as
+  `graduationClass`: Credit Officer, Front Desk Receptionist, Risk Analyst / Compliance Officer, Personal Assistant,
+  Experienced Lawyer, Field Sales Officer, Paid Internship Programme, Sports Sales Manager, Operations Manager, Customer
+  Service, Salon Manager, Social Media Manager, Real Estate Sales Manager, Accountant, Tech Sales Closer and Sales
+  Assistant. NOT on: Personal Driver, Storekeeping Assistant, Home Chef, Chef, Sous Chef, Pastry Chef (Assistant), Mining
+  Internship, Sales Communications Interns and the closed Business Strategy Officer. Each tab gets a NEW LAST column
+  **Graduation Class** (after CV Link; the header row adds itself on the first new application and old rows stay as they
+  were). Real Estate Sales Manager and Tech Sales Closer (formType `apply`, no header row) save it in column J of the
+  first sheet, and the script writes the header "Graduation Class" in J1 if that cell is empty.
 - `/apply/sports-product-manager/` — the **Sports Sales Manager (Wuye, Abuja, full time)** application (this role was called
   Sports Product Manager until 24 Nov 2026; the page address and formType kept the old name), 12 questions
   (Full Name, Gender, Age as at 31 October 2026, Phone, Email, Can you resume immediately, Do you currently live
@@ -239,6 +249,8 @@ function handleApply(data) {
   var yearsExperience = (data.yearsExperience || '').toString().trim();
   var salesExperience = (data.salesExperience || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // If the CV fails to save for any reason, we still record the
   // applicant's details rather than losing the submission — the Sheet
   // row just notes that the upload needs to be re-requested.
@@ -250,7 +262,9 @@ function handleApply(data) {
     cvLink = 'Upload failed - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), role, fullName, gender, phone, location, yearsExperience, salesExperience, cvLink]);
+  sheet.appendRow([new Date(), role, fullName, gender, phone, location, yearsExperience, salesExperience, cvLink, graduationClass]);
+  // Column J is the newer 'Graduation Class' column: label it once if the header cell is still empty.
+  if (sheet.getRange(1, 10).getValue() === '') sheet.getRange(1, 10).setValue('Graduation Class').setFontWeight('bold');
 
   return ContentService.createTextOutput(
     JSON.stringify({ status: 'success' })
@@ -398,7 +412,7 @@ function handleApplyStrategyOfficer(data) {
 var SALES_ASSISTANT_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
-  'Speaks Hausa', 'CV Link'
+  'Speaks Hausa', 'CV Link', 'Graduation Class'
 ];
 
 function getSalesAssistantSheet() {
@@ -429,6 +443,8 @@ function handleApplySalesAssistant(data) {
   var livesInAbuja = (data.livesInAbuja || '').toString().trim();
   var speaksHausa = (data.speaksHausa || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -439,7 +455,7 @@ function handleApplySalesAssistant(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, speaksHausa, cvLink]);
+  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, speaksHausa, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
 
@@ -524,7 +540,7 @@ var SMM_ROLE = 'Social Media Manager';
 var SMM_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
-  'Skills', 'CV Link'
+  'Skills', 'CV Link', 'Graduation Class'
 ];
 
 function getSocialMediaManagerSheet() {
@@ -554,6 +570,8 @@ function handleApplySocialMediaManager(data) {
   var livesInAbuja = (data.livesInAbuja || '').toString().trim();
   var skills = (data.skills || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -564,7 +582,7 @@ function handleApplySocialMediaManager(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), SMM_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, skills, cvLink]);
+  sheet.appendRow([new Date(), SMM_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, skills, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
 
@@ -584,7 +602,7 @@ var SALON_ROLE = 'Salon Manager';
 var SALON_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Area Council (LGA)',
-  'Worked in a Salon Before', 'CV Link'
+  'Worked in a Salon Before', 'CV Link', 'Graduation Class'
 ];
 
 function getSalonManagerSheet() {
@@ -614,6 +632,8 @@ function handleApplySalonManager(data) {
   var areaCouncil = (data.areaCouncil || '').toString().trim();
   var workedInSalon = (data.workedInSalon || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -624,7 +644,7 @@ function handleApplySalonManager(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), SALON_ROLE, fullName, gender, age, phone, email, resumeImmediately, areaCouncil, workedInSalon, cvLink]);
+  sheet.appendRow([new Date(), SALON_ROLE, fullName, gender, age, phone, email, resumeImmediately, areaCouncil, workedInSalon, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
 
@@ -645,7 +665,7 @@ var WELLNESS_ROLES = ['Operations Manager', 'Customer Service'];
 var WELLNESS_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
-  'Years of Experience', 'CV Link'
+  'Years of Experience', 'CV Link', 'Graduation Class'
 ];
 
 function getWellnessSheet(role) {
@@ -681,6 +701,8 @@ function handleApplyWellnessWuse2(data) {
   var livesInAbuja = (data.livesInAbuja || '').toString().trim();
   var yearsExperience = (data.yearsExperience || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -691,7 +713,7 @@ function handleApplyWellnessWuse2(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink]);
+  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   // Keep "2", "3"... as text so Sheets never turns the answer into a number or date.
@@ -721,7 +743,7 @@ function getWuyeOfficeSheet(config) {
   var headers = [
     'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 14 Dec 2026)',
     'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
-    'Years of Experience', config.question, 'CV Link'
+    'Years of Experience', config.question, 'CV Link', 'Graduation Class'
   ];
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(config.tab);
@@ -756,6 +778,8 @@ function handleApplyWuyeOfficeRoles(data) {
   var yearsExperience = (data.yearsExperience || '').toString().trim();
   var roleAnswer = (data.roleAnswer || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -766,7 +790,7 @@ function handleApplyWuyeOfficeRoles(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, roleAnswer, cvLink]);
+  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, roleAnswer, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   // Keep the answers as text so Sheets never turns "2 to 3 years" or a year into a date or number.
@@ -791,7 +815,7 @@ var SPM_ROLE = 'Sports Sales Manager';
 var SPM_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
-  'Sales Experience', 'E-commerce Experience', 'Excel and Google Sheets', 'Instagram Handle', 'CV Link'
+  'Sales Experience', 'E-commerce Experience', 'Excel and Google Sheets', 'Instagram Handle', 'CV Link', 'Graduation Class'
 ];
 
 function getSportsProductManagerSheet() {
@@ -824,6 +848,8 @@ function handleApplySportsProductManager(data) {
   var excelSheets = (data.excelSheets || '').toString().trim();
   var instagramHandle = (data.instagramHandle || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -834,7 +860,7 @@ function handleApplySportsProductManager(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), SPM_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, salesExperience, ecommerceExperience, excelSheets, instagramHandle, cvLink]);
+  sheet.appendRow([new Date(), SPM_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, salesExperience, ecommerceExperience, excelSheets, instagramHandle, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   // Keep the handle as text so "@name" is never read as a formula.
@@ -856,7 +882,7 @@ var ACC_ROLE = 'Accountant';
 var ACC_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
-  'ICAN Certified', 'Total Years of Experience (post NYSC)', 'CV Link'
+  'ICAN Certified', 'Total Years of Experience (post NYSC)', 'CV Link', 'Graduation Class'
 ];
 
 function getAccountantSheet() {
@@ -887,6 +913,8 @@ function handleApplyAccountant(data) {
   var icanCertified = (data.icanCertified || '').toString().trim();
   var yearsExperience = (data.yearsExperience || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -897,7 +925,7 @@ function handleApplyAccountant(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), ACC_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, icanCertified, yearsExperience, cvLink]);
+  sheet.appendRow([new Date(), ACC_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, icanCertified, yearsExperience, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   // Keep "5", "6"... as text so Sheets never turns the answer into a number or date.
@@ -918,7 +946,7 @@ var FSO_ROLE = 'Field Sales Officer';
 var FSO_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
-  'Years of Sales Experience', 'CV Link'
+  'Years of Sales Experience', 'CV Link', 'Graduation Class'
 ];
 
 function getFieldSalesOfficerSheet() {
@@ -948,6 +976,8 @@ function handleApplyFieldSalesOfficer(data) {
   var livesInAbuja = (data.livesInAbuja || '').toString().trim();
   var yearsExperience = (data.yearsExperience || '').toString().trim();
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -958,7 +988,7 @@ function handleApplyFieldSalesOfficer(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), FSO_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink]);
+  sheet.appendRow([new Date(), FSO_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
@@ -1244,7 +1274,7 @@ var PI_TAB = 'Paid Internship';
 var PI_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'LinkedIn URL', 'Can Resume Immediately', 'Location',
-  'Year of Graduation', 'University of Graduation', 'CV Link'
+  'Year of Graduation', 'University of Graduation', 'CV Link', 'Graduation Class'
 ];
 
 function getPaidInternshipSheet() {
@@ -1279,6 +1309,8 @@ function handleApplyPaidInternship(data) {
   var universityOther = (data.universityOther || '').toString().trim().substring(0, 120);
   if (university === 'Other') university = 'Other: ' + universityOther;
 
+  var graduationClass = (data.graduationClass || '').toString().trim();
+
   // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
   // the row says so (the website already blocks these; this is the backstop).
   var cvLink = '';
@@ -1289,7 +1321,7 @@ function handleApplyPaidInternship(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), PI_ROLE, fullName, gender, age, phone, email, linkedinUrl, resumeImmediately, location, graduationYear, university, cvLink]);
+  sheet.appendRow([new Date(), PI_ROLE, fullName, gender, age, phone, email, linkedinUrl, resumeImmediately, location, graduationYear, university, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
 

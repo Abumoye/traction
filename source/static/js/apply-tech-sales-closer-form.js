@@ -71,12 +71,13 @@ document.addEventListener('DOMContentLoaded', function () {
             phone: form.phone.value.trim(),
             location: form.location.value.trim(),
             yearsExperience: form.yearsExperience.value.trim(),
-            salesExperience: "N/A"
+            salesExperience: "N/A",
+            graduationClass: form.graduationClass.value.trim()
         };
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
 
         const requiredValid = data.fullName && data.gender && data.phone && data.location
-            && data.yearsExperience && cvFile;
+            && data.yearsExperience && data.graduationClass && cvFile;
 
         if (!requiredValid) {
             setStatus("Please fill in every field and attach your CV before submitting.", true);
