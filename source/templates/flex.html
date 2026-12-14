@@ -454,7 +454,7 @@
             {% if job.image %}<img src="{{ job.image }}" alt="{{ job.image_alt | default('') | e }}" width="1200" height="630" loading="lazy">{% else %}<span class="job-media-fallback" aria-hidden="true"><i class="fa-solid {{ job.icon | default('fa-briefcase') }}"></i></span>{% endif %}
           </div>
           <div class="job-card-inner">
-            <span class="job-badge{{ ' job-badge-closed' if not job.active else (' job-badge-soon' if job.soon else '') }}">{{ 'Closed' if not job.active else ('Closing soon' if job.soon else 'Open') }}</span>
+            <span class="job-badge{{ ' job-badge-closed' if not job.active else (' job-badge-soon' if job.soon else '') }}">{{ 'Closed' if not job.active else ('Closing soon' if job.soon else 'Available') }}</span>
             <h3 class="job-card-title">{{ job.title }}</h3>
             <p class="job-card-location"><i class="fa-solid fa-location-dot"></i> {{ job.location }}</p>
             {% if job.salary %}<p class="job-card-salary"><i class="fa-solid fa-money-bill-wave"></i> {{ job.salary }}</p>{% endif %}{% if job.closing %}<p class="job-card-salary job-card-closing{{ ' soon' if job.soon else '' }}"><i class="fa-regular fa-calendar"></i> {{ job.closing }}</p>{% endif %}
