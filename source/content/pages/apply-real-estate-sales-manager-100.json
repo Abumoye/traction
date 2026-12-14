@@ -16,14 +16,32 @@
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tolnigeria.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Careers", "item": "https://tolnigeria.com/apply/" },
-        { "@type": "ListItem", "position": 3, "name": "Real Estate Sales Manager", "item": "https://tolnigeria.com/apply/real-estate-sales-manager-100/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Real Estate Sales Manager",
+          "item": "https://tolnigeria.com/apply/real-estate-sales-manager-100/"
+        }
       ]
     }
   ],
   "hero": {
-    "back": { "href": "/apply/", "label": "Back to Careers" },
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
     "eyebrow": "We Are Hiring",
     "headline": "Real Estate Sales Manager",
     "sub": "We are hiring a Real Estate Sales Manager in Kado, Abuja. This is a sales-driven role with a real estate focus. Full-time · ₦450,000/month."
@@ -81,7 +99,10 @@
           "placeholder": "Gender",
           "input_type": "select",
           "required": true,
-          "options": ["Male", "Female"]
+          "options": [
+            "Male",
+            "Female"
+          ]
         },
         {
           "name": "phone",
@@ -96,21 +117,51 @@
           "placeholder": "Location in Abuja (Area Council)",
           "input_type": "select",
           "required": true,
-          "options": ["Abaji", "Abuja Municipal (AMAC)", "Bwari", "Gwagwalada", "Kuje", "Kwali"]
+          "options": [
+            "Abaji",
+            "Abuja Municipal (AMAC)",
+            "Bwari",
+            "Gwagwalada",
+            "Kuje",
+            "Kwali"
+          ]
         },
         {
           "name": "yearsExperience",
           "placeholder": "Years of Real Estate Experience",
           "input_type": "select",
           "required": true,
-          "options": ["1", "2", "3", "4", "5"]
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
         },
         {
           "name": "salesExperience",
           "placeholder": "Do You Have Real Estate Sales Experience?",
           "input_type": "select",
           "required": true,
-          "options": ["Yes", "No"]
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "graduationClass",
+          "placeholder": "Graduation Class",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "First class",
+            "Second Class Upper",
+            "Second Class Lower",
+            "Lower Class",
+            "Pass",
+            "Not applicable (no degree)"
+          ]
         },
         {
           "name": "cv",
@@ -123,5 +174,8 @@
       ]
     }
   ],
-  "scripts": ["/js/form-guard.js", "/js/apply-form.js"]
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-form.js"
+  ]
 }

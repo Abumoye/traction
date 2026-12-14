@@ -87,12 +87,13 @@ document.addEventListener('DOMContentLoaded', function () {
             email: form.email.value.trim(),
             resumeImmediately: form.resumeImmediately.value.trim(),
             livesInAbuja: form.livesInAbuja.value.trim(),
-            yearsExperience: form.yearsExperience.value.trim()
+            yearsExperience: form.yearsExperience.value.trim(),
+            graduationClass: form.graduationClass.value.trim()
         };
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
 
         if (!(data.fullName && data.gender && data.age && data.phone && data.email
-              && data.resumeImmediately && data.livesInAbuja && data.yearsExperience && cvFile)) {
+              && data.resumeImmediately && data.livesInAbuja && data.yearsExperience && data.graduationClass && cvFile)) {
             setStatus("Please fill in every field and attach your CV before submitting.", true);
             return;
         }

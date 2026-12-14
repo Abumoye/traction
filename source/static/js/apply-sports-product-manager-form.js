@@ -104,7 +104,8 @@ document.addEventListener('DOMContentLoaded', function () {
             salesExperience: form.salesExperience.value.trim(),
             ecommerceExperience: form.ecommerceExperience.value.trim(),
             excelSheets: form.excelSheets.value.trim(),
-            instagramHandle: cleanInstagram(form.instagramHandle.value)
+            instagramHandle: cleanInstagram(form.instagramHandle.value),
+            graduationClass: form.graduationClass.value.trim()
         };
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
 
@@ -115,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!(data.fullName && data.gender && data.age && data.phone && data.email
               && data.resumeImmediately && data.livesInAbuja && data.salesExperience
-              && data.ecommerceExperience && data.excelSheets && data.instagramHandle && cvFile)) {
+              && data.ecommerceExperience && data.excelSheets && data.instagramHandle && data.graduationClass && cvFile)) {
             setStatus("Please fill in every field and attach your CV before submitting.", true);
             return;
         }
