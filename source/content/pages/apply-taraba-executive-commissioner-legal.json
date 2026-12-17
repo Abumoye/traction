@@ -1,0 +1,231 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/taraba/executive-commissioner-legal/index.html",
+    "url": "/apply/taraba/executive-commissioner-legal/"
+  },
+  "meta": {
+    "title": "Executive Commissioner (Legal) Job, Taraba State | Traction Outsourcing",
+    "description": "Executive Commissioner, Legal, Taraba State Electricity Regulatory Commission (TSERC). Full-time appointment. 15+ years post-call experience. Apply online.",
+    "image": "/images/jobs/taraba-executive-commissioner-legal.jpg",
+    "image_height": 630,
+    "image_alt": "Woman in a barrister's wig and gown with her hands under her chin beside the Traction Outsourcing logo and an Apply Now button, for the Executive Commissioner (Legal) position"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Taraba Positions",
+          "item": "https://tolnigeria.com/apply/taraba/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Executive Commissioner, Legal",
+          "item": "https://tolnigeria.com/apply/taraba/executive-commissioner-legal/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/taraba/",
+      "label": "Back to Taraba Positions"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Executive Commissioner, Legal",
+    "sub": "The Taraba State Electricity Regulatory Commission (TSERC) is hiring a Executive Commissioner, Legal. Full-time appointment in Taraba State, Nigeria."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Taraba State, Nigeria",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Appointment",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "15+ Years' Experience",
+          "text": ""
+        },
+        {
+          "icon": "fa-building-columns",
+          "title": "Employer: TSERC",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "tight": true,
+      "heading": "Position Summary",
+      "paragraphs": [
+        "The Executive Commissioner, Legal, shall provide legal leadership and advisory support to the Commission, ensuring that its regulatory activities, policies, decisions and operations are consistent with applicable laws, regulations and statutory requirements."
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Key Roles and Responsibilities",
+          "items": [
+            "Provide legal advisory services on regulatory, institutional, contractual and operational matters, ensuring compliance with applicable electricity laws, regulations and statutory requirements.",
+            "Oversee the Commission's legal documentation, licensing, regulatory enforcement, dispute resolution, litigation and corporate governance matters."
+          ]
+        },
+        {
+          "heading": "Educational and Professional Requirements",
+          "items": [
+            "A minimum of a Bachelor's degree in Law (LL.B) and qualification to practise as a Barrister and Solicitor of the Supreme Court of Nigeria (BL). An LL.M or relevant postgraduate qualification will be an added advantage.",
+            "At least 15 years of post-call professional experience, including a minimum of five (5) years in senior legal management or executive regulatory positions. Candidates must demonstrate expertise in legal advisory services, corporate governance, statutory compliance and dispute resolution, with relevant experience in energy law and electricity sector regulation."
+          ]
+        },
+        {
+          "heading": "Please Note",
+          "items": [
+            "Priority consideration will be given to qualified indigenes of Taraba State.",
+            "Only shortlisted candidates will be contacted for further assessment.",
+            "All appointments shall be subject to the applicable terms and conditions.",
+            "No recruitment fee is payable at any stage of the application or selection process."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. Only shortlisted candidates will be contacted.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "tarabaIndigene",
+          "placeholder": "Are you an indigene of Taraba State?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "Years of relevant professional experience",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 15 years",
+            "15 to 19 years",
+            "20 to 24 years",
+            "25 years or more"
+          ]
+        },
+        {
+          "name": "currentPosition",
+          "placeholder": "Current or most recent position and organisation",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "highestQualification",
+          "placeholder": "Highest qualification",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Bachelor's degree",
+            "Master's degree",
+            "Doctorate (PhD)",
+            "Other"
+          ]
+        },
+        {
+          "name": "roleAnswer",
+          "placeholder": "Year you were called to the Nigerian Bar (e.g. 2005)",
+          "input_type": "number",
+          "required": true,
+          "min": 1970,
+          "max": 2026,
+          "title": "Enter the four-digit year you were called to the Bar"
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-taraba-form.js"
+  ]
+}

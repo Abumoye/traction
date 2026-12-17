@@ -40,6 +40,18 @@
       "type": "job-cards",
       "jobs": [
         {
+          "title": "Taraba State Electricity Regulatory Commission (TSERC): 4 Positions",
+          "location": "Taraba State, Nigeria",
+          "href": "/apply/taraba/",
+          "active": true,
+          "icon": "fa-bolt",
+          "image": "/images/jobs/taraba.jpg",
+          "image_alt": "Nigerian coat of arms and the Taraba State Government seal beside the Traction Outsourcing logo and an Apply Now button, for the Taraba State Electricity Regulatory Commission positions",
+          "cta_label": "View Positions",
+          "count": 4,
+          "datePosted": "2026-12-17"
+        },
+        {
           "title": "Credit Officer / Financial Services and Loan Processing Officer",
           "location": "Wuye, Abuja",
           "href": "/apply/credit-officer/",

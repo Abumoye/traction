@@ -19,6 +19,10 @@ All open roles live in one file: `source/content/jobs.json`. Every build reads i
 
 Jobs no longer expire. A job with `"status": "open"` in `jobs.json` stays open, with its page, form, card and feed entry, until someone closes it by hand (see "Close a job" below). Nothing is shown about a closing date: there is no "Closes ..." line on the card, no "Closing soon" badge, no "Closing date" sentence on the job page, and the `JobPosting` markup and both feeds carry no `validThrough` / `<expirationdate>`. `workingDaysOpen`, `validThrough` and `content/holidays.json` are no longer used.
 
+## Jobs for a named employer (the Taraba positions)
+
+A job can carry `"employer": "Name"` (the Taraba roles use `Taraba State Electricity Regulatory Commission (TSERC)`). The `JobPosting` markup and both feeds then name that body as the hiring organisation instead of Traction, with no logo, address or website invented for it. Our clients are never named on the site: write the employer as the body the employment is with, as on the Taraba pages. `locality` may be empty (the Taraba roles have only `region` "Taraba"), in which case no city is written to the markup or the feeds. The four Taraba roles live under `/apply/taraba/` (hub page `apply-taraba.json`, job pages `apply-taraba-<role>.json`), count in the "Careers (N)" menu and the Open tab, and post to the form handler `apply-taraba-roles` (four tabs named "Taraba - ...").
+
 ## Remote jobs
 
 Set `"remote": true` on a job and leave out `locality`, `region` and `streetAddress`. The markup then uses `jobLocationType: TELECOMMUTE` with Nigeria as the allowed applicant country, and the feeds say "remote". The visible page must also say the role is remote.
