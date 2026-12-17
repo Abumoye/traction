@@ -136,6 +136,11 @@ expired roles (also newest first) at the end. Roles posted on the same day keep
 the order they have in `apply.json`. A new role only needs its card added and a
 `datePosted` in `content/jobs.json`.
 
+A card can also be a group card that opens a page of more cards instead of one
+job (for example the Taraba card, `/apply/taraba/`). Give it `"count": N` (how
+many roles it holds) and its own `datePosted`; it has no entry in `jobs.json`
+and is ranked by that date. `/apply/taraba/` re-uses the same card sorting.
+
 ## Event cards (images and "CLOSED")
 
 The cards in the "Upcoming Events" grid on `/services/events/` live in

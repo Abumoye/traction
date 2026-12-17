@@ -439,13 +439,19 @@ def build_jobposting_schema(job):
         "identifier": {"@type": "PropertyValue", "name": SITE_NAME, "value": job["id"]},
         "datePosted": job["datePosted"],
         **({"employmentType": job["employmentType"]} if job.get("employmentType") else {}),
-        "hiringOrganization": {
-            "@type": "Organization",
-            "name": SITE_NAME,
-            "sameAs": SITE_URL + "/",
-            "logo": SITE_LOGO,
-            "address": SITE_ADDRESS,
-        },
+        "hiringOrganization": (
+            # A role whose employer is another body (job["employer"], e.g. a state
+            # commission) names that employer; no website, logo or address is invented for it.
+            {"@type": "Organization", "name": job["employer"]}
+            if job.get("employer")
+            else {
+                "@type": "Organization",
+                "name": SITE_NAME,
+                "sameAs": SITE_URL + "/",
+                "logo": SITE_LOGO,
+                "address": SITE_ADDRESS,
+            }
+        ),
         **(
             {
                 # Fully remote (Google's TELECOMMUTE): no physical jobLocation,
@@ -459,7 +465,7 @@ def build_jobposting_schema(job):
                     "@type": "Place",
                     "address": {
                         "@type": "PostalAddress",
-                        "addressLocality": job["locality"],
+                        **({"addressLocality": job["locality"]} if job.get("locality") else {}),
                         "addressRegion": job["region"],
                         "addressCountry": "NG",
                     },
@@ -536,7 +542,9 @@ def mark_careers_cards(data, all_jobs):
         def rank(card):
             job = by_url.get(card.get("href"))
             if not job:
-                return (0, "")
+                # A card that is not one job (for example a group of roles under its own page)
+                # may carry its own "datePosted" so it sorts with the open roles.
+                return (0, card.get("datePosted", ""))
             return (0 if job["state"] == "open" else 1, job["datePosted"])
         cards = sec.get("jobs", [])
         cards.sort(key=lambda c: rank(c)[1], reverse=True)
@@ -634,11 +642,11 @@ def write_job_feeds(open_jobs):
             "title": j["title"],
             "url": SITE_URL + j["url"],
             "applyUrl": SITE_URL + j["url"],
-            "company": SITE_NAME,
+            "company": j.get("employer") or SITE_NAME,
             "location": (
                 {"remote": True, "country": "Nigeria", "countryCode": "NG"}
                 if j.get("remote")
-                else {"city": j["locality"], "state": REGION_NAMES.get(j["region"], j["region"]), "country": "Nigeria", "countryCode": "NG"}
+                else {**({"city": j["locality"]} if j.get("locality") else {}), "state": REGION_NAMES.get(j["region"], j["region"]), "country": "Nigeria", "countryCode": "NG"}
             ),
             "employmentType": j.get("employmentType"),
             "datePosted": j["datePosted"],
@@ -660,11 +668,11 @@ def write_job_feeds(open_jobs):
                 f"    <date><![CDATA[{j['datePosted']}]]></date>",
                 f"    <referencenumber><![CDATA[{j['id']}]]></referencenumber>",
                 f"    <url><![CDATA[{SITE_URL + j['url']}]]></url>",
-                f"    <company><![CDATA[{SITE_NAME}]]></company>",
+                f"    <company><![CDATA[{j.get('employer') or SITE_NAME}]]></company>",
                 *(
                     ["    <remote><![CDATA[true]]></remote>"]
                     if j.get("remote")
-                    else [f"    <city><![CDATA[{j['locality']}]]></city>", f"    <state><![CDATA[{j['region']}]]></state>"]
+                    else ([f"    <city><![CDATA[{j['locality']}]]></city>"] if j.get("locality") else []) + [f"    <state><![CDATA[{j['region']}]]></state>"]
                 ),
                 "    <country><![CDATA[NG]]></country>",
                 f"    <description><![CDATA[{job_description_html(j)}]]></description>"]
@@ -1064,8 +1072,9 @@ def render_json_page(json_path: Path):
         apply_job_page_state(data, job)
         if job["state"] == "open" and "JobPosting" not in existing_types:
             schema.append(build_jobposting_schema(job))
-    if route["url"] == "/apply/":
+    if route["url"] in ("/apply/", "/apply/taraba/"):
         mark_careers_cards(data, all_jobs)
+    if route["url"] == "/apply/":
         if "CollectionPage" not in existing_types:
             schema.append(build_careers_collection_schema(open_jobs, data.get("meta", {})))
 

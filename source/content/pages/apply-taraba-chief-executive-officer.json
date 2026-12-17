@@ -1,0 +1,235 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/taraba/chief-executive-officer/index.html",
+    "url": "/apply/taraba/chief-executive-officer/"
+  },
+  "meta": {
+    "title": "Chief Executive Officer Job, Taraba State (TSERC) | Traction Outsourcing",
+    "description": "Chief Executive Officer, Taraba State Electricity Regulatory Commission (TSERC). Full-time appointment in Taraba State. 15+ years' executive experience. Apply online.",
+    "image": "/images/jobs/taraba-chief-executive-officer.jpg",
+    "image_height": 630,
+    "image_alt": "Smiling man in a light grey suit beside the Traction Outsourcing logo and an Apply Now button, for the Chief Executive Officer position"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Taraba Positions",
+          "item": "https://tolnigeria.com/apply/taraba/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chief Executive Officer",
+          "item": "https://tolnigeria.com/apply/taraba/chief-executive-officer/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/taraba/",
+      "label": "Back to Taraba Positions"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Chief Executive Officer",
+    "sub": "The Taraba State Electricity Regulatory Commission (TSERC) is hiring a Chief Executive Officer. Full-time appointment in Taraba State, Nigeria."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 4,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Taraba State, Nigeria",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Appointment",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "15+ Years' Experience",
+          "text": ""
+        },
+        {
+          "icon": "fa-building-columns",
+          "title": "Employer: TSERC",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "tight": true,
+      "heading": "Position Summary",
+      "paragraphs": [
+        "The successful candidate will provide strategic and operational leadership for the Commission, oversee the implementation of its policies and regulatory decisions, and ensure the effective administration and regulation of the electricity sector in Taraba State."
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Key Roles and Responsibilities",
+          "items": [
+            "Serve as the Chief Executive and Accounting Officer of the Commission, providing overall strategic, administrative, financial and operational leadership.",
+            "Oversee the day-to-day management and implementation of the Commission's policies, decisions and strategic objectives, ensuring effective institutional performance.",
+            "Ensure the prudent management of the Commission's human, financial and material resources, promoting accountability, efficiency and regulatory effectiveness."
+          ]
+        },
+        {
+          "heading": "Educational and Professional Requirements",
+          "items": [
+            "A minimum of a Bachelor's degree in Public Administration, Accounting, Economics, Finance or a related discipline. A Master's degree will be an added advantage. Candidates must have at least 15 years of relevant executive experience, including a minimum of five (5) years in senior management or executive leadership positions.",
+            "Demonstrable expertise in electricity regulation, power sector governance, tariff administration, regulatory finance, strategic leadership, financial management and regulatory compliance."
+          ]
+        },
+        {
+          "heading": "Please Note",
+          "items": [
+            "Priority consideration will be given to qualified indigenes of Taraba State.",
+            "Only shortlisted candidates will be contacted for further assessment.",
+            "All appointments shall be subject to the applicable terms and conditions.",
+            "No recruitment fee is payable at any stage of the application or selection process."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. Only shortlisted candidates will be contacted.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "tarabaIndigene",
+          "placeholder": "Are you an indigene of Taraba State?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "Years of relevant professional experience",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 15 years",
+            "15 to 19 years",
+            "20 to 24 years",
+            "25 years or more"
+          ]
+        },
+        {
+          "name": "currentPosition",
+          "placeholder": "Current or most recent position and organisation",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "highestQualification",
+          "placeholder": "Highest qualification",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Bachelor's degree",
+            "Master's degree",
+            "Doctorate (PhD)",
+            "Other"
+          ]
+        },
+        {
+          "name": "roleAnswer",
+          "placeholder": "How many years have you worked in senior management or executive leadership?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 5 years",
+            "5 to 9 years",
+            "10 to 14 years",
+            "15 years or more"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-taraba-form.js"
+  ]
+}

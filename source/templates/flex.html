@@ -433,7 +433,11 @@
     {% elif sec.type == 'job-cards' %}
       {% if sec.heading %}<h2 class="section-title reveal">{{ sec.heading }}</h2>{% endif %}
       {% if sec.sub %}<p class="section-sub reveal">{{ sec.sub }}</p>{% endif %}
-      {% set open_n = sec.jobs | selectattr('active') | list | length %}
+      {# A card may stand for a group of roles on its own page: "count" (default 1) says how many roles it holds, so the tab numbers add up to the real number of roles. #}
+      {% set ns = namespace(open=0, total=0) %}
+      {% for job in sec.jobs %}{% set ns.total = ns.total + (job.count | default(1)) %}{% if job.active %}{% set ns.open = ns.open + (job.count | default(1)) %}{% endif %}{% endfor %}
+      {% set open_n = ns.open %}
+      {% set total_n = ns.total %}
       {% if sec.toolbar %}
       <div class="careers-toolbar reveal" data-careers-toolbar>
         <label class="careers-search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>
@@ -441,9 +445,9 @@
           <input type="search" id="careersSearch" placeholder="Filter by title or location..." autocomplete="off">
         </label>
         <div class="careers-tabs" role="group" aria-label="Filter roles">
-          <button type="button" class="active" data-filter="all" aria-pressed="true">All roles ({{ sec.jobs | length }})</button>
+          <button type="button" class="active" data-filter="all" aria-pressed="true">All roles ({{ total_n }})</button>
           <button type="button" data-filter="open" aria-pressed="false">Open ({{ open_n }})</button>
-          <button type="button" data-filter="closed" aria-pressed="false">Closed ({{ sec.jobs | length - open_n }})</button>
+          <button type="button" data-filter="closed" aria-pressed="false">Closed ({{ total_n - open_n }})</button>
         </div>
       </div>
       {% endif %}

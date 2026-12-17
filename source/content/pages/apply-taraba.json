@@ -1,0 +1,145 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/taraba/index.html",
+    "url": "/apply/taraba/"
+  },
+  "meta": {
+    "title": "Taraba State Electricity Regulatory Commission Jobs | Traction Outsourcing",
+    "description": "Four senior appointments at the Taraba State Electricity Regulatory Commission (TSERC): Chief Executive Officer and three Executive Commissioners. Apply online.",
+    "image": "/images/jobs/taraba.jpg",
+    "image_height": 630,
+    "image_alt": "Nigerian coat of arms and the Taraba State Government seal beside the Traction Outsourcing logo and an Apply Now button, for the Taraba State Electricity Regulatory Commission positions"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Taraba Positions",
+          "item": "https://tolnigeria.com/apply/taraba/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Taraba State Electricity Regulatory Commission (TSERC) positions",
+      "url": "https://tolnigeria.com/apply/taraba/",
+      "description": "Chief Executive Officer and Executive Commissioner positions at the Taraba State Electricity Regulatory Commission (TSERC).",
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 4,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://tolnigeria.com/apply/taraba/chief-executive-officer/",
+            "name": "Chief Executive Officer - Taraba State"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://tolnigeria.com/apply/taraba/executive-commissioner-legal/",
+            "name": "Executive Commissioner, Legal - Taraba State"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://tolnigeria.com/apply/taraba/executive-commissioner-engineering-standards/",
+            "name": "Executive Commissioner, Engineering & Standards - Taraba State"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://tolnigeria.com/apply/taraba/executive-commissioner-finance-economic-affairs/",
+            "name": "Executive Commissioner, Finance & Economic Affairs - Taraba State"
+          }
+        ]
+      }
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "Careers",
+    "headline": "Taraba State Electricity Regulatory Commission (TSERC) Positions",
+    "sub": "Applications are invited from suitably qualified, experienced and competent professionals for appointment to the positions of Chief Executive Officer and Executive Commissioners of the Taraba State Electricity Regulatory Commission (TSERC), through the Ministry of Energy and Economic Development.",
+    "padding_bottom": "20px"
+  },
+  "sections": [
+    {
+      "type": "job-cards",
+      "tight": true,
+      "jobs": [
+        {
+          "title": "Chief Executive Officer",
+          "location": "Taraba State, Nigeria",
+          "href": "/apply/taraba/chief-executive-officer/",
+          "active": true,
+          "icon": "fa-user-tie",
+          "image": "/images/jobs/taraba-chief-executive-officer.jpg",
+          "image_alt": "Smiling man in a light grey suit beside the Traction Outsourcing logo and an Apply Now button, for the Chief Executive Officer position"
+        },
+        {
+          "title": "Executive Commissioner, Legal",
+          "location": "Taraba State, Nigeria",
+          "href": "/apply/taraba/executive-commissioner-legal/",
+          "active": true,
+          "icon": "fa-scale-balanced",
+          "image": "/images/jobs/taraba-executive-commissioner-legal.jpg",
+          "image_alt": "Woman in a barrister's wig and gown with her hands under her chin beside the Traction Outsourcing logo and an Apply Now button, for the Executive Commissioner (Legal) position"
+        },
+        {
+          "title": "Executive Commissioner, Engineering & Standards",
+          "location": "Taraba State, Nigeria",
+          "href": "/apply/taraba/executive-commissioner-engineering-standards/",
+          "active": true,
+          "icon": "fa-bolt",
+          "image": "/images/jobs/taraba-executive-commissioner-engineering-standards.jpg",
+          "image_alt": "Man in a dark pinstripe suit and navy tie beside the Traction Outsourcing logo and an Apply Now button, for the Executive Commissioner (Engineering & Standards) position"
+        },
+        {
+          "title": "Executive Commissioner, Finance & Economic Affairs",
+          "location": "Taraba State, Nigeria",
+          "href": "/apply/taraba/executive-commissioner-finance-economic-affairs/",
+          "active": true,
+          "icon": "fa-chart-line",
+          "image": "/images/jobs/taraba-executive-commissioner-finance-economic-affairs.jpg",
+          "image_alt": "Smiling bearded man with glasses in a blue blazer beside the Traction Outsourcing logo and an Apply Now button, for the Executive Commissioner (Finance & Economic Affairs) position"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "tight": true,
+      "heading": "Please Note",
+      "paragraphs": [
+        "Priority consideration will be given to qualified indigenes of Taraba State.",
+        "Only shortlisted candidates will be contacted for further assessment.",
+        "All appointments shall be subject to the applicable terms and conditions.",
+        "No recruitment fee is payable at any stage of the application or selection process."
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/careers-filter.js"
+  ]
+}

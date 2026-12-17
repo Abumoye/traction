@@ -46,6 +46,18 @@ sheet used by the other forms on the site. It powers:
   use formType `apply-wuye-office-roles` and one shared form script (`/js/apply-wuye-office-form.js`, which picks the role
   from the page address); entries are saved on their own tabs named **Credit Officer**, **Front Desk Receptionist**,
   **Risk Analyst - Compliance Officer**, **Personal Assistant** and **Experienced Lawyer**.
+- `/apply/taraba/chief-executive-officer/`, `/apply/taraba/executive-commissioner-legal/`,
+  `/apply/taraba/executive-commissioner-engineering-standards/` and
+  `/apply/taraba/executive-commissioner-finance-economic-affairs/` — the four **Taraba State Electricity Regulatory
+  Commission (TSERC)** positions (added 17 Dec 2026; the employer is shown as TSERC and the recruiting client is never named).
+  Questions: Full Name, Gender, Phone, Email, Are you an indigene of Taraba State, Years of relevant professional experience
+  (Less than 15 years, 15 to 19, 20 to 24, 25 or more), Current or most recent position and organisation, Highest qualification,
+  one role question (CEO: years in senior leadership; Legal: year called to the Nigerian Bar; Engineering & Standards: COREN
+  registered Yes/No; Finance & Economic Affairs: professional certification ICAN / ACCA / CFA / Other / None) and a CV as a PDF.
+  There is no age, no Graduation Class and no other document upload. All four use formType `apply-taraba-roles` and one shared
+  form script (`/js/apply-taraba-form.js`, which picks the role from the page address); entries are saved on their own tabs
+  named **Taraba - CEO**, **Taraba - Legal**, **Taraba - Engineering** and **Taraba - Finance** (12 columns, the role question
+  is column 11, CV Link is column 12). The page shows no deadline and no client email address on purpose.
 - **Graduation Class (added 14 Dec 2026):** these forms have a compulsory dropdown "Graduation Class" (First class, Second Class
   Upper, Second Class Lower, Lower Class, Pass, Not applicable (no degree)), placed just above the CV upload and sent as
   `graduationClass`: Credit Officer, Front Desk Receptionist, Risk Analyst / Compliance Officer, Personal Assistant,
@@ -195,6 +207,10 @@ function doPost(e) {
 
   if (data.formType === 'apply-wuye-office-roles') {
     return handleApplyWuyeOfficeRoles(data);
+  }
+
+  if (data.formType === 'apply-taraba-roles') {
+    return handleApplyTarabaRoles(data);
   }
 
   if (data.formType === 'apply-sports-product-manager') {
@@ -796,6 +812,82 @@ function handleApplyWuyeOfficeRoles(data) {
   // Keep the answers as text so Sheets never turns "2 to 3 years" or a year into a date or number.
   sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
   sheet.getRange(row, 11).setNumberFormat('@').setValue(roleAnswer);
+
+  return ContentService.createTextOutput(
+    JSON.stringify({ status: 'success' })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ===================== TARABA STATE ELECTRICITY REGULATORY COMMISSION (TSERC) ROLES ===================== */
+
+// The four Taraba positions (Chief Executive Officer and three Executive Commissioners) share one
+// handler. Each role gets its own tab in this spreadsheet, created automatically with its header row
+// on the first application. Only the four role names below are accepted, so nobody can create stray
+// tabs. Each role has one extra question (column "Role Question") whose heading differs per role.
+// The free-text and dropdown answers are stored as text so Sheets never turns them into dates,
+// numbers or formulas. CV is PDF only, saved in the same Drive folder as the other CVs.
+var TARABA_ROLES = {
+  'Chief Executive Officer': { tab: 'Taraba - CEO', question: 'Years in Senior Leadership' },
+  'Executive Commissioner - Legal': { tab: 'Taraba - Legal', question: 'Year Called to the Bar' },
+  'Executive Commissioner - Engineering & Standards': { tab: 'Taraba - Engineering', question: 'COREN Registered' },
+  'Executive Commissioner - Finance & Economic Affairs': { tab: 'Taraba - Finance', question: 'Professional Certification' }
+};
+
+function getTarabaSheet(config) {
+  var headers = [
+    'Timestamp', 'Role', 'Full Name', 'Gender', 'Phone Number', 'Email', 'Taraba State Indigene',
+    'Years of Experience', 'Current Position and Organisation', 'Highest Qualification', config.question, 'CV Link'
+  ];
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(config.tab);
+  if (!sheet) sheet = ss.insertSheet(config.tab);
+
+  var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, headers.length).getValues()[0] : [];
+  if (current.join('|') !== headers.join('|')) {
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+    // Phone column is plain text so the leading 0 (e.g. 08052033145) is kept.
+    sheet.getRange(2, 5, sheet.getMaxRows() - 1, 1).setNumberFormat('@');
+  }
+  return sheet;
+}
+
+function handleApplyTarabaRoles(data) {
+  var role = (data.role || '').toString().trim();
+  if (!Object.prototype.hasOwnProperty.call(TARABA_ROLES, role)) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'error', message: 'Unknown role.' })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+  var sheet = getTarabaSheet(TARABA_ROLES[role]);
+
+  var fullName = (data.fullName || '').toString().trim();
+  var gender = (data.gender || '').toString().trim();
+  var phone = (data.phone || '').toString().replace(/\D/g, '');
+  var email = (data.email || '').toString().trim();
+  var indigene = (data.tarabaIndigene || '').toString().trim();
+  var yearsExperience = (data.yearsExperience || '').toString().trim();
+  var currentPosition = (data.currentPosition || '').toString().trim().slice(0, 150);
+  var highestQualification = (data.highestQualification || '').toString().trim();
+  var roleAnswer = (data.roleAnswer || '').toString().trim();
+
+  // CV: PDF only. Anything that is not a real PDF is not saved to Drive, and
+  // the row says so (the website already blocks these; this is the backstop).
+  var cvLink = '';
+  try {
+    cvLink = saveCvToDrive(data.cvBase64, data.cvFileName, 'application/pdf', fullName, true);
+  } catch (err) {
+    Logger.log('CV upload failed: ' + err);
+    cvLink = 'Upload failed or not a PDF - contact applicant for CV';
+  }
+
+  // The typed answers are written to text-formatted cells (not appended), so a value that starts with
+  // "=" or "+" is kept as plain text and never runs as a formula.
+  var row = sheet.getLastRow() + 1;
+  sheet.getRange(row, 2, 1, 11).setNumberFormat('@');
+  sheet.getRange(row, 2, 1, 11).setValues([[role, fullName, gender, phone, email, indigene,
+    yearsExperience, currentPosition, highestQualification, roleAnswer, cvLink]]);
+  sheet.getRange(row, 1).setNumberFormat('yyyy-mm-dd hh:mm:ss').setValue(new Date());
 
   return ContentService.createTextOutput(
     JSON.stringify({ status: 'success' })
