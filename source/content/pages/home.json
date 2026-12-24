@@ -21,7 +21,7 @@
         "TOL Nigeria"
       ],
       "url": "https://tolnigeria.com/",
-      "description": "Traction Outsourcing Limited is a HR and management consulting firm in Abuja, Nigeria. Providing talent acquisition, HR outsourcing, and corporate restructuring services across Africa.",
+      "description": "Traction Outsourcing Limited is a HR and management consulting firm in Abuja, Nigeria. Providing talent acquisition, HR outsourcing, and corporate restructuring services across Africa. Its real estate arm, Traction Properties and Managers, offers property management and brokerage.",
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
@@ -89,20 +89,27 @@
         {
           "@type": "ListItem",
           "position": 8,
+          "name": "Real Estate Brokerage & Management",
+          "description": "Traction Properties and Managers: property management (tenant verification, rent collection, facility management, legal support), plus verified homes and land for sale and rent.",
+          "url": "https://tolnigeria.com/real-estate/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
           "name": "Books & Resources",
           "description": "Nigerian Bosses Are Bad, the free e-book by founder Prince Elijah Abumoye, plus free resources for HR professionals and organizations.",
           "url": "https://tolnigeria.com/resources/"
         },
         {
           "@type": "ListItem",
-          "position": 9,
+          "position": 10,
           "name": "T-ICR 2026 — International Corporate Retreat Kigali",
           "description": "Join CEOs and executives in Kigali, Rwanda (Nov 22-30, 2026) for the Traction Outsourcing International Corporate Retreat.",
           "url": "https://tolnigeria.com/services/events/kigali/"
         },
         {
           "@type": "ListItem",
-          "position": 10,
+          "position": 11,
           "name": "Articles & Business Insights",
           "description": "Thought leadership on HR compliance, business traction, and corporate governance in Nigeria.",
           "url": "https://tolnigeria.com/articles/"
@@ -115,6 +122,12 @@
       "name": "Traction Outsourcing Limited",
       "image": "https://tolnigeria.com/images/traction-opengraph.png",
       "@id": "https://tolnigeria.com/#localbusiness",
+      "description": "Traction Outsourcing Limited is an HR, management consulting and real estate firm in Abuja, Nigeria. Its real estate arm, Traction Properties and Managers, offers property management and real estate brokerage.",
+      "subOrganization": {
+        "@type": "RealEstateAgent",
+        "name": "Traction Properties and Managers",
+        "url": "https://tolnigeria.com/real-estate/"
+      },
       "url": "https://tolnigeria.com/",
       "telephone": "+234-805-203-3145",
       "priceRange": "₦₦",
@@ -161,13 +174,13 @@
     "url": "/"
   },
   "meta": {
-    "title": "Traction Outsourcing Limited | HR & Management Consulting",
-    "description": "Traction Outsourcing Limited: HR and business consulting in Abuja, Nigeria. Talent acquisition, HR outsourcing, and corporate restructuring across Africa",
+    "title": "Traction Outsourcing Limited | HR, Consulting & Real Estate",
+    "description": "Traction Outsourcing Limited: HR, consulting and real estate in Abuja, Nigeria. Recruitment, HR outsourcing, restructuring, property management and brokerage.",
     "image_alt": "Traction Outsourcing Limited team headshots beside the company logo and the tagline Built by Africans, for Africa."
   },
   "hero": {
     "headline": "Traction Outsourcing Limited",
-    "sub": "From setting up investor-ready startups to managing outsourced teams and corporate retreats, Traction Outsourcing Limited builds the operational frameworks your business needs to thrive in Nigeria.",
+    "sub": "From setting up investor-ready startups to managing outsourced teams, corporate retreats and real estate, Traction Outsourcing Limited builds the operational frameworks your business needs to thrive in Nigeria.",
     "primary_cta": {
       "label": "Book a Free Clarity Call",
       "popup": true
@@ -229,13 +242,14 @@
       "href": "/services/corporate-restructuring/"
     },
     {
-      "icon": "fa-compass",
-      "title": "Business Advisory",
-      "text": "Practical strategic planning, feasibility studies and negotiation support for entrepreneurs navigating growth, market entry and critical structural business decisions.",
+      "icon": "fa-building",
+      "theme": "properties",
+      "title": "Real Estate Brokerage & Management",
+      "text": "Hand your property to a professional team. We vet tenants, collect rent, maintain your building and send monthly reports, and help buyers find verified homes and land with instalment plans.",
       "cta": "Learn more about",
-      "cta_name": "Business Advisory",
-      "cta_short": "Advisory",
-      "href": "/services/business-advisory/"
+      "cta_name": "Traction Properties",
+      "cta_short": "Properties",
+      "href": "/real-estate/"
     }
   ],
   "why_us": {
@@ -368,7 +382,7 @@
     "entries": [
       {
         "q": "What does Traction Outsourcing do?",
-        "a": "Traction Outsourcing Limited is a management consulting and HR solutions firm based in Abuja, Nigeria, serving clients across all major industries throughout Africa. Services include talent acquisition, HR process outsourcing, learning and development, startup structuring, corporate restructuring, business strategy consulting, and corporate retreats. Traction Outsourcing Recruitment Services, the recruitment arm of the firm, connects businesses with vetted, qualified talent across sectors."
+        "a": "Traction Outsourcing Limited is a management consulting and HR solutions firm based in Abuja, Nigeria, serving clients across all major industries throughout Africa. Services include talent acquisition, HR process outsourcing, learning and development, startup structuring, corporate restructuring, business strategy consulting, and corporate retreats. Traction Outsourcing Recruitment Services, the recruitment arm of the firm, connects businesses with vetted, qualified talent across sectors. Traction Properties and Managers, the real estate arm, offers property management and real estate brokerage."
       },
       {
         "q": "Where is Traction Outsourcing located in Abuja?",
@@ -376,7 +390,11 @@
       },
       {
         "q": "Is Traction Outsourcing a management consulting firm in Nigeria?",
-        "a": "Yes. Traction Outsourcing operates as a management consulting and business advisory firm serving companies across Nigeria, with a particular focus on staffing, HR, structuring, and governance work for growing businesses and SMEs."
+        "a": "Yes. Traction Outsourcing operates as a management consulting and business advisory firm serving companies across Nigeria, with a particular focus on staffing, HR, structuring, and governance work for growing businesses and SMEs. It also runs a real estate arm, Traction Properties and Managers."
+      },
+      {
+        "q": "Does Traction Outsourcing offer real estate services?",
+        "a": "Yes. Traction Properties and Managers is the real estate arm of Traction Outsourcing Limited. It manages property for owners (tenant verification, rent collection, tenant management, facility management and legal support) and helps buyers find verified homes and land for sale and rent. See https://tolnigeria.com/real-estate/ for current listings."
       },
       {
         "q": "How do I get started with Traction Outsourcing?",
