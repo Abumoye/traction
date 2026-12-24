@@ -1,181 +1,21 @@
 {
   "_route": {
-    "template": "flex.html",
+    "template": "redirect.html",
     "output": "real-estate/estate-lands/index.html",
     "url": "/real-estate/estate-lands/"
   },
-  "brand": "properties",
   "meta": {
-    "title": "Affordable Estate Lands in Abuja | Traction Properties",
-    "description": "Buy affordable estate land in Abuja. Plots available in Kuje, Jikwoyi, Asokoro 2, Asokoro 2 behind NAF Valley Estate, Katampe Extension 2, and Guzape. Prices from N3,000,000. Contact Traction Properties today.",
-    "image": "/images/og/og-traction-properties.jpg",
-    "image_alt": "White text/logo card on a solid dark blue background, showing a white house-shaped roof icon beside the wordmark 'traction Properties & Managers'."
+    "title": "Page moved | Traction Properties",
+    "description": "This page has moved to Land for Sale in Abuja."
   },
-  "schema": [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Traction Properties and Managers",
-      "url": "https://tolnigeria.com/real-estate/"
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://tolnigeria.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Traction Properties",
-          "item": "https://tolnigeria.com/real-estate/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Estate Lands in Abuja",
-          "item": "https://tolnigeria.com/real-estate/estate-lands/"
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Affordable Estate Lands in Abuja",
-      "description": "Buy affordable estate land in Abuja with verified titles and flexible payment plans. Plots available in Guzape, Asokoro 2, Asokoro 2 behind NAF Valley Estate, Katampe Extension 2, Jikwoyi, and Kuje, starting from ₦3,000,000.",
-      "url": "https://tolnigeria.com/real-estate/estate-lands/",
-      "serviceType": "Real Estate Land Sales",
-      "areaServed": "Abuja, Nigeria",
-      "provider": {
-        "@type": "RealEstateAgent",
-        "name": "Traction Properties and Managers",
-        "url": "https://tolnigeria.com/real-estate/"
-      },
-      "image": "https://tolnigeria.com/images/og/og-traction-properties.jpg"
-    }
-  ],
-  "hero": {
-    "eyebrow": "Prime Real Estate · Abuja, Nigeria",
-    "headline": "Affordable Estate Lands In Abuja.",
-    "sub": "Own a piece of Nigeria's capital city. Verified titles, flexible payment plans, and prime locations across the FCT. Starting from ₦3,000,000.",
-    "actions": [
-      {
-        "label": "View All Locations",
-        "href": "#locations",
-        "style": "btn-primary"
-      },
-      {
-        "label": "Enquire About Land",
-        "style": "btn-ghost",
-        "popup": true
-      }
-    ]
-  },
-  "sections": [
-    {
-      "type": "grid",
-      "columns": 4,
-      "style": "icon-list",
-      "entries": [
-        {
-          "icon": "fa-certificate",
-          "title": "Verified Land Titles",
-          "text": ""
-        },
-        {
-          "icon": "fa-shield-alt",
-          "title": "Secure Transactions",
-          "text": ""
-        },
-        {
-          "icon": "fa-handshake",
-          "title": "Flexible Payment Plans",
-          "text": ""
-        },
-        {
-          "icon": "fa-map-marked-alt",
-          "title": "6 Prime Locations",
-          "text": ""
-        },
-        {
-          "icon": "fa-phone-alt",
-          "title": "24/7 Client Support",
-          "text": ""
-        }
-      ]
-    },
-    {
-      "type": "grid",
-      "id": "locations",
-      "heading": "<span class=\"eyebrow\">Available Plots</span><br>Choose Your Location",
-      "sub": "Five carefully selected locations across Abuja, from emerging growth corridors to established premium districts.",
-      "columns": 3,
-      "entries": [
-        {
-          "title": "Guzape",
-          "property_id": "L-104AB",
-          "product_type": "Estate land plot",
-          "text": "<span style=\"font-size:12px;color:var(--ink-faint);\">Abuja Municipal Area Council · AMAC</span><br><br>✓ Minutes from Asokoro and the Central District<br>✓ Premium residential community, rapidly developing<br>✓ High appreciation rate year on year<br>✓ Gazette and survey plan available<br><br><strong>From ₦3,000,000</strong> <span style=\"font-size:12px;color:var(--ink-faint);\">Per plot · Price may vary by size</span>",
-          "cta": "Enquire About Guzape",
-          "popup": "estate land in Guzape, Abuja (ID: L-104AB)"
-        },
-        {
-          "title": "Asokoro 2",
-          "property_id": "L-105AB",
-          "product_type": "Estate land plot",
-          "text": "<span style=\"font-size:12px;color:var(--ink-faint);\">Abuja Municipal Area Council · AMAC</span><br><br>✓ Extension of Asokoro, Abuja's diplomatic zone<br>✓ Excellent road network access<br>✓ Proximity to government facilities and embassies<br>✓ Clean title documentation<br><br><strong>From ₦3,000,000</strong> <span style=\"font-size:12px;color:var(--ink-faint);\">Per plot · Price may vary by size</span>",
-          "cta": "Enquire About Asokoro 2",
-          "popup": "estate land in Asokoro 2, Abuja (ID: L-105AB)"
-        },
-        {
-          "title": "Asokoro 2",
-          "property_id": "L-106AB",
-          "product_type": "Estate land plot",
-          "text": "<span style=\"font-size:12px;color:var(--ink-faint);\">Behind NAF Valley Estate · Abuja</span><br><br>✓ Directly behind NAF Valley Estate<br>✓ Serene, secured residential corridor<br>✓ Close proximity to Asokoro diplomatic zone<br>✓ Clean title documentation<br><br><strong>From ₦3,000,000</strong> <span style=\"font-size:12px;color:var(--ink-faint);\">Per plot · Price may vary by size</span>",
-          "cta": "Enquire About Asokoro 2",
-          "popup": "estate land in Asokoro 2 behind NAF Valley Estate, Abuja (ID: L-106AB)"
-        },
-        {
-          "title": "Katampe Ext. 2",
-          "property_id": "L-107AB",
-          "product_type": "Estate land plot",
-          "text": "<span style=\"font-size:12px;color:var(--ink-faint);\">Katampe Extension · Abuja</span><br><br>✓ Emerging upscale neighbourhood in Abuja<br>✓ Close to Maitama and Wuse districts<br>✓ Fast-developing road infrastructure<br>✓ Strong future value potential<br><br><strong>From ₦3,000,000</strong> <span style=\"font-size:12px;color:var(--ink-faint);\">Per plot · Price may vary by size</span>",
-          "cta": "Enquire About Katampe",
-          "popup": "estate land in Katampe Extension 2, Abuja (ID: L-107AB)"
-        },
-        {
-          "title": "Jikwoyi",
-          "property_id": "L-108AB",
-          "product_type": "Estate land plot",
-          "text": "<span style=\"font-size:12px;color:var(--ink-faint);\">Abuja Municipal Area Council · AMAC</span><br><br>✓ Rapidly growing residential corridor<br>✓ Excellent transport links to Abuja CBD<br>✓ Affordable entry price for investors<br>✓ Suitable for building or long-term investment<br><br><strong>From ₦3,000,000</strong> <span style=\"font-size:12px;color:var(--ink-faint);\">Per plot · Price may vary by size</span>",
-          "cta": "Enquire About Jikwoyi",
-          "popup": "estate land in Jikwoyi, Abuja (ID: L-108AB)"
-        },
-        {
-          "title": "Kuje",
-          "property_id": "L-109AB",
-          "product_type": "Estate land plot",
-          "text": "<span style=\"font-size:12px;color:var(--ink-faint);\">Kuje Area Council · FCT</span><br><br>✓ Peaceful, low-density satellite town<br>✓ One of FCT's fastest growing communities<br>✓ Good road access from Abuja city centre<br>✓ Ideal for land banking and future development<br><br><strong>From ₦3,000,000</strong> <span style=\"font-size:12px;color:var(--ink-faint);\">Per plot · Price may vary by size</span>",
-          "cta": "Enquire About Kuje",
-          "popup": "estate land in Kuje, Abuja (ID: L-109AB)"
-        }
-      ]
-    }
-  ],
-  "final_cta": {
-    "title": "Ready to Own Land in Abuja?",
-    "text": "Speak with our property consultants today. No pressure, no hidden fees, just straightforward land acquisition done right. Or call us directly at 0805 203 3145.",
-    "button": "Enquire About Land",
-    "popup": true
-  },
-  "lead_popup": {
-    "title": "Enquire About Estate Land",
-    "sub": "Leave your details and a property consultant from our team will reach out.",
-    "button": "Submit Enquiry",
-    "product_page": "Land for sale"
+  "redirect_to": "/real-estate/buy/land/",
+  "redirect_label": "Land for Sale",
+  "redirect_map": {
+    "L-104AB": "/real-estate/guzape/buy/land/estate-land-guzape/",
+    "L-105AB": "/real-estate/asokoro/buy/land/estate-land-asokoro-2/",
+    "L-106AB": "/real-estate/asokoro/buy/land/estate-land-asokoro-2-behind-naf-valley-estate/",
+    "L-107AB": "/real-estate/katampe/buy/land/estate-land-katampe-extension-2/",
+    "L-108AB": "/real-estate/jikwoyi/buy/land/estate-land-jikwoyi/",
+    "L-109AB": "/real-estate/kuje/buy/land/estate-land-kuje/"
   }
 }

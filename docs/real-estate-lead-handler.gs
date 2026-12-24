@@ -1,5 +1,5 @@
 /* =====================================================================
-   Traction Properties Leads — Google Apps Script web app
+   Traction Properties Leads — Google Apps Script web app (version 2)
    Receives every enquiry from the pop-up forms on tolnigeria.com/real-estate/
    (see source/static/js/lead-popup.js, REAL_ESTATE_SCRIPT_URL) and adds one
    row to the "Leads" tab of the "Traction Properties Leads" sheet, then
@@ -7,7 +7,16 @@
 
    Columns:
      Timestamp | Short Code | Product Page | Product Type | Product |
-     Page Section | Name | Phone Number | Email | Page URL | Source Details
+     Page Section | Name | Phone Number | Email | Page URL | Source Details |
+     Message | Area
+
+   Message       what the visitor typed in the pop-up's Message box (optional)
+   Area          the area of the page the form was opened on (e.g. Lifecamp);
+                 empty on the hub and the all-Abuja lists
+
+   Version 2 adds Message and Area as columns L and M. Old rows keep their
+   place (those two cells are simply empty for them) and the header row
+   upgrades itself on the next enquiry.
 
    Short Code    e.g. R-100AB (R = rent, S = sale, L = land; see
                  source/content/property-id-registry.json)
@@ -27,7 +36,8 @@
 var NOTIFY_TO = 'tractionoutsourcing@gmail.com';
 var HEADERS = [
   'Timestamp', 'Short Code', 'Product Page', 'Product Type', 'Product',
-  'Page Section', 'Name', 'Phone Number', 'Email', 'Page URL', 'Source Details'
+  'Page Section', 'Name', 'Phone Number', 'Email', 'Page URL', 'Source Details',
+  'Message', 'Area'
 ];
 var MIN_FILL_MS = 3000;
 
@@ -46,7 +56,8 @@ function doPost(e) {
     new Date(),
     clip(data.productCode), clip(data.productPage), clip(data.productType), clip(data.productName),
     clip(data.section), clip(data.name), clip(data.phone), clip(data.email),
-    clip(data.pageUrl || data.sourcePage), clip(data.sourcePage)
+    clip(data.pageUrl || data.sourcePage), clip(data.sourcePage),
+    clipLong(data.message), clip(data.area)
   ];
   var r = sheet.getLastRow() + 1;
   // Plain text for everything except the timestamp, so a leading 0 in a
@@ -62,9 +73,11 @@ function doPost(e) {
           '\nProduct type: ' + (data.productType || '-') +
           '\nProduct: ' + (data.productName || '-') +
           '\nPage section: ' + (data.section || '-') +
+          '\nArea: ' + (data.area || '-') +
           '\n\nName: ' + (data.name || '') +
           '\nPhone: ' + (data.phone || '') +
           '\nEmail: ' + (data.email || '') +
+          '\n\nMessage: ' + (data.message || '-') +
           '\n\nPage: ' + (data.pageUrl || data.sourcePage || '')
   });
   return json({ status: 'success' });
@@ -85,6 +98,8 @@ function getLeadsSheet() {
     sheet.setColumnWidth(5, 320);
     sheet.setColumnWidth(6, 260);
     sheet.setColumnWidth(10, 320);
+    sheet.setColumnWidth(12, 360);
+    sheet.setColumnWidth(13, 120);
   }
   return sheet;
 }
@@ -114,5 +129,6 @@ function logBlocked(reason, data) {
   if (sheet.getLastRow() > 501) sheet.deleteRows(2, sheet.getLastRow() - 501);
 }
 
+function clipLong(v) { return (v === undefined || v === null ? '' : String(v)).slice(0, 1500); }
 function clip(v) { return (v === undefined || v === null ? '' : String(v)).slice(0, 300); }
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

@@ -1,0 +1,40 @@
+{
+ "code": "L-107AB",
+ "slug": "estate-land-katampe-extension-2",
+ "area": "katampe",
+ "kind": "land",
+ "title": "Estate Land in Katampe Extension 2, Abuja",
+ "house_type": "Estate land",
+ "bedrooms": [],
+ "listed": null,
+ "facts": [
+  [
+   "Type",
+   "Estate land plots"
+  ],
+  [
+   "Location",
+   "Katampe Extension, Abuja"
+  ]
+ ],
+ "about": [
+  "Estate land in Katampe Extension 2, an emerging upscale neighbourhood in Abuja."
+ ],
+ "features": [
+  "Close to the Maitama and Wuse districts",
+  "Fast-developing road infrastructure",
+  "Strong future value potential"
+ ],
+ "images": [
+  {
+   "src": "/images/abuja-estate-lands-hero.jpg",
+   "alt": "Estate land in Katampe Extension 2, Abuja"
+  }
+ ],
+ "note": "",
+ "price_text": "From ₦3,000,000 per plot",
+ "price_value": 3000000,
+ "price_period": null,
+ "price_note": "Price may vary by size.",
+ "og_image": null
+}

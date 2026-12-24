@@ -1,0 +1,40 @@
+{
+ "code": "L-104AB",
+ "slug": "estate-land-guzape",
+ "area": "guzape",
+ "kind": "land",
+ "title": "Estate Land in Guzape, Abuja",
+ "house_type": "Estate land",
+ "bedrooms": [],
+ "listed": null,
+ "facts": [
+  [
+   "Type",
+   "Estate land plots"
+  ],
+  [
+   "Location",
+   "Guzape, Abuja Municipal Area Council (AMAC)"
+  ]
+ ],
+ "about": [
+  "Estate land in Guzape, Abuja, minutes from Asokoro and the Central District."
+ ],
+ "features": [
+  "Premium residential community, rapidly developing",
+  "High appreciation rate year on year",
+  "Gazette and survey plan available"
+ ],
+ "images": [
+  {
+   "src": "/images/abuja-estate-lands-hero.jpg",
+   "alt": "Estate land in Guzape, Abuja"
+  }
+ ],
+ "note": "",
+ "price_text": "From ₦3,000,000 per plot",
+ "price_value": 3000000,
+ "price_period": null,
+ "price_note": "Price may vary by size.",
+ "og_image": null
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Property Management & Brokerage Abuja | Traction Properties",
+    "description": "Traction Properties and Managers is a property management, real estate brokerage and advisory firm in Abuja, Nigeria. Browse houses for rent, estate land and homes for sale.",
+    "image_alt": "Traction Properties and Managers logo beside two team members in high-visibility vests."
+  },
+  "hero_line": "Get properties in Maitama, Asokoro, Wuse, Gwarinpa, Jabi, Katampe, Guzape, Lifecamp",
+  "hero_sub": "Traction Properties and Managers is a property management, real estate brokerage, and advisory firm based in Abuja, Nigeria.",
+  "featured": ["4-bedroom-terrace-duplex-bq-rent", "henley-heights-ii-4-bedroom-townhomes-homes", "cullinan-4-bedroom-residence-homes"],
+  "about": {
+    "heading": "Property managers in Abuja",
+    "paragraphs": [
+      "Traction Properties and Managers is a property management, real estate brokerage, and advisory firm based in Abuja, Nigeria. We manage 20+ properties and counting.",
+      "For our fees, contact us."
+    ],
+    "stat": "20+",
+    "stat_label": "properties managed, and counting"
+  },
+  "faq": [
+    {"q": "How do I rent a home through Traction Properties?",
+     "a": "Open any house for rent and use the enquiry button, or tap Request A Call, with your budget, preferred area and number of bedrooms. Our team will share matching homes, arrange a viewing and guide you through the tenancy agreement and move-in."},
+    {"q": "How can I buy land safely in Abuja?",
+     "a": "Buy only land with clear title documentation, and ask to see the documents before you pay. We verify title documentation and ownership before a plot is listed, and our team guides you through the full documentation process."},
+    {"q": "What are your fees?",
+     "a": "Our fees depend on the property and the service. Contact us and a property manager will give you the fees for your case."},
+    {"q": "Can you manage my property?",
+     "a": "Yes. We handle full property management for homeowners and landlords, including tenant management, rent collection and maintenance, and we also broker property sales and rentals across Abuja. Tap Request A Call to speak with a property manager."}
+  ],
+  "agent": {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "Traction Properties and Managers",
+    "alternateName": "Traction Properties",
+    "description": "Traction Properties and Managers is a property management, real estate brokerage and advisory firm based in Abuja, Nigeria, offering properties for sale and rent, tenant management, and facility management.",
+    "url": "https://tolnigeria.com/real-estate/",
+    "telephone": "+234-805-203-3145",
+    "email": "properties@tolnigeria.com",
+    "address": {"@type": "PostalAddress", "streetAddress": "26, Algiers Street, Wuse Zone 5", "addressLocality": "Abuja", "addressRegion": "FCT", "addressCountry": "NG"},
+    "areaServed": "Abuja, Nigeria",
+    "knowsAbout": ["Tenant Management", "Tenant Verification", "Rent Collection", "Legal Representation", "Facility Management", "Renovation & Maintenance"],
+    "parentOrganization": {"@type": "Organization", "name": "Traction Outsourcing Limited", "url": "https://tolnigeria.com/"},
+    "image": "https://tolnigeria.com/images/real-estate/og-traction-properties.jpg"
+  }
+}

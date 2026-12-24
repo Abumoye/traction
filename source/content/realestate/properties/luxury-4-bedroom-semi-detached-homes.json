@@ -1,0 +1,37 @@
+{
+ "code": "S-102AB",
+ "slug": "luxury-4-bedroom-semi-detached",
+ "area": "kado",
+ "kind": "homes",
+ "title": "Luxury 4-Bedroom Semi-Detached, Kado, Abuja",
+ "house_type": "Semi-detached",
+ "bedrooms": [
+  4
+ ],
+ "listed": null,
+ "price_text": "₦380,000,000",
+ "price_value": 380000000,
+ "price_period": null,
+ "facts": [
+  [
+   "Type",
+   "Semi-detached"
+  ],
+  [
+   "Bedrooms",
+   "4"
+  ]
+ ],
+ "about": [
+  "A luxury four-bedroom semi-detached house in Kado, Abuja. Contact us for the full details, documents and to arrange a viewing."
+ ],
+ "features": [],
+ "images": [
+  {
+   "src": "/images/property-sale1.jpeg",
+   "alt": "Luxury 4-bedroom semi-detached house in Kado"
+  }
+ ],
+ "note": "",
+ "og_image": null
+}

@@ -1,4 +1,22 @@
 {% if lead_popup %}
+{% if lead_popup.product_page %}
+<dialog id="leadPopupModal" class="resource-modal training-form-modal" aria-labelledby="leadPopupTitle" data-lead-sheet="real-estate" data-product-page="{{ lead_popup.product_page }}"{% if lead_popup.area %} data-area="{{ lead_popup.area }}"{% endif %}>
+  <form id="leadPopupForm" class="resource-modal-form" novalidate>
+    <button type="button" class="resource-modal-close" data-close-dialog aria-label="Close">&times;</button>
+    <h3 id="leadPopupTitle">{{ lead_popup.title | default('Request A Call') }}</h3>
+    <p class="resource-modal-sub" id="leadPopupSubject" hidden></p>
+    <p class="resource-modal-sub">{{ lead_popup.sub | default('Leave your details and a property manager will call you back.') }}</p>
+    <div style="display:grid;gap:14px;">
+      <div><label class="re-fl" for="lpName">Your name</label><input id="lpName" class="re-in" name="name" type="text" autocomplete="name" required></div>
+      <div><label class="re-fl" for="lpPhone">Phone number (WhatsApp preferred)</label><input id="lpPhone" class="re-in" name="phone" type="tel" autocomplete="tel" required></div>
+      <div><label class="re-fl" for="lpEmail">Email address</label><input id="lpEmail" class="re-in" name="email" type="email" autocomplete="email" required></div>
+      <div><label class="re-fl" for="lpMessage">Message (optional)</label><textarea id="lpMessage" class="re-ta" name="message" rows="3"></textarea></div>
+      <button type="submit" class="btn btn-primary" id="leadPopupSubmit" style="width:100%;justify-content:center;">{{ lead_popup.button | default('Send request') }}</button>
+      <p id="leadPopupStatus" style="text-align:center;font-size:13.5px;margin:0;" aria-live="polite"></p>
+    </div>
+  </form>
+</dialog>
+{% else %}
 <dialog id="leadPopupModal" class="resource-modal training-form-modal" aria-labelledby="leadPopupTitle"{% if lead_popup.product_page %} data-lead-sheet="real-estate" data-product-page="{{ lead_popup.product_page }}"{% endif %}>
   <form id="leadPopupForm" class="resource-modal-form" novalidate>
     <button type="button" class="resource-modal-close" data-close-dialog aria-label="Close">&times;</button>
@@ -17,6 +35,7 @@
     </div>
   </form>
 </dialog>
+{% endif %}
 
 <dialog id="leadPopupSuccess" class="form-success-modal">
   <button type="button" class="resource-modal-close" data-close-dialog aria-label="Close">&times;</button>

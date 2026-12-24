@@ -1,0 +1,40 @@
+{
+ "code": "L-105AB",
+ "slug": "estate-land-asokoro-2",
+ "area": "asokoro",
+ "kind": "land",
+ "title": "Estate Land in Asokoro 2, Abuja",
+ "house_type": "Estate land",
+ "bedrooms": [],
+ "listed": null,
+ "facts": [
+  [
+   "Type",
+   "Estate land plots"
+  ],
+  [
+   "Location",
+   "Asokoro 2, Abuja Municipal Area Council (AMAC)"
+  ]
+ ],
+ "about": [
+  "Estate land in Asokoro 2, an extension of Asokoro, Abuja's diplomatic zone."
+ ],
+ "features": [
+  "Excellent road network access",
+  "Close to government facilities and embassies",
+  "Clean title documentation"
+ ],
+ "images": [
+  {
+   "src": "/images/abuja-estate-lands-hero.jpg",
+   "alt": "Estate land in Asokoro 2, Abuja"
+  }
+ ],
+ "note": "",
+ "price_text": "From ₦3,000,000 per plot",
+ "price_value": 3000000,
+ "price_period": null,
+ "price_note": "Price may vary by size.",
+ "og_image": null
+}

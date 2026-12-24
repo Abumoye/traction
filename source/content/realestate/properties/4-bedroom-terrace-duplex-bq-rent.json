@@ -1,0 +1,88 @@
+{
+ "code": "R-100AB",
+ "slug": "4-bedroom-terrace-duplex-bq",
+ "area": "lifecamp",
+ "kind": "rent",
+ "title": "4-Bedroom Terrace Duplex + BQ, Lifecamp, Abuja",
+ "house_type": "Terrace duplex",
+ "bedrooms": [
+  4
+ ],
+ "listed": null,
+ "price_text": "₦14,000,000 per year",
+ "price_value": 14000000,
+ "price_period": "year",
+ "fees": [
+  [
+   "Rent",
+   "₦14,000,000 per year"
+  ],
+  [
+   "Agency and legal fees",
+   "₦2,100,000"
+  ],
+  [
+   "Caution fee",
+   "₦700,000"
+  ]
+ ],
+ "facts": [
+  [
+   "Type",
+   "Terrace duplex with BQ"
+  ],
+  [
+   "Bedrooms",
+   "4, all en-suite"
+  ],
+  [
+   "Road access",
+   "Tarred road"
+  ]
+ ],
+ "about": [
+  "A four-bedroom terrace duplex with a boys' quarters (BQ), close to Stella Maris and the Magistrate Court in Lifecamp. The home is fully finished and fully fitted, in a serene and secure environment.",
+  "It has a primary and a secondary living room, all rooms en-suite, a spacious kitchen, a store, rear space, a family lounge, large windows and a guest toilet, with spacious parking and 24/7 security."
+ ],
+ "features": [
+  "Fully finished and fitted",
+  "Primary and secondary living rooms",
+  "All rooms en-suite",
+  "Spacious kitchen",
+  "Store",
+  "Rear space",
+  "Family lounge",
+  "Large windows",
+  "Guest toilet",
+  "Spacious parking",
+  "24/7 security"
+ ],
+ "images": [
+  {
+   "src": "/images/properties/lifecamp-terrace-duplex-1-front-view.jpg",
+   "alt": "Front view of the 4-bedroom terrace duplex in Lifecamp"
+  },
+  {
+   "src": "/images/properties/lifecamp-terrace-duplex-2-primary-living-room.jpg",
+   "alt": "Primary living room"
+  },
+  {
+   "src": "/images/properties/lifecamp-terrace-duplex-3-secondary-living-room.jpg",
+   "alt": "Secondary living room"
+  },
+  {
+   "src": "/images/properties/lifecamp-terrace-duplex-4-primary-kitchen.jpg",
+   "alt": "Primary kitchen"
+  },
+  {
+   "src": "/images/properties/lifecamp-terrace-duplex-5-secondary-kitchen.jpg",
+   "alt": "Secondary kitchen"
+  },
+  {
+   "src": "/images/properties/lifecamp-terrace-duplex-6-parking-area.jpg",
+   "alt": "Parking area"
+  }
+ ],
+ "note": "Photographs of the property.",
+ "og_image": null
+}

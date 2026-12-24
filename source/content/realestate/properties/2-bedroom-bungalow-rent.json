@@ -1,0 +1,63 @@
+{
+ "code": "R-101AB",
+ "slug": "2-bedroom-bungalow",
+ "area": "lugbe",
+ "kind": "rent",
+ "title": "2-Bedroom Bungalow, Lugbe, Abuja",
+ "house_type": "Bungalow",
+ "bedrooms": [
+  2
+ ],
+ "listed": null,
+ "price_text": "₦3,000,000 per year",
+ "price_value": 3000000,
+ "price_period": "year",
+ "fees": [
+  [
+   "Rent",
+   "₦3,000,000 per year"
+  ],
+  [
+   "Agency and legal fees",
+   "₦750,000"
+  ],
+  [
+   "Caution fee",
+   "₦300,000"
+  ]
+ ],
+ "facts": [
+  [
+   "Type",
+   "Bungalow"
+  ],
+  [
+   "Bedrooms",
+   "2, all en-suite"
+  ],
+  [
+   "Road access",
+   "Tarred road"
+  ]
+ ],
+ "about": [
+  "A two-bedroom bungalow in Lugbe, fully finished and fully fitted, in a serene and secure environment.",
+  "All rooms are en-suite, and the home has a spacious kitchen, large premises, good car parking space and good security."
+ ],
+ "features": [
+  "Fully finished and fitted",
+  "All rooms en-suite",
+  "Spacious kitchen",
+  "Large premises",
+  "Good parking space",
+  "Good security"
+ ],
+ "images": [
+  {
+   "src": "/images/properties/lugbe-bungalow-1-front-exterior.jpg",
+   "alt": "Front of the 2-bedroom bungalow in Lugbe"
+  }
+ ],
+ "note": "Photograph of the property.",
+ "og_image": null
+}

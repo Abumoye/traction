@@ -8,7 +8,18 @@
   {# A page that has moved: browsers and Google follow the refresh to the new address. #}
   <link rel="canonical" href="https://tolnigeria.com{{ redirect_to }}">
   <meta http-equiv="refresh" content="0; url={{ redirect_to }}">
-  <script>window.location.replace({{ redirect_to | tojson }});</script>
+  <script>
+  (function () {
+    var to = {{ redirect_to | tojson }};
+    {%- if redirect_map %}
+    // An old enquiry link (?enquire=<code>) goes straight to that listing's page, still carrying the code.
+    var map = {{ redirect_map | tojson }};
+    var m = /[?&]enquire=([A-Za-z]-?\d{3}[A-Za-z]{2})/.exec(window.location.search);
+    if (m) { var code = m[1].toUpperCase(); if (map[code]) to = map[code] + '?enquire=' + code; }
+    {%- endif %}
+    window.location.replace(to);
+  })();
+  </script>
   <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 </head>
 <body style="font-family:system-ui,sans-serif;text-align:center;padding:60px 20px;">

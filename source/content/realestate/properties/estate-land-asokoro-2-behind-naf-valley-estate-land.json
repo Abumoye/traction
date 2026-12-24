@@ -1,0 +1,40 @@
+{
+ "code": "L-106AB",
+ "slug": "estate-land-asokoro-2-behind-naf-valley-estate",
+ "area": "asokoro",
+ "kind": "land",
+ "title": "Estate Land in Asokoro 2, Behind NAF Valley Estate, Abuja",
+ "house_type": "Estate land",
+ "bedrooms": [],
+ "listed": null,
+ "facts": [
+  [
+   "Type",
+   "Estate land plots"
+  ],
+  [
+   "Location",
+   "Asokoro 2, behind NAF Valley Estate, Abuja"
+  ]
+ ],
+ "about": [
+  "Estate land in Asokoro 2, directly behind NAF Valley Estate."
+ ],
+ "features": [
+  "Serene, secured residential corridor",
+  "Close to the Asokoro diplomatic zone",
+  "Clean title documentation"
+ ],
+ "images": [
+  {
+   "src": "/images/abuja-estate-lands-hero.jpg",
+   "alt": "Estate land in Asokoro 2 behind NAF Valley Estate, Abuja"
+  }
+ ],
+ "note": "",
+ "price_text": "From ₦3,000,000 per plot",
+ "price_value": 3000000,
+ "price_period": null,
+ "price_note": "Price may vary by size.",
+ "og_image": null
+}
