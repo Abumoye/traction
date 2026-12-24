@@ -24,6 +24,10 @@
     "label": "Business Advisory"
   },
   {
+    "key": "real-estate",
+    "label": "Real Estate"
+  },
+  {
     "key": "training-leadership",
     "label": "Training & Leadership"
   },
