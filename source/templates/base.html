@@ -53,11 +53,7 @@
 </head>
 <body{% if brand %} class="brand-{{ brand }}"{% endif %}>
   {% if not hide_nav %}
-  {% if brand == 'properties' %}
-    {% include "partials/nav-properties.html" %}
-  {% else %}
     {% include "partials/nav.html" %}
-  {% endif %}
   {% endif %}
   <main>
     {% block content %}{% endblock %}

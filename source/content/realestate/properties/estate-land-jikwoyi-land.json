@@ -1,0 +1,40 @@
+{
+ "code": "L-108AB",
+ "slug": "estate-land-jikwoyi",
+ "area": "jikwoyi",
+ "kind": "land",
+ "title": "Estate Land in Jikwoyi, Abuja",
+ "house_type": "Estate land",
+ "bedrooms": [],
+ "listed": null,
+ "facts": [
+  [
+   "Type",
+   "Estate land plots"
+  ],
+  [
+   "Location",
+   "Jikwoyi, Abuja Municipal Area Council (AMAC)"
+  ]
+ ],
+ "about": [
+  "Estate land in Jikwoyi, a growing corridor of Abuja."
+ ],
+ "features": [
+  "Good transport links",
+  "Affordable entry point",
+  "Suitable for building or investment"
+ ],
+ "images": [
+  {
+   "src": "/images/abuja-estate-lands-hero.jpg",
+   "alt": "Estate land in Jikwoyi, Abuja"
+  }
+ ],
+ "note": "",
+ "price_text": "From ₦3,000,000 per plot",
+ "price_value": 3000000,
+ "price_period": null,
+ "price_note": "Price may vary by size.",
+ "og_image": null
+}

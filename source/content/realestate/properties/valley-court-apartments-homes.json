@@ -1,0 +1,81 @@
+{
+ "code": "S-123AB",
+ "slug": "valley-court-apartments",
+ "area": "gwarinpa",
+ "kind": "homes",
+ "title": "2 and 3-Bedroom Apartments in Valley Court, Gwarinpa, Abuja",
+ "house_type": "Apartment",
+ "bedrooms": [
+  2,
+  3
+ ],
+ "listed": "2026-12-10",
+ "facts": [
+  [
+   "Type",
+   "Apartments"
+  ],
+  [
+   "Bedrooms",
+   "2 and 3"
+  ],
+  [
+   "Boys' quarters",
+   "Yes"
+  ],
+  [
+   "Plot",
+   "Plot 827, Cad Zone C02, Gwarinpa 1 District"
+  ],
+  [
+   "Plot size",
+   "1,684.92 sqm"
+  ],
+  [
+   "Title document",
+   "FCDA Certificate of Occupancy (C of O)"
+  ],
+  [
+   "Project started",
+   "April 2020"
+  ]
+ ],
+ "about": [
+  "Valley Court is a block of apartments on Plot 827 in the Gwarinpa 1 District of Abuja, close to the city centre and Gwarinpa, in a quiet and calm setting. The developer describes the homes as having contemporary fixtures and fittings, and says they include two-bedroom and three-bedroom apartments with a boys' quarters (BQ).",
+  "The plot is 1,684.92 sqm, held under a joint venture, and the project started in April 2020. The title is a Certificate of Occupancy. Contact us to find out which units are still available and at what price."
+ ],
+ "features": [
+  "Apartment block",
+  "Two and three-bedroom apartments",
+  "Boys' quarters (BQ)",
+  "Contemporary fixtures and fittings",
+  "Quiet setting",
+  "Close to the city centre",
+  "Certificate of Occupancy",
+  "Joint-venture land"
+ ],
+ "images": [
+  {
+   "src": "/images/properties/valley-court-apartments-gwarimpa/photo-1.jpg",
+   "alt": "Artist's impression of the street-facing front of the block, with parked cars"
+  },
+  {
+   "src": "/images/properties/valley-court-apartments-gwarimpa/photo-2.jpg",
+   "alt": "Artist's impression of the front elevation with a central stair tower"
+  },
+  {
+   "src": "/images/properties/valley-court-apartments-gwarimpa/photo-3.jpg",
+   "alt": "Artist's impression of a corner of the block at dusk"
+  },
+  {
+   "src": "/images/properties/valley-court-apartments-gwarimpa/photo-4.jpg",
+   "alt": "Artist's impression of the block from a paved courtyard"
+  },
+  {
+   "src": "/images/properties/valley-court-apartments-gwarimpa/photo-5.jpg",
+   "alt": "Artist's impression close-up of the balconies and entrances"
+  }
+ ],
+ "note": "All pictures are the developer's computer-generated artist's impressions, not photographs of the finished building.",
+ "og_image": "/images/properties/valley-court-apartments-gwarimpa/photo-1.jpg"
+}

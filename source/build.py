@@ -31,6 +31,8 @@ from xml.sax.saxutils import escape as xml_escape
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 
+import realestate
+
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
@@ -1020,10 +1022,15 @@ def write(path: Path, html: str):
 
 
 def render_json_page(json_path: Path):
-    data = load(json_path)
+    render_page(load(json_path), json_path)
+
+
+def render_page(data, label):
+    """Render one page from its content dict (a content/**/*.json file, or a
+    page built in code by realestate.py)."""
     route = data.pop("_route", None)
     if route is None:
-        raise ValueError(f"{json_path} is missing a _route block")
+        raise ValueError(f"{label} is missing a _route block")
 
     # Any page can carry a top-level "schema" array of raw schema.org
     # objects (Event, LocalBusiness, Service, Person, etc.) in its content
@@ -1110,6 +1117,11 @@ def main():
     if pages_dir.exists():
         for p in sorted(pages_dir.glob("*.json")):
             render_json_page(p)
+
+    # ---- Traction Properties (/real-estate/): hub, areas, lists, property pages,
+    #      all generated from content/realestate/ (see realestate.py) ----
+    for page in realestate.pages():
+        render_page(page, page["_route"]["url"])
 
     # ---- Articles index (search + filter) ----
     articles = load(CONTENT / "articles-index.json")

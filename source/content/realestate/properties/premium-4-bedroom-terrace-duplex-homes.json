@@ -1,0 +1,37 @@
+{
+ "code": "S-103AB",
+ "slug": "premium-4-bedroom-terrace-duplex",
+ "area": "mabushi",
+ "kind": "homes",
+ "title": "Premium 4-Bedroom Terrace Duplex, Mabushi, Abuja",
+ "house_type": "Terrace duplex",
+ "bedrooms": [
+  4
+ ],
+ "listed": null,
+ "price_text": "₦350,000,000",
+ "price_value": 350000000,
+ "price_period": null,
+ "facts": [
+  [
+   "Type",
+   "Terrace duplex"
+  ],
+  [
+   "Bedrooms",
+   "4"
+  ]
+ ],
+ "about": [
+  "A premium four-bedroom terrace duplex in Mabushi, Abuja. Contact us for the full details, documents and to arrange a viewing."
+ ],
+ "features": [],
+ "images": [
+  {
+   "src": "/images/property-sale2.jpeg",
+   "alt": "Premium 4-bedroom terrace duplex in Mabushi"
+  }
+ ],
+ "note": "",
+ "og_image": null
+}

@@ -1,0 +1,54 @@
+{
+ "code": "S-117AB",
+ "slug": "boite-azure-residence",
+ "area": "lifecamp",
+ "kind": "homes",
+ "title": "Boite Azure Residence, Lifecamp, Abuja",
+ "house_type": "Terrace duplex",
+ "bedrooms": [],
+ "listed": "2026-12-10",
+ "facts": [
+  [
+   "Type",
+   "Terrace homes"
+  ],
+  [
+   "Estate",
+   "Boite Azure Residence"
+  ]
+ ],
+ "about": [
+  "Boite Azure Residence is a residential development for individuals and families who want comfort, security and contemporary living in a calm, well-planned setting. The developer describes it as a community offering peace of mind, modern architecture and long-term value, in an accessible location.",
+  "It suits first-time buyers, people upgrading and investors. Contact us for the unit types, bedroom numbers, price and title details."
+ ],
+ "features": [
+  "Contemporary design",
+  "Security",
+  "Calm, well-planned environment",
+  "Accessible location"
+ ],
+ "images": [
+  {
+   "src": "/images/properties/boite-azure-residence-lifecamp/photo-1.jpg",
+   "alt": "Artist's impression of the building with the entrance and gate"
+  },
+  {
+   "src": "/images/properties/boite-azure-residence-lifecamp/photo-2.jpg",
+   "alt": "Artist's impression of the building at dusk"
+  },
+  {
+   "src": "/images/properties/boite-azure-residence-lifecamp/photo-3.jpg",
+   "alt": "Artist's impression of the terrace of homes at night"
+  },
+  {
+   "src": "/images/properties/boite-azure-residence-lifecamp/photo-4.jpg",
+   "alt": "Artist's impression of the front elevation across a lawn"
+  },
+  {
+   "src": "/images/properties/boite-azure-residence-lifecamp/photo-5.jpg",
+   "alt": "Photograph of the completed building with the Boite Azure Residence sign"
+  }
+ ],
+ "note": "Pictures 1 to 4 are the developer's computer-generated artist's impressions, and picture 5 is a photograph of the finished building.",
+ "og_image": "/images/properties/boite-azure-residence-lifecamp/photo-1.jpg"
+}

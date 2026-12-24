@@ -1,0 +1,40 @@
+{
+ "code": "L-109AB",
+ "slug": "estate-land-kuje",
+ "area": "kuje",
+ "kind": "land",
+ "title": "Estate Land in Kuje, Abuja",
+ "house_type": "Estate land",
+ "bedrooms": [],
+ "listed": null,
+ "facts": [
+  [
+   "Type",
+   "Estate land plots"
+  ],
+  [
+   "Location",
+   "Kuje Area Council, Abuja"
+  ]
+ ],
+ "about": [
+  "Estate land in Kuje, a peaceful, low-density satellite town of Abuja."
+ ],
+ "features": [
+  "One of the fastest growing areas of the FCT",
+  "Road access",
+  "Suited to land banking"
+ ],
+ "images": [
+  {
+   "src": "/images/abuja-estate-lands-hero.jpg",
+   "alt": "Estate land in Kuje, Abuja"
+  }
+ ],
+ "note": "",
+ "price_text": "From ₦3,000,000 per plot",
+ "price_value": 3000000,
+ "price_period": null,
+ "price_note": "Price may vary by size.",
+ "og_image": null
+}

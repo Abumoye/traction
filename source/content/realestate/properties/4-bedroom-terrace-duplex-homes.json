@@ -1,0 +1,83 @@
+{
+ "code": "S-110AB",
+ "slug": "4-bedroom-terrace-duplex",
+ "area": "lifecamp",
+ "kind": "homes",
+ "title": "4-Bedroom Terrace Duplex in Lifecamp, Abuja",
+ "house_type": "Terrace duplex",
+ "bedrooms": [
+  4
+ ],
+ "listed": "2026-12-09",
+ "facts": [
+  [
+   "Type",
+   "Terrace duplex (corner piece)"
+  ],
+  [
+   "Bedrooms",
+   "4"
+  ],
+  [
+   "Bathrooms",
+   "5"
+  ],
+  [
+   "Toilets",
+   "6"
+  ],
+  [
+   "Boys' quarters",
+   "Yes"
+  ],
+  [
+   "Furnishing",
+   "Partly furnished"
+  ],
+  [
+   "Title document",
+   "FCDA Certificate of Occupancy (C of O)"
+  ]
+ ],
+ "about": [
+  "A four-bedroom terrace duplex on a corner piece in a mini-estate in Lifecamp, Abuja. The home is partly furnished and has two living rooms and a boys' quarters (BQ), with five bathrooms and six toilets in all.",
+  "The mini-estate has a standby generator, a water supply, a dedicated transformer, smart streetlights and security surveillance. The title is an FCDA Certificate of Occupancy (C of O)."
+ ],
+ "features": [
+  "Corner piece",
+  "Four bedrooms",
+  "Two living rooms",
+  "Boys' quarters (BQ)",
+  "Partly furnished",
+  "Standby generator",
+  "Water supply",
+  "Dedicated transformer",
+  "Smart streetlights",
+  "Security surveillance",
+  "FCDA C of O"
+ ],
+ "images": [
+  {
+   "src": "/images/properties/4-bedroom-terrace-duplex-lifecamp/photo-1.jpg",
+   "alt": "Living room with a tiled floor and a staircase"
+  },
+  {
+   "src": "/images/properties/4-bedroom-terrace-duplex-lifecamp/photo-2.jpg",
+   "alt": "Fitted kitchen with wooden cabinets"
+  },
+  {
+   "src": "/images/properties/4-bedroom-terrace-duplex-lifecamp/photo-3.jpg",
+   "alt": "The estate compound with a paved yard"
+  },
+  {
+   "src": "/images/properties/4-bedroom-terrace-duplex-lifecamp/photo-4.jpg",
+   "alt": "Kitchen with a central island and built-in oven"
+  },
+  {
+   "src": "/images/properties/4-bedroom-terrace-duplex-lifecamp/photo-5.jpg",
+   "alt": "Open living and dining area with a tiled floor"
+  }
+ ],
+ "note": "Photographs of the property.",
+ "og_image": "/images/properties/4-bedroom-terrace-duplex-lifecamp/photo-1.jpg"
+}
