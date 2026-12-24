@@ -22,7 +22,7 @@
     <p class="section-sub reveal">Six ways we build, staff, and structure high-performance businesses across Nigeria.</p>
     <div class="grid grid-3 svc-grid">
       {% for s in services %}
-      <div class="card svc-card reveal">
+      <div class="card svc-card{% if s.theme %} svc-card-{{ s.theme }}{% endif %} reveal">
         <div class="icon-badge"><i class="fas {{ s.icon }}"></i></div>
         <h3>{{ s.title }}</h3>
         <p>{{ s.text }}</p>
