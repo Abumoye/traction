@@ -49,7 +49,7 @@
     var subject = '';   // what the visitor is enquiring about (a property, plot or plan), if the button says
     var isRealEstate = modal.getAttribute('data-lead-sheet') === 'real-estate';
     var productPage = modal.getAttribute('data-product-page') || '';
-    var product = { code: '', type: '', name: '', section: '' };
+    var product = { code: '', type: '', name: '', section: '', area: '' };
 
     // The part of the page the button sits in: its section heading, or Hero / Menu / Footer.
     function sectionOf(el) {
@@ -71,6 +71,7 @@
             code: opener.getAttribute('data-product-code') || (card ? card.getAttribute('data-property-id') : '') || '',
             type: opener.getAttribute('data-product-type') || '',
             name: opener.getAttribute('data-product-name') || '',
+            area: opener.getAttribute('data-product-area') || '',
             section: sectionOf(opener)
         };
     }
@@ -144,7 +145,7 @@
             setTimeout(openPopup, 500);
         } else if (enquire && isRealEstate) {
             subject = '';
-            product = { code: /^[A-Z]-?\d{3}[A-Z]{2}$/.test(enquire) ? enquire : '', type: '', name: '', section: 'Enquiry link (' + (params.get('utm_source') || 'direct') + ')' };
+            product = { code: /^[A-Z]-?\d{3}[A-Z]{2}$/.test(enquire) ? enquire : '', type: '', name: '', area: '', section: 'Enquiry link (' + (params.get('utm_source') || 'direct') + ')' };
             setTimeout(openPopup, 500);
         }
         if (params.get('book') === '1') {
@@ -168,7 +169,8 @@
             name: form.name.value.trim(),
             phone: form.phone.value.trim(),
             companyName: form.companyName ? form.companyName.value.trim() : '',
-            email: form.email.value.trim()
+            email: form.email.value.trim(),
+            message: form.message ? form.message.value.trim() : ''
         };
         if (isRealEstate) {
             data.formType = 'real-estate';
@@ -177,6 +179,7 @@
             data.productType = product.type;
             data.productCode = product.code;
             data.productName = product.name || subject;
+            data.area = product.area || modal.getAttribute('data-area') || '';
             data.pageUrl = window.location.href.split('#')[0];
         }
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
