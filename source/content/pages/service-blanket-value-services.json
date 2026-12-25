@@ -1,0 +1,364 @@
+{
+  "compact": true,
+  "_route": {
+    "template": "flex.html",
+    "output": "services/blanket-value-services/index.html",
+    "url": "/services/blanket-value-services/"
+  },
+  "meta": {
+    "title": "Blanket Value Services for Founders | Traction Outsourcing",
+    "description": "Blanket Value Services bundle registration, trademark, staff, training and governance into one affordable package for founders and startups.",
+    "image": "/images/og/og-blanket-value-services.jpg",
+    "image_alt": "White card with the Traction Outsourcing logo and tagline 'Built by Africans for Africa', with 'Blanket Value Services' in bold black type below.",
+    "product_price": "100000",
+    "product_currency": "NGN"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Our Services",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blanket Value Services",
+          "item": "https://tolnigeria.com/services/blanket-value-services/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Blanket Value Services",
+      "alternateName": "BVS",
+      "serviceType": "Business startup and structuring packages",
+      "description": "Blanket Value Services (BVS) are value-added packages from Traction Outsourcing Limited. Each one groups several services under one umbrella to give founders, startups and small business owners more value for little money. BVS 001, the Startup Structure Bundle, starts from N100,000.",
+      "keywords": "blanket value services, BVS, startup package Nigeria, business registration Nigeria, corporate structuring, corporate governance, founders, startups, small business owners, NGO registration, trademark registration",
+      "provider": {
+        "@type": "Organization",
+        "name": "Traction Outsourcing Limited",
+        "url": "https://tolnigeria.com/",
+        "telephone": "+234-805-203-3145",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "26, Algiers Street, Wuse Zone 5",
+          "addressLocality": "Abuja",
+          "addressRegion": "FCT",
+          "postalCode": "900285",
+          "addressCountry": "NG"
+        }
+      },
+      "areaServed": [
+        "Nigeria",
+        "Worldwide"
+      ],
+      "url": "https://tolnigeria.com/services/blanket-value-services/",
+      "image": "https://tolnigeria.com/images/og/og-blanket-value-services.jpg",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Blanket Value Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "BVS 001: Startup Structure Bundle",
+            "url": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Startup Structure Bundle (BVS 001)",
+              "description": "Business advisory call, business or company registration, ID cards, business cards and CAC documents delivered worldwide, shareholders' agreement, trademark registration, 3 months of virtual office in Abuja or Lagos, recruitment of up to 20 staff, staff training and onboarding, and staff policy documentation."
+            },
+            "priceCurrency": "NGN",
+            "lowPrice": "100000",
+            "offerCount": 1,
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "priceSpecification": {
+              "@type": "PriceSpecification",
+              "minPrice": 100000,
+              "priceCurrency": "NGN"
+            },
+            "seller": {
+              "@type": "Organization",
+              "name": "Traction Outsourcing Limited",
+              "url": "https://tolnigeria.com/"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/#product",
+      "name": "Startup Structure Bundle (BVS 001)",
+      "alternateName": [
+        "BVS 001",
+        "Blanket Value Services BVS 001"
+      ],
+      "sku": "BVS-001",
+      "category": "Business registration and corporate structuring package",
+      "description": "Startup Structure Bundle (BVS 001) from Traction Outsourcing Limited, a Blanket Value Service for founders, startups, small business owners and NGOs. Includes a business advisory call, business or company registration, physical ID cards, business cards and CAC documents delivered anywhere in the world, a shareholders' agreement, trademark registration, 3 months of virtual office in Abuja or Lagos, recruitment of up to 20 staff, staff training and onboarding, and staff policy documentation. Starting from N100,000.",
+      "url": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/",
+      "image": [
+        "https://tolnigeria.com/images/bvs-001-startup-structure-bundle.jpg",
+        "https://tolnigeria.com/images/og/og-bvs-001-startup-structure-bundle.jpg"
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": "Traction Outsourcing Limited"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "name": "Traction Outsourcing Limited",
+        "url": "https://tolnigeria.com/"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/",
+        "priceCurrency": "NGN",
+        "lowPrice": "100000",
+        "offerCount": 1,
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 100000,
+          "priceCurrency": "NGN"
+        },
+        "seller": {
+          "@type": "Organization",
+          "name": "Traction Outsourcing Limited",
+          "url": "https://tolnigeria.com/"
+        }
+      }
+    }
+  ],
+  "hero": {
+    "eyebrow": "Value-Added Packages",
+    "headline": "Blanket Value Services",
+    "sub": "More value for little money. Each Blanket Value Service takes one problem your business faces and covers every part of it in one package, so you start on the right path.",
+    "actions": [
+      {
+        "label": "Talk to an Expert",
+        "style": "btn-primary",
+        "popup": true
+      },
+      {
+        "label": "See BVS 001",
+        "style": "btn-secondary",
+        "href": "#bvs-001"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "text",
+      "heading": "What Is A Blanket Value Service?",
+      "paragraphs": [
+        "A Blanket Value Service, or BVS, is a value-added service that focuses on getting you more value for little money. It helps small businesses start on the right path.",
+        "We do not simply offer you a single service. A BVS is a group of services under one umbrella, built around one problem and at very little cost. We keep adding new value packages from time to time."
+      ]
+    },
+    {
+      "type": "bvs-block",
+      "id": "bvs-001",
+      "code": "BVS 001",
+      "title": "Startup Structure Bundle",
+      "price": "Starting from ₦100,000",
+      "subject": "BVS 001 Startup Structure Bundle (BVS-001-27)",
+      "paragraphs": [
+        "Turn an idea into a registered, protected, staffed and organised business in one package. Registration, trademark, shareholders' agreement, a virtual office, up to 20 staff recruited and trained, and the staff policies to run them, with a business advisory call to guide you.",
+        "Built for founders, startups and small business owners in Nigeria and abroad."
+      ],
+      "href": "/services/blanket-value-services/startup-structure-bundle/",
+      "link_text": "See what is inside",
+      "image": "/images/bvs-001-startup-structure-bundle.jpg",
+      "image_alt": "Smiling founder with a notebook and laptop, planning a new business with the BVS 001 Startup Structure Bundle"
+    },
+    {
+      "type": "grid",
+      "heading": "Why Founders Choose Blanket Value Services",
+      "columns": 3,
+      "entries": [
+        {
+          "icon": "fa-layer-group",
+          "title": "One problem, one package",
+          "text": "Each BVS is built around a single problem, such as starting a business, and covers every pain point inside it, so nothing is left for you to chase."
+        },
+        {
+          "icon": "fa-coins",
+          "title": "More value, little money",
+          "text": "Services that are normally bought one by one come together under one umbrella at a price made for small businesses."
+        },
+        {
+          "icon": "fa-route",
+          "title": "A right start",
+          "text": "Registration, protection, people and policies are set up in the right order, so you do not have to fix the foundations later."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "More Value Packages Are Coming",
+      "paragraphs": [
+        "We add new Blanket Value Services from time to time. If your business has a problem you would like covered by one package, tell us."
+      ],
+      "actions": [
+        {
+          "label": "Ask About A Package For My Business",
+          "style": "btn-primary",
+          "popup": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Join Our Clients",
+      "sub": "Businesses across Nigeria trust Traction Outsourcing Limited to get this right."
+    },
+    {
+      "type": "logos",
+      "logos": [
+        {
+          "name": "Gifts n Boxes",
+          "image": "/images/Gifts-n-boxes.png"
+        },
+        {
+          "name": "Afroreach Research",
+          "image": "/images/afroreach-research.png"
+        },
+        {
+          "name": "Beacon Trust",
+          "image": "/images/beacon-trust.jpg"
+        },
+        {
+          "name": "Chairo Properties",
+          "image": "/images/chairo-properties.png"
+        },
+        {
+          "name": "Demipos Hotel",
+          "image": "/images/demipos-hotel.png"
+        },
+        {
+          "name": "Fourtwoseven Engineering",
+          "image": "/images/fourtwoseven-engineering.jpg"
+        },
+        {
+          "name": "Grown and Glow",
+          "image": "/images/grown-and-glow.png"
+        },
+        {
+          "name": "La Luna Restaurant",
+          "image": "/images/la-luna-restaurant.png"
+        },
+        {
+          "name": "Tifes Hub",
+          "image": "/images/tifes-hub.png"
+        },
+        {
+          "name": "Toolbox Ateliers",
+          "image": "/images/toolbox-ateliers.png"
+        },
+        {
+          "name": "Super Rise and Shine",
+          "image": "/images/super-rise-and-shine.png"
+        },
+        {
+          "name": "SZH Group",
+          "image": "/images/szh-group.png"
+        },
+        {
+          "name": "Peniel Apartments",
+          "image": "/images/peniel-apartments.png"
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "heading": "Request A Free Consultation",
+      "sub": "Leave your details and someone from our team will reach out.",
+      "form_id": "leadForm",
+      "button": "Submit",
+      "fields": [
+        {
+          "name": "leadName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true
+        },
+        {
+          "name": "leadPhone",
+          "placeholder": "Phone Number",
+          "input_type": "tel",
+          "required": true
+        },
+        {
+          "name": "leadCompany",
+          "placeholder": "Company Name",
+          "input_type": "text",
+          "required": true
+        },
+        {
+          "name": "leadEmail",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": "Common Questions",
+      "entries": [
+        {
+          "q": "What is a Blanket Value Service (BVS)?",
+          "a": "A Blanket Value Service is a value-added package from Traction Outsourcing Limited that gives small businesses more value for little money. Instead of buying one service at a time, you get a group of services under one umbrella, built around one problem such as starting a business."
+        },
+        {
+          "q": "What is BVS 001?",
+          "a": "BVS 001 is the Startup Structure Bundle. It includes a business advisory call, business or company registration, ID cards, business cards and CAC documents delivered anywhere in the world, a shareholders' agreement, trademark registration, 3 months of virtual office in Abuja or Lagos, recruitment of up to 20 staff, staff training and onboarding, and staff policy documentation."
+        },
+        {
+          "q": "How much does a Blanket Value Service cost?",
+          "a": "BVS 001, the Startup Structure Bundle, starts from ₦100,000. Talk to an expert to get the price for your business."
+        },
+        {
+          "q": "Who are Blanket Value Services for?",
+          "a": "They are for founders and startups in Nigeria, founders and business owners abroad who want to start or run a business in Nigeria, existing small business owners who need proper structure and governance, and NGOs registering as Incorporated Trustees."
+        },
+        {
+          "q": "Will there be more Blanket Value Services?",
+          "a": "Yes. We add new value packages from time to time and this page is updated each time. BVS 001 is the first."
+        },
+        {
+          "q": "How do I get started?",
+          "a": "Click Talk to an Expert and leave your details. Someone from our team will contact you, start with a business advisory call and recommend the right package for your business."
+        }
+      ]
+    }
+  ],
+  "has_form": true,
+  "final_cta": {
+    "title": "Ready To Start On The Right Path?",
+    "text": "Speak with an expert about the Blanket Value Service that fits your business.",
+    "button": "Talk to an Expert",
+    "popup": true
+  },
+  "lead_popup": {
+    "title": "Talk to an Expert",
+    "sub": "Leave your details and one of our experts will contact you about Blanket Value Services.",
+    "button": "Submit & Talk to an Expert"
+  }
+}

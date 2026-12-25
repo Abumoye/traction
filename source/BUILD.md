@@ -185,7 +185,7 @@ The section in `content/pages/home.json` (`insights`) is set to `"source": "late
 
 ## "Request A Free Consultation" pop-up (service pages)
 
-The service pages (Corporate Restructuring, Business Advisory, Startup Structuring, and the main lead buttons on the homepage, Resources, Partnerships, Events and Recruitment Services) have no WhatsApp buttons. Their buttons open a pop-up lead form instead. It posts the same fields as the lead form (`sourcePage`, `name`, `phone`, `companyName`, `email`) to the same Google Apps Script, so enquiries land on the Leads tab and trigger the usual email. No Apps Script change is needed.
+The service pages (Corporate Restructuring, Business Advisory, Blanket Value Services, and the main lead buttons on the homepage, Resources, Partnerships, Events and Recruitment Services) have no WhatsApp buttons. Their buttons open a pop-up lead form instead. It posts the same fields as the lead form (`sourcePage`, `name`, `phone`, `companyName`, `email`) to the same Google Apps Script, so enquiries land on the Leads tab and trigger the usual email. No Apps Script change is needed.
 
 To use it on another `flex.html` page: add a `"lead_popup": {"title", "sub", "button"}` block to the page JSON, then put `"popup": true` on any hero action, section action, `cta` section or `final_cta` (and remove its `href`). The template adds the dialog and loads `/js/lead-popup.js` (plus `form-guard.js` if the page does not already load it). Script: `source/static/js/lead-popup.js`.
 
@@ -209,6 +209,14 @@ Pages built: hub, area pages, area lists (`/real-estate/<area>/rent/`, `/buy/lan
 **To add a property:** copy a file in `properties/`, edit it, add the pictures, add its code to `content/property-id-registry.json`, then run `BUILD_TODAY=<date> python3 realestate.py --write-index` from `source/` (rewrites the /real-estate/ lines of `sitemap.xml` and `llms.txt`), build, and run `python3 check_site.py`. To add an area, add it to `areas.json`.
 
 The pop-up (name, phone, email, optional Message) sends `message` and `area` as well; they need `docs/real-estate-lead-handler.gs` (version 2) deployed in Apps Script. Styles: `static/css/real-estate.css`; behaviour: `static/js/real-estate.js`; page layout: `templates/realestate.html`.
+
+## Blanket Value Services (BVS)
+
+`/services/blanket-value-services/` is the BVS hub (`content/pages/service-blanket-value-services.json`) and each package has its own page under it. BVS 001, the Startup Structure Bundle, is `/services/blanket-value-services/startup-structure-bundle/` (`content/pages/service-bvs-001-startup-structure-bundle.json`). It replaced the old Startup Structuring page (that URL was removed on purpose, with no redirect).
+
+Each BVS is shown on the hub as one `bvs-block` section (code, title, price badge, text, buttons and a picture on the right; the picture is optional, a dark panel with the code shows until `image` is set). Prices are shown as "Starting from ₦100,000". The code on the site is "BVS 001"; internally and on invoices it is BVS-001-27 (the 2027 Plan). Every pop-up from a BVS block carries the package name in `data-popup-subject`, so the Leads sheet says which package was asked about.
+
+**To add BVS 002 and later:** copy the BVS 001 page JSON for the detail page, add a new `bvs-block` to the hub JSON (before the "More Value Packages Are Coming" text), add the page to `sitemap.xml` and `llms.txt`, add an OG picture (1200x630, `static/images/og/`), add the page to `SEARCH_KEYWORDS` in `build.py`, and run `python3 check_site.py`. The Plan's rule: no new service gets a page until three clients have said yes or paid a deposit. How a package is delivered internally (partners such as the lawyer) is not published.
 
 ## Service page extras (service.html: optional, for SEO and AI answers)
 

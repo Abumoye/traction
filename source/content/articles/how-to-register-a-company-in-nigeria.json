@@ -153,7 +153,7 @@
       "heading": "Should You Register Yourself or Use a Professional?",
       "paragraphs": [
         "The CAC portal is built for self-service, and plenty of founders register their own business name without issue. Where it gets more complicated is everything the registration certificate does not cover on its own: choosing the right structure for where the business is actually going, getting the objects of association specific enough to hold up, sorting out TIN and VAT registration, and building the internal structure, job descriptions, and reporting lines a business needs the moment it hires its first employee.",
-        "That is the gap Traction Outsourcing works in. Registration is the first phase of our <a href=\"/services/startup-structuring/\">startup structuring service</a>, which covers CAC registration, your TIN, VAT certificate, trademark filing, and your official CAMA-compliant communication letters, then continues into building the organogram, job descriptions, and policies your business needs to actually run once it exists on paper. If you want to see what that structure actually looks like, read <a href=\"/articles/article-organogram/\">how to create an organogram for your Nigerian business</a> next."
+        "That is the gap Traction Outsourcing works in. Registration is the first part of our <a href=\"/services/blanket-value-services/startup-structure-bundle/\">Startup Structure Bundle</a>, a package that covers business or company registration, trademark registration, a shareholders' agreement, a virtual office, recruitment of up to 20 staff, staff training and staff policy documentation, starting from ₦100,000, so your business is organised once it exists on paper. If you want to see what that structure actually looks like, read <a href=\"/articles/article-organogram/\">how to create an organogram for your Nigerian business</a> next."
       ]
     }
   ],
@@ -161,7 +161,7 @@
     "title": "",
     "text": "Registering the business is the first step. Building it to actually run without you doing everything yourself is the harder part, and it is where most founders get stuck.",
     "button": "See How We Structure Startups",
-    "href": "/services/startup-structuring/"
+    "href": "/services/blanket-value-services/"
   },
   "faq": {
     "entries": [
@@ -186,8 +186,8 @@
   "sidebar": {
     "services": [
       {
-        "title": "Startup Structuring",
-        "href": "/services/startup-structuring/"
+        "title": "Blanket Value Services",
+        "href": "/services/blanket-value-services/"
       },
       {
         "title": "Business Advisory",

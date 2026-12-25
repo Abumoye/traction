@@ -47,9 +47,9 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Startup Structuring & Governance",
-          "description": "Governance, organograms, and operational foundations new and growing businesses in Nigeria need to scale with confidence.",
-          "url": "https://tolnigeria.com/services/startup-structuring/"
+          "name": "Blanket Value Services",
+          "description": "Value-added packages that bundle business registration, trademark, staff, training and governance for founders and small businesses, starting from ₦100,000.",
+          "url": "https://tolnigeria.com/services/blanket-value-services/"
         },
         {
           "@type": "ListItem",
@@ -224,13 +224,13 @@
       "href": "/services/employee-training/"
     },
     {
-      "icon": "fa-sitemap",
-      "title": "Startup Structuring & Governance",
-      "text": "Build on a rock-solid foundation with professionals. Get compliant CAC registration, co-founder equity agreements, IP protection and governance that appeals to investors.",
+      "icon": "fa-layer-group",
+      "title": "Blanket Value Services",
+      "text": "More value for little money. Get registration, trademark, a shareholders' agreement, a virtual office, up to 20 staff and staff policies in one package, from ₦100,000.",
       "cta": "Learn more about",
-      "cta_name": "Startup Structuring",
-      "cta_short": "Startups",
-      "href": "/services/startup-structuring/"
+      "cta_name": "Blanket Value Services",
+      "cta_short": "BVS",
+      "href": "/services/blanket-value-services/"
     },
     {
       "icon": "fa-diagram-project",
@@ -281,8 +281,8 @@
       {
         "title": "You have the vision. We provide the blueprint.",
         "text": "We help you move quickly from an informal idea to a fully compliant corporate entity ready for partnerships, contracts, and investor conversations.",
-        "cta": "Startup Structuring",
-        "href": "/services/startup-structuring/"
+        "cta": "Blanket Value Services",
+        "href": "/services/blanket-value-services/"
       },
       {
         "title": "As you grow, complexity multiplies.",
@@ -382,7 +382,7 @@
     "entries": [
       {
         "q": "What does Traction Outsourcing do?",
-        "a": "Traction Outsourcing Limited is a management consulting and HR solutions firm based in Abuja, Nigeria, serving clients across all major industries throughout Africa. Services include talent acquisition, HR process outsourcing, learning and development, startup structuring, corporate restructuring, business strategy consulting, and corporate retreats. Traction Outsourcing Recruitment Services, the recruitment arm of the firm, connects businesses with vetted, qualified talent across sectors. Traction Properties and Managers, the real estate arm, offers property management and real estate brokerage."
+        "a": "Traction Outsourcing Limited is a management consulting and HR solutions firm based in Abuja, Nigeria, serving clients across all major industries throughout Africa. Services include talent acquisition, HR process outsourcing, learning and development, Blanket Value Services (startup packages), corporate restructuring, business strategy consulting, and corporate retreats. Traction Outsourcing Recruitment Services, the recruitment arm of the firm, connects businesses with vetted, qualified talent across sectors. Traction Properties and Managers, the real estate arm, offers property management and real estate brokerage."
       },
       {
         "q": "Where is Traction Outsourcing located in Abuja?",
