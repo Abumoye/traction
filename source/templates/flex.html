@@ -136,6 +136,25 @@
         {% endfor %}
       </div>
 
+    {% elif sec.type == 'bvs-block' %}
+      {# One Blanket Value Service on the BVS hub: text left, picture right (see BUILD.md, "Blanket Value Services") #}
+      <div class="bvs-block reveal">
+        <div class="bvs-text">
+          <span class="bvs-code">{{ sec.code }}</span>
+          <h2>{{ sec.title }}</h2>
+          {% if sec.price %}<p class="bvs-price">{{ sec.price }}</p>{% endif %}
+          {% for p in sec.paragraphs %}<p>{{ p }}</p>{% endfor %}
+          <div class="bvs-actions">
+            <button type="button" class="btn btn-primary btn-arrow" data-open-lead-popup data-popup-subject="{{ sec.subject | default(sec.title) | e }}">{{ sec.button | default('Talk to an Expert') }}<span class="btn-arrow-dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+            {% if sec.href %}<a href="{{ sec.href }}" class="link-arrow">{{ sec.link_text | default('See what is inside') }} <i class="fas fa-arrow-right"></i></a>{% endif %}
+          </div>
+        </div>
+        <div class="bvs-media">
+          {% if sec.image %}<img src="{{ sec.image }}" alt="{{ sec.image_alt | default(sec.title) | e }}" width="1200" height="1200" loading="lazy">
+          {% else %}<div class="bvs-media-fallback" role="img" aria-label="{{ sec.title | e }}"><span>{{ sec.code }}</span><strong>{{ sec.title }}</strong></div>{% endif %}
+        </div>
+      </div>
+
     {% elif sec.type == 'image-text' %}
       <div class="grid grid-2 reveal" style="align-items:center;{{ 'direction:rtl' if sec.reverse else '' }}">
         <div style="direction:ltr;"><img src="{{ sec.image }}" alt="{{ sec.heading }}" style="border-radius:var(--r-lg);width:100%;"></div>

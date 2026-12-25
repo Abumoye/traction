@@ -1,0 +1,530 @@
+{
+  "compact": true,
+  "_route": {
+    "template": "flex.html",
+    "output": "services/blanket-value-services/startup-structure-bundle/index.html",
+    "url": "/services/blanket-value-services/startup-structure-bundle/"
+  },
+  "meta": {
+    "title": "Startup Structure Bundle (BVS 001) for Founders | Traction",
+    "description": "From ₦100,000: business or company registration, trademark, shareholders' agreement, virtual office, up to 20 staff and policies for founders and startups.",
+    "image": "/images/og/og-bvs-001-startup-structure-bundle.jpg",
+    "image_alt": "White card with the Traction Outsourcing logo and tagline 'Built by Africans for Africa', with 'Startup Structure Bundle (BVS 001)' in bold black type below.",
+    "product_price": "100000",
+    "product_currency": "NGN"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Our Services",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blanket Value Services",
+          "item": "https://tolnigeria.com/services/blanket-value-services/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Startup Structure Bundle (BVS 001)",
+          "item": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Startup Structure Bundle (BVS 001)",
+      "alternateName": [
+        "BVS 001",
+        "Startup Structure Bundle",
+        "Startup Structuring and Governance"
+      ],
+      "serviceType": "Business registration, corporate structuring and governance package",
+      "description": "A Blanket Value Service for founders, startups and small business owners: business advisory call, business or company registration, ID cards, business cards and CAC documents delivered worldwide, shareholders' agreement, trademark registration, 3 months of virtual office in Abuja or Lagos, recruitment of up to 20 staff, staff training and onboarding, and staff policy documentation.",
+      "keywords": "startup structure bundle, BVS 001, startup package Nigeria, register a company in Nigeria, business registration Nigeria, CAC registration, trademark registration Nigeria, shareholders agreement, virtual office Abuja, virtual office Lagos, corporate structuring, corporate governance, corporate restructuring, founders, startups, business owners",
+      "provider": {
+        "@type": "Organization",
+        "name": "Traction Outsourcing Limited",
+        "url": "https://tolnigeria.com/",
+        "telephone": "+234-805-203-3145",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "26, Algiers Street, Wuse Zone 5",
+          "addressLocality": "Abuja",
+          "addressRegion": "FCT",
+          "postalCode": "900285",
+          "addressCountry": "NG"
+        }
+      },
+      "areaServed": [
+        "Nigeria",
+        "Worldwide"
+      ],
+      "url": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/",
+      "image": "https://tolnigeria.com/images/bvs-001-startup-structure-bundle.jpg",
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/",
+        "priceCurrency": "NGN",
+        "lowPrice": "100000",
+        "offerCount": 1,
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 100000,
+          "priceCurrency": "NGN"
+        },
+        "seller": {
+          "@type": "Organization",
+          "name": "Traction Outsourcing Limited",
+          "url": "https://tolnigeria.com/"
+        }
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "What is inside BVS 001",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business advisory call",
+              "description": "A one-to-one call with an expert to shape your idea and choose the right set-up for your business."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Business or company registration",
+              "description": "Your business or company registered with the CAC, or an NGO registered as Incorporated Trustees."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "ID cards, business cards and CAC documents",
+              "description": "Physical ID cards, business cards and your CAC documents, delivered anywhere in the world."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Shareholders' agreement",
+              "description": "A written agreement on who owns what, how decisions are made and what happens if someone leaves."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Trademark registration",
+              "description": "Your business name and brand protected, so no one else can trade under it."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "3 months virtual office",
+              "description": "A professional business address in Abuja or Lagos for 3 months."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Staff recruitment, up to 20 staff",
+              "description": "We recruit your first team, up to 20 staff, so you start with the right people."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Staff training and onboarding",
+              "description": "Your new team is trained and onboarded so they know their roles from day one."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Staff policy documentation",
+              "description": "Written staff policies that set clear rules for the team and protect the business."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/#product",
+      "name": "Startup Structure Bundle (BVS 001)",
+      "alternateName": [
+        "BVS 001",
+        "Blanket Value Services BVS 001"
+      ],
+      "sku": "BVS-001",
+      "category": "Business registration and corporate structuring package",
+      "description": "Startup Structure Bundle (BVS 001) from Traction Outsourcing Limited, a Blanket Value Service for founders, startups, small business owners and NGOs. Includes a business advisory call, business or company registration, physical ID cards, business cards and CAC documents delivered anywhere in the world, a shareholders' agreement, trademark registration, 3 months of virtual office in Abuja or Lagos, recruitment of up to 20 staff, staff training and onboarding, and staff policy documentation. Starting from N100,000.",
+      "url": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/",
+      "image": [
+        "https://tolnigeria.com/images/bvs-001-startup-structure-bundle.jpg",
+        "https://tolnigeria.com/images/og/og-bvs-001-startup-structure-bundle.jpg"
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": "Traction Outsourcing Limited"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "name": "Traction Outsourcing Limited",
+        "url": "https://tolnigeria.com/"
+      },
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://tolnigeria.com/services/blanket-value-services/startup-structure-bundle/",
+        "priceCurrency": "NGN",
+        "lowPrice": "100000",
+        "offerCount": 1,
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 100000,
+          "priceCurrency": "NGN"
+        },
+        "seller": {
+          "@type": "Organization",
+          "name": "Traction Outsourcing Limited",
+          "url": "https://tolnigeria.com/"
+        }
+      }
+    }
+  ],
+  "hero": {
+    "eyebrow": "BVS 001 · Blanket Value Services",
+    "headline": "Startup Structure Bundle",
+    "sub": "Start your business on the right path. Registration, trademark, shareholders' agreement, a virtual office, staff and policies in one package. Starting from ₦100,000.",
+    "actions": [
+      {
+        "label": "Talk to an Expert",
+        "style": "btn-primary",
+        "popup": true
+      },
+      {
+        "label": "See What Is Inside",
+        "style": "btn-secondary",
+        "href": "#inside"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "text",
+      "paragraphs": [
+        "Most Nigerian businesses do not fail because the idea was weak. They fail because the founder was still writing job descriptions from memory in month eighteen, still deciding pay by conversation, still the only person who knew how anything worked. Growth without structure just means more people relying on a system that was never actually built.",
+        "The Startup Structure Bundle, BVS 001, is a Blanket Value Service that builds that structure at the start, for little money, in one package."
+      ]
+    },
+    {
+      "type": "grid",
+      "id": "inside",
+      "heading": "What Is Inside BVS 001",
+      "sub": "Nine services under one umbrella, starting from ₦100,000.",
+      "columns": 3,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-comments",
+          "title": "Business advisory call",
+          "text": "A one-to-one call with an expert to shape your idea and choose the right set-up for your business."
+        },
+        {
+          "icon": "fa-building",
+          "title": "Business or company registration",
+          "text": "Your business or company registered with the CAC, or an NGO registered as Incorporated Trustees."
+        },
+        {
+          "icon": "fa-id-card",
+          "title": "ID cards, business cards and CAC documents",
+          "text": "Physical ID cards, business cards and your CAC documents, delivered anywhere in the world."
+        },
+        {
+          "icon": "fa-file-signature",
+          "title": "Shareholders' agreement",
+          "text": "A written agreement on who owns what, how decisions are made and what happens if someone leaves."
+        },
+        {
+          "icon": "fa-registered",
+          "title": "Trademark registration",
+          "text": "Your business name and brand protected, so no one else can trade under it."
+        },
+        {
+          "icon": "fa-laptop-house",
+          "title": "3 months virtual office",
+          "text": "A professional business address in Abuja or Lagos for 3 months."
+        },
+        {
+          "icon": "fa-users",
+          "title": "Staff recruitment, up to 20 staff",
+          "text": "We recruit your first team, up to 20 staff, so you start with the right people."
+        },
+        {
+          "icon": "fa-chalkboard-user",
+          "title": "Staff training and onboarding",
+          "text": "Your new team is trained and onboarded so they know their roles from day one."
+        },
+        {
+          "icon": "fa-book-open",
+          "title": "Staff policy documentation",
+          "text": "Written staff policies that set clear rules for the team and protect the business."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "heading": "How It Works",
+      "sub": "Four steps, in the right order, so nothing is built on top of a gap.",
+      "entries": [
+        {
+          "n": "01",
+          "title": "Talk to an expert",
+          "text": "We start with a business advisory call. You tell us about your idea and we recommend the right set-up: a business name, a company or an NGO."
+        },
+        {
+          "n": "02",
+          "title": "We register and protect",
+          "text": "We register your business or company, or your NGO as Incorporated Trustees, protect your name with a trademark and prepare your shareholders' agreement."
+        },
+        {
+          "n": "03",
+          "title": "We staff and train",
+          "text": "You get a virtual office address, and we recruit your first staff, up to 20, then train and onboard them."
+        },
+        {
+          "n": "04",
+          "title": "We document",
+          "text": "We write your staff policies and deliver your ID cards, business cards and CAC documents, anywhere in the world."
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "heading": "Who BVS 001 Is For",
+      "columns": 2,
+      "style": "plain",
+      "entries": [
+        {
+          "title": "Founders and startups in Nigeria",
+          "text": "You have an idea or a young business and want it registered, protected and organised properly from the start."
+        },
+        {
+          "title": "Diaspora and foreign founders",
+          "text": "You live abroad and want to start or run a business in Nigeria. We work remotely and deliver your documents anywhere in the world."
+        },
+        {
+          "title": "Small business owners",
+          "text": "Your business is running but not yet structured. You need ownership agreements, staff policies and governance that hold up as you grow."
+        },
+        {
+          "title": "NGOs and non-profits",
+          "text": "You want to register as Incorporated Trustees and set up the team, policies and governance a good non-profit needs."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Corporate Structuring And Governance From Day One",
+      "paragraphs": [
+        "A registered name is only the first layer. Good corporate structuring decides who owns what, who decides, who reports to whom, and how people are hired, trained and held accountable. BVS 001 builds that corporate governance in from the start, with a shareholders' agreement, a recruited and trained team and written staff policies.",
+        "Getting this right early also means your business is less likely to need heavy corporate restructuring later. If your business is already running and has outgrown its set-up, see our <a href=\"/services/corporate-restructuring/\">Corporate Restructuring</a> and <a href=\"/services/business-advisory/\">Business Advisory</a> services, or read why <a href=\"/articles/article-why-nigerian-startups-fail/\">Nigerian startups fail</a> and how to <a href=\"/articles/how-to-register-a-company-in-nigeria/\">register a company in Nigeria</a>."
+      ]
+    },
+    {
+      "type": "grid",
+      "heading": "What Structuring Looks Like In Practice",
+      "sub": "A look at the kind of structuring work we do, drawn from real engagements.",
+      "columns": 2,
+      "style": "case-study",
+      "entries": [
+        {
+          "title": "Retail & Personal Care Business",
+          "text": "A growing retail business needed structure across seven roles before it could scale past its founder. We built the job descriptions, a commission framework for its frontline roles, and the staff attestation documents that gave the business its first real operating system."
+        },
+        {
+          "title": "Gifting & Retail Business",
+          "text": "Twelve roles, one organogram, and a training deck built to onboard staff without the founder in the room. What used to be tribal knowledge became a structure new hires could pick up on day one."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "Join Our Clients",
+      "sub": "Businesses across Nigeria trust Traction Outsourcing Limited to get this right."
+    },
+    {
+      "type": "logos",
+      "logos": [
+        {
+          "name": "Gifts n Boxes",
+          "image": "/images/Gifts-n-boxes.png"
+        },
+        {
+          "name": "Afroreach Research",
+          "image": "/images/afroreach-research.png"
+        },
+        {
+          "name": "Beacon Trust",
+          "image": "/images/beacon-trust.jpg"
+        },
+        {
+          "name": "Chairo Properties",
+          "image": "/images/chairo-properties.png"
+        },
+        {
+          "name": "Demipos Hotel",
+          "image": "/images/demipos-hotel.png"
+        },
+        {
+          "name": "Fourtwoseven Engineering",
+          "image": "/images/fourtwoseven-engineering.jpg"
+        },
+        {
+          "name": "Grown and Glow",
+          "image": "/images/grown-and-glow.png"
+        },
+        {
+          "name": "La Luna Restaurant",
+          "image": "/images/la-luna-restaurant.png"
+        },
+        {
+          "name": "Tifes Hub",
+          "image": "/images/tifes-hub.png"
+        },
+        {
+          "name": "Toolbox Ateliers",
+          "image": "/images/toolbox-ateliers.png"
+        },
+        {
+          "name": "Super Rise and Shine",
+          "image": "/images/super-rise-and-shine.png"
+        },
+        {
+          "name": "SZH Group",
+          "image": "/images/szh-group.png"
+        },
+        {
+          "name": "Peniel Apartments",
+          "image": "/images/peniel-apartments.png"
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "heading": "Request A Free Consultation",
+      "sub": "Leave your details and someone from our team will reach out.",
+      "form_id": "leadForm",
+      "button": "Submit",
+      "fields": [
+        {
+          "name": "leadName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true
+        },
+        {
+          "name": "leadPhone",
+          "placeholder": "Phone Number",
+          "input_type": "tel",
+          "required": true
+        },
+        {
+          "name": "leadCompany",
+          "placeholder": "Company Name",
+          "input_type": "text",
+          "required": true
+        },
+        {
+          "name": "leadEmail",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": "Common Questions",
+      "entries": [
+        {
+          "q": "What is the Startup Structure Bundle (BVS 001)?",
+          "a": "BVS 001 is a Blanket Value Service from Traction Outsourcing Limited for founders and small business owners. It groups nine services under one umbrella: a business advisory call, business or company registration, ID cards, business cards and CAC documents delivered worldwide, a shareholders' agreement, trademark registration, 3 months of virtual office in Abuja or Lagos, recruitment of up to 20 staff, staff training and onboarding, and staff policy documentation."
+        },
+        {
+          "q": "How much does BVS 001 cost?",
+          "a": "BVS 001 starts from ₦100,000. Talk to an expert and we will give you the price for your business."
+        },
+        {
+          "q": "What can I register with BVS 001?",
+          "a": "You can register a business or company, or an NGO as Incorporated Trustees. On the advisory call we help you choose the right one for your plans."
+        },
+        {
+          "q": "Can I get BVS 001 if I live outside Nigeria?",
+          "a": "Yes. We work with founders abroad. Your advisory call can be held remotely, and your ID cards, business cards and CAC documents are delivered anywhere in the world."
+        },
+        {
+          "q": "Why does the bundle include a shareholders' agreement?",
+          "a": "A shareholders' agreement is a written agreement between the owners of a business. It sets out who owns what, how big decisions are made and what happens if someone wants to leave. Settling this early prevents disputes between co-founders later, and is one of the things investors and partners ask to see."
+        },
+        {
+          "q": "Why register a trademark?",
+          "a": "Registering your business name does not stop other businesses from using a similar brand. A trademark protects your name and brand identity so that your customers can tell you apart from others."
+        },
+        {
+          "q": "How many staff can you recruit for me?",
+          "a": "BVS 001 includes recruitment of up to 20 staff, followed by staff training and onboarding, and written staff policy documentation so your team knows the rules from day one."
+        },
+        {
+          "q": "How is this different from just registering a company?",
+          "a": "Business registration is one step inside startup structuring. Registration gives your business a legal identity. BVS 001 builds the rest: ownership agreements, brand protection, a business address, a recruited and trained team and written policies, so the business is organised, not just registered."
+        },
+        {
+          "q": "When is the right time to structure a startup?",
+          "a": "The right time is before the problems that come from having no structure arrive: disputes between founders, confusion about roles, difficulty onboarding staff, or trouble presenting the business to investors or partners. Most founders use BVS 001 at pre-launch or in the first year."
+        }
+      ]
+    }
+  ],
+  "has_form": true,
+  "final_cta": {
+    "title": "Ready To Structure Your Startup?",
+    "text": "Speak with an expert about the Startup Structure Bundle and start your business on the right path.",
+    "button": "Talk to an Expert",
+    "popup": true
+  },
+  "lead_popup": {
+    "title": "Talk to an Expert",
+    "sub": "Leave your details and one of our experts will contact you about BVS 001, the Startup Structure Bundle.",
+    "button": "Submit & Talk to an Expert"
+  }
+}
