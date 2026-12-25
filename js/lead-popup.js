@@ -34,7 +34,7 @@
     var LEAD_FORM_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyeu2T0WE1M-4d2erYY9IUazEKTsWPmuG9cnIYK61PQkdfY8OqvvOTubLFcFJRfdL5iVw/exec";
     // Traction Properties Leads sheet (see docs/real-estate-lead-handler.gs).
     // While empty, real estate enquiries fall back to the main Leads sheet.
-    var REAL_ESTATE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLS-NSaAT_Pq6uDRkX9cRAVoqgTAcG8Gh7krdJtSueruiADENYvBls6Z_JKSvQiRWR/exec";
+    var REAL_ESTATE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzW009rBKYJoN5D2nx04rw9eIivet3vcedJn4cUfaqR0AZb-oZPedHg8vLZx4aIGBUc/exec";
 
     function $(id) { return document.getElementById(id); }
     var modal = $('leadPopupModal');
