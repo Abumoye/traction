@@ -109,7 +109,6 @@ def load_all():
         facts.append(["Reference", p["code"]])
         p["facts_all"] = facts
         p["fees"] = [tuple(x) for x in p.get("fees", [])]
-        p["wa_text"] = quote(f"Hello, I am interested in {p['code']}: {p['title']}")
         props.append(p)
     # newest first, then by code
     props.sort(key=lambda p: ((p.get("listed") or ""), p["code"]), reverse=True)

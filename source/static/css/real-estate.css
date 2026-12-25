@@ -198,8 +198,6 @@
 .re-aside h2 { font-size: 20px; font-weight: 600; }
 .re-aside p { margin: 10px 0 18px; color: var(--re-soft); font-size: 15px; line-height: 1.55; }
 .re-aside .re-btn, .re-aside .re-btn2 { width: 100%; margin-top: 10px; }
-.re-aside .re-ct { margin-top: 18px; font-size: 14.5px; color: var(--re-soft); line-height: 1.8; }
-.re-aside .re-ct a { color: var(--re-navy); font-weight: 600; }
 @media (max-width: 960px) { .re-prop { grid-template-columns: 1fr; } .re-aside { position: static; } }
 
 /* pop-up form (real estate) */
@@ -214,6 +212,10 @@
 .re-footer h4 { color: #fff; font-size: 15px; margin: 0 0 14px; letter-spacing: 0; }
 .re-footer a { display: block; color: rgba(255,255,255,.86); padding: 4px 0; font-size: 15px; line-height: 1.5; text-decoration: none; }
 .re-footer a:hover { color: #fff; text-decoration: underline; }
+.re-footer .re-ftxt { display: block; padding: 4px 0; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.86); }
+.re-footer .re-fbtn { margin-top: 12px; background: #fff; color: #12224f; border: 0; padding: 11px 20px; font-family: inherit; font-weight: 700; font-size: 15px; line-height: 1.2; cursor: pointer; }
+.re-footer .re-fbtn:hover { background: #e8f1f8; }
+.re-footer .re-fbtn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .re-footer .re-fb { border-top: 1px solid rgba(255,255,255,.16); margin-top: 36px; padding-top: 20px; font-size: 13.5px; color: rgba(255,255,255,.7); }
 .re-footer .re-fb a { display: inline; padding: 0; font-size: inherit; color: #fff; }
 @media (max-width: 800px) { .re-footer .re-fg { grid-template-columns: 1fr 1fr; } }
