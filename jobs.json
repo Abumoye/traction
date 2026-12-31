@@ -12,7 +12,7 @@
     }
   },
   "careersPage": "https://tolnigeria.com/apply/",
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-31",
   "jobs": [
     {
       "id": "taraba-chief-executive-officer",
@@ -1032,6 +1032,47 @@
         "Other statutory benefits."
       ],
       "industry": "Retail"
+    },
+    {
+      "id": "office-manager",
+      "title": "Office Manager",
+      "url": "https://tolnigeria.com/apply/office-manager/",
+      "applyUrl": "https://tolnigeria.com/apply/office-manager/",
+      "company": "Traction Outsourcing Limited",
+      "location": {
+        "city": "Wuse 2",
+        "state": "Abuja (FCT)",
+        "country": "Nigeria",
+        "countryCode": "NG"
+      },
+      "employmentType": "FULL_TIME",
+      "datePosted": "2026-12-31",
+      "salary": {
+        "currency": "NGN",
+        "amount": 150000,
+        "period": "MONTH",
+        "display": "₦150,000/month"
+      },
+      "description": "We are hiring an Office Manager for a client of Traction Outsourcing in Wuse 2, Abuja. This is a full-time, onsite role.\nResponsibilities: Run the day-to-day administration of the office and keep it organised and running smoothly. Supervise administrative and support staff and coordinate their daily tasks. Manage office supplies, equipment and vendors, and keep records of petty cash and expenses. Keep staff records, files and documents in order, and prepare reports for management. Welcome visitors, handle calls and emails, and arrange meetings and schedules.\nRequirements: Experience in office management, administration or a similar role Good organisation, leadership and communication skills Able to use Microsoft Word, Excel and email Able to work with little to no supervision Able to commute to Wuse 2, Abuja and resume immediately CV Required (PDF)\nBenefits: Other statutory benefits.",
+      "responsibilities": [
+        "Run the day-to-day administration of the office and keep it organised and running smoothly.",
+        "Supervise administrative and support staff and coordinate their daily tasks.",
+        "Manage office supplies, equipment and vendors, and keep records of petty cash and expenses.",
+        "Keep staff records, files and documents in order, and prepare reports for management.",
+        "Welcome visitors, handle calls and emails, and arrange meetings and schedules."
+      ],
+      "qualifications": [
+        "Experience in office management, administration or a similar role",
+        "Good organisation, leadership and communication skills",
+        "Able to use Microsoft Word, Excel and email",
+        "Able to work with little to no supervision",
+        "Able to commute to Wuse 2, Abuja and resume immediately",
+        "CV Required (PDF)"
+      ],
+      "benefits": [
+        "Other statutory benefits."
+      ],
+      "industry": "Business Administration"
     }
   ]
 }
