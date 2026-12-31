@@ -1,11 +1,12 @@
 /* =========================================================
-   Traction Outsourcing Limited — Wuse 2 health and wellness roles Application Form
-   Used on /apply/operations-manager/ and /apply/customer-service/ (same questions).
+   Traction Outsourcing Limited — Wuse 2 roles Application Form
+   Used on /apply/operations-manager/, /apply/customer-service/ and /apply/office-manager/ (same questions;
+   Office Manager has its own years-of-experience options).
    Needs /js/apply-fields.js loaded first (digits-only phone + PDF check).
 
    Submits to the SAME Google Apps Script Web App as the other job
    application forms, but with formType "apply-wellness-wuse2". The script
-   files each role on its own tab ("Operations Manager" or "Customer Service")
+   files each role on its own tab ("Operations Manager", "Customer Service" or "Office Manager")
    in the same Google Sheet and saves the uploaded CV (PDF only) to Google
    Drive. The role is chosen from the page address below.
 
@@ -16,7 +17,8 @@
 const WELLNESS_FORM_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0ZVyCU3EUcVB4BSzBbV1UIZy0a0ThpmoTk0Up0CeffTmE6QmhWNQR8gLxrojcqpKL/exec";
 const ROLE_BY_PATH = {
     "/apply/operations-manager/": "Operations Manager",
-    "/apply/customer-service/": "Customer Service"
+    "/apply/customer-service/": "Customer Service",
+    "/apply/office-manager/": "Office Manager"
 };
 const WELLNESS_ROLE_TITLE = ROLE_BY_PATH[window.location.pathname.replace(/index\.html$/, "")] || "";
 const WELLNESS_MAX_CV_BYTES = 5 * 1024 * 1024; // 5MB

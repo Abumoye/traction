@@ -1,0 +1,220 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/office-manager/index.html",
+    "url": "/apply/office-manager/"
+  },
+  "meta": {
+    "title": "Office Manager Job, Wuse 2, Abuja | Traction Outsourcing",
+    "description": "Office Manager job in Wuse 2, Abuja at ₦150,000/month. Full-time onsite role with a Traction Outsourcing client. Apply online at Traction Outsourcing Limited.",
+    "image": "/images/jobs/office-manager.jpg",
+    "image_height": 630,
+    "image_alt": "Smiling woman with short blonde hair in a light blue blazer beside the Traction Outsourcing logo and an Apply Now button, for the Office Manager job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Office Manager",
+          "item": "https://tolnigeria.com/apply/office-manager/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Office Manager",
+    "sub": "We are hiring an Office Manager for a client of Traction Outsourcing in Wuse 2, Abuja. Full-time · ₦150,000/month."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 3,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Wuse 2, Abuja, FCT",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Role",
+          "text": ""
+        },
+        {
+          "icon": "fa-clipboard-check",
+          "title": "Office Management & Administration",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Job Description",
+          "items": [
+            "Run the day-to-day administration of the office and keep it organised and running smoothly.",
+            "Supervise administrative and support staff and coordinate their daily tasks.",
+            "Manage office supplies, equipment and vendors, and keep records of petty cash and expenses.",
+            "Keep staff records, files and documents in order, and prepare reports for management.",
+            "Welcome visitors, handle calls and emails, and arrange meetings and schedules."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "items": [
+            "Experience in office management, administration or a similar role.",
+            "Good organisation, leadership and communication skills.",
+            "Able to use Microsoft Word, Excel and email.",
+            "Able to work with little to no supervision.",
+            "Able to commute to Wuse 2, Abuja and resume immediately."
+          ]
+        },
+        {
+          "heading": "Benefits",
+          "items": [
+            "Other statutory benefits."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age (as at 31 October 2026)",
+          "input_type": "number",
+          "required": true,
+          "min": 16,
+          "max": 70,
+          "title": "Enter your age in years, as at 31 October 2026"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "livesInAbuja",
+          "placeholder": "Do you currently live in Abuja?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "How many years of office management or administration experience do you have?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 2",
+            "2 to 3",
+            "4 to 5",
+            "More than 5"
+          ]
+        },
+        {
+          "name": "graduationClass",
+          "placeholder": "Graduation Class",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "First class",
+            "Second Class Upper",
+            "Second Class Lower",
+            "Lower Class",
+            "Pass",
+            "Not applicable (no degree)"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-wellness-form.js"
+  ]
+}

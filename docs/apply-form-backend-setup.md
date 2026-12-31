@@ -36,6 +36,11 @@ sheet used by the other forms on the site. It powers:
   immediately, Do you currently live in Abuja, Years of experience 2 to 5 or Above 5, CV upload as PDF).
   Both use formType `apply-wellness-wuse2`; entries are saved on their own tabs named **Operations Manager**
   and **Customer Service**.
+- `/apply/office-manager/` — the **Office Manager (Wuse 2, Abuja)** role for a client (added 31 Dec 2026), the same
+  questions as the two roles above plus Graduation Class, but its own years-of-experience options (Less than 2,
+  2 to 3, 4 to 5, More than 5; the question says office management or administration experience). It shares the
+  form script `apply-wellness-form.js` and formType `apply-wellness-wuse2`; entries are saved on its own tab
+  named **Office Manager**. The client is not named on the site.
 - `/apply/credit-officer/`, `/apply/front-desk-receptionist/`, `/apply/risk-analyst-compliance-officer/`,
   `/apply/personal-assistant/` and `/apply/experienced-lawyer/` — the five **Wuye, Abuja office roles** (added 14 Dec 2026),
   10 questions each (Full Name, Gender, Age, Phone, Email, Can you resume immediately, Do you currently live in Abuja,
@@ -669,15 +674,15 @@ function handleApplySalonManager(data) {
   ).setMimeType(ContentService.MimeType.JSON);
 }
 
-/* ===================== WUSE 2 HEALTH & WELLNESS ROLES (OPERATIONS MANAGER, CUSTOMER SERVICE) ===================== */
+/* ===================== WUSE 2 HEALTH & WELLNESS ROLES (OPERATIONS MANAGER, CUSTOMER SERVICE, OFFICE MANAGER) ===================== */
 
-// Both roles ask the same questions, so one handler serves them. Each role gets its own
-// tab in this spreadsheet ("Operations Manager" and "Customer Service"), created
+// These roles ask the same questions, so one handler serves them. Each role gets its own
+// tab in this spreadsheet ("Operations Manager", "Customer Service" and "Office Manager"), created
 // automatically with its header row on the first application. Only the two role names
 // below are accepted, so nobody can create stray tabs.
-// "Years of Experience" is saved as sent: 2, 3, 4, 5 or Above 5.
+// "Years of Experience" is saved as sent: 2, 3, 4, 5 or Above 5 (Office Manager: Less than 2, 2 to 3, 4 to 5, More than 5).
 // CV is PDF only, saved in the same Drive folder as the other CVs.
-var WELLNESS_ROLES = ['Operations Manager', 'Customer Service'];
+var WELLNESS_ROLES = ['Operations Manager', 'Customer Service', 'Office Manager'];
 var WELLNESS_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
@@ -732,7 +737,7 @@ function handleApplyWellnessWuse2(data) {
   sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
-  // Keep "2", "3"... as text so Sheets never turns the answer into a number or date.
+  // Keep "2", "3", "2 to 3"... as text so Sheets never turns the answer into a number or date.
   sheet.getRange(row, 10).setNumberFormat('@').setValue(yearsExperience);
 
   return ContentService.createTextOutput(
