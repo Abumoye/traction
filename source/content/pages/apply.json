@@ -40,6 +40,16 @@
       "type": "job-cards",
       "jobs": [
         {
+          "title": "Bartender",
+          "location": "Wuse 2, Abuja",
+          "salary": "₦300,000/month",
+          "href": "/apply/bartender/",
+          "active": true,
+          "icon": "fa-martini-glass",
+          "image": "/images/jobs/bartender.jpg",
+          "image_alt": "Man in a white shirt and black bow tie holding two small glasses of green and blue drinks beside the Traction Outsourcing logo and an Apply Now button, for the Bartender job"
+        },
+        {
           "title": "Taraba State Electricity Regulatory Commission (TSERC): 4 Positions",
           "location": "Taraba State, Nigeria",
           "href": "/apply/taraba/",
