@@ -1073,6 +1073,46 @@
         "Other statutory benefits."
       ],
       "industry": "Business Administration"
+    },
+    {
+      "id": "accountant-kado-estate",
+      "title": "Accountant (Kado Estate)",
+      "url": "https://tolnigeria.com/apply/accountant-kado-estate/",
+      "applyUrl": "https://tolnigeria.com/apply/accountant-kado-estate/",
+      "company": "Traction Outsourcing Limited",
+      "location": {
+        "city": "Kado Estate",
+        "state": "Abuja (FCT)",
+        "country": "Nigeria",
+        "countryCode": "NG"
+      },
+      "employmentType": "FULL_TIME",
+      "datePosted": "2026-12-31",
+      "salary": {
+        "currency": "NGN",
+        "amount": 250000,
+        "period": "MONTH",
+        "display": "₦250,000/month"
+      },
+      "description": "We are hiring an Accountant for a client of Traction Outsourcing in Kado Estate, Abuja. This is a full-time, onsite role.\nResponsibilities: Keep accurate books of account and record daily financial transactions. Prepare bank reconciliations, payment vouchers and expense reports. Prepare and file tax and other statutory returns on time. Prepare monthly financial reports for management.\nRequirements: B.Sc or HND in Accounting, Finance or a related field Experience in accounting or bookkeeping Able to use accounting software and Microsoft Excel ICAN or ACCA certification is an added advantage Able to commute to Kado Estate, Abuja and resume immediately CV Required (PDF)\nBenefits: Other statutory benefits.",
+      "responsibilities": [
+        "Keep accurate books of account and record daily financial transactions.",
+        "Prepare bank reconciliations, payment vouchers and expense reports.",
+        "Prepare and file tax and other statutory returns on time.",
+        "Prepare monthly financial reports for management."
+      ],
+      "qualifications": [
+        "B.Sc or HND in Accounting, Finance or a related field",
+        "Experience in accounting or bookkeeping",
+        "Able to use accounting software and Microsoft Excel",
+        "ICAN or ACCA certification is an added advantage",
+        "Able to commute to Kado Estate, Abuja and resume immediately",
+        "CV Required (PDF)"
+      ],
+      "benefits": [
+        "Other statutory benefits."
+      ],
+      "industry": "Accounting"
     }
   ]
 }
