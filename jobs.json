@@ -1113,6 +1113,46 @@
         "Other statutory benefits."
       ],
       "industry": "Accounting"
+    },
+    {
+      "id": "bartender",
+      "title": "Bartender",
+      "url": "https://tolnigeria.com/apply/bartender/",
+      "applyUrl": "https://tolnigeria.com/apply/bartender/",
+      "company": "Traction Outsourcing Limited",
+      "location": {
+        "city": "Wuse 2",
+        "state": "Abuja (FCT)",
+        "country": "Nigeria",
+        "countryCode": "NG"
+      },
+      "employmentType": "FULL_TIME",
+      "datePosted": "2026-12-31",
+      "salary": {
+        "currency": "NGN",
+        "amount": 300000,
+        "period": "MONTH",
+        "display": "₦300,000/month"
+      },
+      "description": "We are hiring a Bartender for a client of Traction Outsourcing in Wuse 2, Abuja. This is a full-time, onsite role.\nResponsibilities: Prepare and serve alcoholic and non-alcoholic drinks and cocktails to guests. Greet guests, take drink orders and make recommendations. Keep the bar clean, tidy and well stocked, and report low stock. Handle cash and card payments accurately and keep to hygiene and safety rules.\nRequirements: Experience as a bartender or in a similar bar or hospitality role Good knowledge of drinks and cocktail preparation Friendly, presentable and good with guests Able to work evenings and weekends when needed Able to commute to Wuse 2, Abuja and resume immediately CV Required (PDF)\nBenefits: Other statutory benefits.",
+      "responsibilities": [
+        "Prepare and serve alcoholic and non-alcoholic drinks and cocktails to guests.",
+        "Greet guests, take drink orders and make recommendations.",
+        "Keep the bar clean, tidy and well stocked, and report low stock.",
+        "Handle cash and card payments accurately and keep to hygiene and safety rules."
+      ],
+      "qualifications": [
+        "Experience as a bartender or in a similar bar or hospitality role",
+        "Good knowledge of drinks and cocktail preparation",
+        "Friendly, presentable and good with guests",
+        "Able to work evenings and weekends when needed",
+        "Able to commute to Wuse 2, Abuja and resume immediately",
+        "CV Required (PDF)"
+      ],
+      "benefits": [
+        "Other statutory benefits."
+      ],
+      "industry": "Hospitality"
     }
   ]
 }
