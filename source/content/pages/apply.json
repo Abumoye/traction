@@ -295,6 +295,16 @@
           "icon": "fa-chess",
           "image": "/images/jobs/business-strategy-officer.jpg",
           "image_alt": "Smiling woman in a white blouse with arms crossed beside the Traction Outsourcing logo and an Apply Now button, for the Business Strategy Officer job"
+        },
+        {
+          "title": "Office Manager",
+          "location": "Wuse 2, Abuja",
+          "salary": "₦150,000/month",
+          "href": "/apply/office-manager/",
+          "active": true,
+          "icon": "fa-building",
+          "image": "/images/jobs/office-manager.jpg",
+          "image_alt": "Smiling woman with short blonde hair in a light blue blazer beside the Traction Outsourcing logo and an Apply Now button, for the Office Manager job"
         }
       ],
       "toolbar": true
