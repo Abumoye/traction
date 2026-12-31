@@ -995,6 +995,40 @@
       "benefits": [
         "Other statutory benefits."
       ]
+    },
+    {
+      "id": "accountant-kado-estate",
+      "status": "open",
+      "title": "Accountant (Kado Estate)",
+      "url": "/apply/accountant-kado-estate/",
+      "locality": "Kado Estate",
+      "region": "FCT",
+      "datePosted": "2026-12-31",
+      "employmentType": "FULL_TIME",
+      "industry": "Accounting",
+      "salary": {
+        "value": 250000,
+        "currency": "NGN",
+        "unit": "MONTH"
+      },
+      "summary": "We are hiring an Accountant for a client of Traction Outsourcing in Kado Estate, Abuja. This is a full-time, onsite role.",
+      "responsibilities": [
+        "Keep accurate books of account and record daily financial transactions.",
+        "Prepare bank reconciliations, payment vouchers and expense reports.",
+        "Prepare and file tax and other statutory returns on time.",
+        "Prepare monthly financial reports for management."
+      ],
+      "qualifications": [
+        "B.Sc or HND in Accounting, Finance or a related field",
+        "Experience in accounting or bookkeeping",
+        "Able to use accounting software and Microsoft Excel",
+        "ICAN or ACCA certification is an added advantage",
+        "Able to commute to Kado Estate, Abuja and resume immediately",
+        "CV Required (PDF)"
+      ],
+      "benefits": [
+        "Other statutory benefits."
+      ]
     }
   ]
 }
