@@ -1029,6 +1029,40 @@
       "benefits": [
         "Other statutory benefits."
       ]
+    },
+    {
+      "id": "bartender",
+      "status": "open",
+      "title": "Bartender",
+      "url": "/apply/bartender/",
+      "locality": "Wuse 2",
+      "region": "FCT",
+      "datePosted": "2026-12-31",
+      "employmentType": "FULL_TIME",
+      "industry": "Hospitality",
+      "salary": {
+        "value": 300000,
+        "currency": "NGN",
+        "unit": "MONTH"
+      },
+      "summary": "We are hiring a Bartender for a client of Traction Outsourcing in Wuse 2, Abuja. This is a full-time, onsite role.",
+      "responsibilities": [
+        "Prepare and serve alcoholic and non-alcoholic drinks and cocktails to guests.",
+        "Greet guests, take drink orders and make recommendations.",
+        "Keep the bar clean, tidy and well stocked, and report low stock.",
+        "Handle cash and card payments accurately and keep to hygiene and safety rules."
+      ],
+      "qualifications": [
+        "Experience as a bartender or in a similar bar or hospitality role",
+        "Good knowledge of drinks and cocktail preparation",
+        "Friendly, presentable and good with guests",
+        "Able to work evenings and weekends when needed",
+        "Able to commute to Wuse 2, Abuja and resume immediately",
+        "CV Required (PDF)"
+      ],
+      "benefits": [
+        "Other statutory benefits."
+      ]
     }
   ]
 }
