@@ -1,11 +1,11 @@
 /* =========================================================
-   Traction Outsourcing Limited — Accountant (Gwarimpa, Abuja) Application Form
-   Used on /apply/accountant/.
+   Traction Outsourcing Limited — Accountant Application Form
+   Used on /apply/accountant/ (Gwarimpa) and /apply/accountant-kado-estate/ (Kado Estate).
    Needs /js/apply-fields.js loaded first (digits-only phone + PDF check).
 
    Submits to the SAME Google Apps Script Web App as the other job
    application forms, but with formType "apply-accountant". The script
-   files entries on their own tab ("Accountant") in the same
+   files each role on its own tab ("Accountant" or "Accountant (Kado Estate)") in the same
    Google Sheet and saves the uploaded CV (PDF only) to Google Drive.
 
    See /docs/apply-form-backend-setup.md for the Apps Script code (it must
@@ -14,7 +14,8 @@
 
 const ACC_FORM_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0ZVyCU3EUcVB4BSzBbV1UIZy0a0ThpmoTk0Up0CeffTmE6QmhWNQR8gLxrojcqpKL/exec";
 const ROLE_BY_PATH = {
-    "/apply/accountant/": "Accountant"
+    "/apply/accountant/": "Accountant",
+    "/apply/accountant-kado-estate/": "Accountant (Kado Estate)"
 };
 const ACC_ROLE_TITLE = ROLE_BY_PATH[window.location.pathname.replace(/index\.html$/, "")] || "";
 const ACC_MAX_CV_BYTES = 5 * 1024 * 1024; // 5MB

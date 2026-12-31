@@ -36,6 +36,7 @@ sheet used by the other forms on the site. It powers:
   immediately, Do you currently live in Abuja, Years of experience 2 to 5 or Above 5, CV upload as PDF).
   Both use formType `apply-wellness-wuse2`; entries are saved on their own tabs named **Operations Manager**
   and **Customer Service**.
+- `/apply/accountant-kado-estate/` — the **Accountant (Kado Estate, Abuja)** role for a client (added 31 Dec 2026), same questions as the Gwarimpa Accountant (name, gender, age, phone, email, resume immediately, lives in Abuja, ICAN certified Yes/No, years of accounting experience Less than 2 / 2 to 3 / 4 to 5 / More than 5, Graduation Class, CV PDF). It shares `apply-accountant-form.js` and formType `apply-accountant`; entries go to its own tab **Accountant (Kado Estate)**.
 - `/apply/office-manager/` — the **Office Manager (Wuse 2, Abuja)** role for a client (added 31 Dec 2026), the same
   questions as the two roles above plus Graduation Class, but its own years-of-experience options (Less than 2,
   2 to 3, 4 to 5, More than 5; the question says office management or administration experience). It shares the
@@ -968,7 +969,7 @@ function handleApplySportsProductManager(data) {
   ).setMimeType(ContentService.MimeType.JSON);
 }
 
-/* ===================== ACCOUNTANT (GWARIMPA, ABUJA) ===================== */
+/* ===================== ACCOUNTANT (GWARIMPA AND KADO ESTATE, ABUJA) ===================== */
 
 // Own tab in this spreadsheet ("Accountant"), created automatically with its header row on the
 // first application. Yes/No answers and the years of experience (5 to 12) are saved as sent.
@@ -976,16 +977,18 @@ function handleApplySportsProductManager(data) {
 // same Drive folder as the other CVs. (Older Accountant applications, sent before 6 Nov 2026 with
 // the old form, stay on the original applications tab.)
 var ACC_ROLE = 'Accountant';
+// The Kado Estate Accountant (added 31 Dec 2026) has the same questions and its own tab.
+var ACC_ROLES = ['Accountant', 'Accountant (Kado Estate)'];
 var ACC_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
   'ICAN Certified', 'Total Years of Experience (post NYSC)', 'CV Link', 'Graduation Class'
 ];
 
-function getAccountantSheet() {
+function getAccountantSheet(role) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName(ACC_ROLE);
-  if (!sheet) sheet = ss.insertSheet(ACC_ROLE);
+  var sheet = ss.getSheetByName(role);
+  if (!sheet) sheet = ss.insertSheet(role);
 
   var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, ACC_HEADERS.length).getValues()[0] : [];
   if (current.join('|') !== ACC_HEADERS.join('|')) {
@@ -998,7 +1001,13 @@ function getAccountantSheet() {
 }
 
 function handleApplyAccountant(data) {
-  var sheet = getAccountantSheet();
+  var role = (data.role || ACC_ROLE).toString().trim();
+  if (ACC_ROLES.indexOf(role) === -1) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: 'error', message: 'Unknown role.' })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
+  var sheet = getAccountantSheet(role);
 
   var fullName = (data.fullName || '').toString().trim();
   var gender = (data.gender || '').toString().trim();
@@ -1022,7 +1031,7 @@ function handleApplyAccountant(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), ACC_ROLE, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, icanCertified, yearsExperience, cvLink, graduationClass]);
+  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, icanCertified, yearsExperience, cvLink, graduationClass]);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
   // Keep "5", "6"... as text so Sheets never turns the answer into a number or date.
