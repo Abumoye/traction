@@ -1,6 +1,7 @@
 {
   "_comment": "What Google was last told for each job page. Written by scripts/notify_google_indexing.py; do not edit by hand.",
   "urls": {
+    "https://tolnigeria.com/apply/accountant-kado-estate/": "2a837f193f470cf2",
     "https://tolnigeria.com/apply/accountant/": "a6e512b9bdc8f135",
     "https://tolnigeria.com/apply/chef/": "dd6d016b6283d6ac",
     "https://tolnigeria.com/apply/credit-officer/": "5b6aa31397715f58",
