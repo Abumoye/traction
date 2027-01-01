@@ -37,7 +37,7 @@ sheet used by the other forms on the site. It powers:
   Both use formType `apply-wellness-wuse2`; entries are saved on their own tabs named **Operations Manager**
   and **Customer Service**.
 - `/apply/bartender/` — the **Bartender (Wuse 2, Abuja)** role for a client (added 31 Dec 2026), same 9 questions as the restaurant roles but its own years-of-bartending options (Less than 1, 1 to 2, 3 to 5, More than 5) and no Graduation Class. It shares `apply-restaurant-maitama-form.js` and formType `apply-restaurant-maitama`; entries go to its own tab **Bartender**.
-- `/apply/real-estate-sales-executive/` — the **Real Estate Sales Executive (Kado Estate, Abuja)** role for a client (added 1 Jan 2027), same 9 questions as the restaurant roles but its own years-of-real-estate-sales options (Less than 1, 1, 2, 3, More than 3) and no Graduation Class. It shares `apply-restaurant-maitama-form.js` and formType `apply-restaurant-maitama`; entries go to its own tab **Real Estate Sales Executive**. (A separate, older role, Real Estate Sales Manager, uses its own form.)
+- `/apply/real-estate-sales-executive/` — the **Real Estate Sales Executive (Kado Estate, Abuja)** role for a client (added 1 Jan 2027), same questions as the restaurant roles but its own years-of-real-estate-sales options (Less than 1, 1, 2, 3, More than 3), no Graduation Class, plus two extra questions added 1 Jan 2027: "Can you speak?" tick boxes (English, Hausa; at least one) and "State of origin" (36 states plus FCT). The answers go to two extra columns at the end of its tab (**Languages Spoken**, **State of Origin**); the script keeps only those known values. It shares `apply-restaurant-maitama-form.js` and formType `apply-restaurant-maitama`; entries go to its own tab **Real Estate Sales Executive**. (A separate, older role, Real Estate Sales Manager, uses its own form.)
 - `/apply/accountant-kado-estate/` — the **Accountant (Kado Estate, Abuja)** role for a client (added 31 Dec 2026), same questions as the Gwarimpa Accountant (name, gender, age, phone, email, resume immediately, lives in Abuja, ICAN certified Yes/No, years of accounting experience Less than 2 / 2 to 3 / 4 to 5 / More than 5, Graduation Class, CV PDF). It shares `apply-accountant-form.js` and formType `apply-accountant`; entries go to its own tab **Accountant (Kado Estate)**.
 - `/apply/office-manager/` — the **Office Manager (Wuse 2, Abuja)** role for a client (added 31 Dec 2026), the same
   questions as the two roles above plus Graduation Class, but its own years-of-experience options (Less than 2,
@@ -502,14 +502,27 @@ var RESTAURANT_HEADERS = [
   'Years of Experience', 'CV Link'
 ];
 
+// The Real Estate Sales Executive form asks two more questions: which languages the
+// applicant speaks (English, Hausa tick boxes) and their state of origin. They are saved
+// in two extra columns at the END of that role's tab, so the other roles are unchanged.
+var RESTAURANT_EXTRA_ROLES = ['Real Estate Sales Executive'];
+var RESTAURANT_EXTRA_HEADERS = ['Languages Spoken', 'State of Origin'];
+var RESTAURANT_LANGUAGES = ['English', 'Hausa'];
+var NIGERIA_STATES = ['Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River', 'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'Federal Capital Territory (FCT)', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Kogi', 'Kwara', 'Lagos', 'Nasarawa', 'Niger', 'Ogun', 'Ondo', 'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara'];
+
+function restaurantHeadersFor_(role) {
+  return RESTAURANT_EXTRA_ROLES.indexOf(role) === -1 ? RESTAURANT_HEADERS : RESTAURANT_HEADERS.concat(RESTAURANT_EXTRA_HEADERS);
+}
+
 function getRestaurantSheet(role) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(role);
   if (!sheet) sheet = ss.insertSheet(role);
 
-  var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, RESTAURANT_HEADERS.length).getValues()[0] : [];
-  if (current.join('|') !== RESTAURANT_HEADERS.join('|')) {
-    sheet.getRange(1, 1, 1, RESTAURANT_HEADERS.length).setValues([RESTAURANT_HEADERS]).setFontWeight('bold');
+  var headers = restaurantHeadersFor_(role);
+  var current = sheet.getLastColumn() > 0 ? sheet.getRange(1, 1, 1, headers.length).getValues()[0] : [];
+  if (current.join('|') !== headers.join('|')) {
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sheet.setFrozenRows(1);
     // Phone column is plain text so the leading 0 (e.g. 08052033145) is kept.
     sheet.getRange(2, 6, sheet.getMaxRows() - 1, 1).setNumberFormat('@');
@@ -545,7 +558,16 @@ function handleApplyRestaurantMaitama(data) {
     cvLink = 'Upload failed or not a PDF - contact applicant for CV';
   }
 
-  sheet.appendRow([new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink]);
+  var row = [new Date(), role, fullName, gender, age, phone, email, resumeImmediately, livesInAbuja, yearsExperience, cvLink];
+  if (RESTAURANT_EXTRA_ROLES.indexOf(role) !== -1) {
+    // Only known values are saved (English / Hausa and the 36 states plus FCT), so nothing else can get in.
+    var spoken = (data.languages || '').toString().split(',').map(function (s) { return s.trim(); })
+      .filter(function (s, i, all) { return RESTAURANT_LANGUAGES.indexOf(s) !== -1 && all.indexOf(s) === i; });
+    var stateOfOrigin = (data.stateOfOrigin || '').toString().trim();
+    if (NIGERIA_STATES.indexOf(stateOfOrigin) === -1) stateOfOrigin = '';
+    row.push(spoken.join(', '), stateOfOrigin);
+  }
+  sheet.appendRow(row);
   var row = sheet.getLastRow();
   sheet.getRange(row, 6).setNumberFormat('@').setValue(phone);
 

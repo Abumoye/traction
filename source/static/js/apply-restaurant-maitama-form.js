@@ -97,6 +97,15 @@ document.addEventListener('DOMContentLoaded', function () {
             livesInAbuja: form.livesInAbuja.value.trim(),
             yearsExperience: form.yearsExperience.value.trim()
         };
+        // Optional extra questions, only on pages that have them (Real Estate Sales Executive):
+        // "Can you speak?" tick boxes (name="languages") and "State of origin" (name="stateOfOrigin").
+        const langBoxes = form.querySelectorAll('input[name="languages"]');
+        const stateField = form.elements.namedItem('stateOfOrigin');
+        if (langBoxes.length) {
+            data.languages = Array.prototype.filter.call(langBoxes, function (b) { return b.checked; })
+                .map(function (b) { return b.value; }).join(", ");
+        }
+        if (stateField) data.stateOfOrigin = stateField.value.trim();
         if (window.formGuard) Object.assign(data, window.formGuard.fields(form));
 
         if (!RESTAURANT_ROLE_TITLE) {
@@ -107,6 +116,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!(data.fullName && data.gender && data.age && data.phone && data.email
               && data.resumeImmediately && data.livesInAbuja && data.yearsExperience && cvFile)) {
             setStatus("Please fill in every field and attach your CV before submitting.", true);
+            return;
+        }
+
+        if ((langBoxes.length && !data.languages) || (stateField && !data.stateOfOrigin)) {
+            setStatus("Please tick the languages you speak and choose your state of origin.", true);
             return;
         }
 
