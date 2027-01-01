@@ -12,7 +12,7 @@
     }
   },
   "careersPage": "https://tolnigeria.com/apply/",
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "jobs": [
     {
       "id": "taraba-chief-executive-officer",
@@ -1153,6 +1153,45 @@
         "Other statutory benefits."
       ],
       "industry": "Hospitality"
+    },
+    {
+      "id": "real-estate-sales-executive",
+      "title": "Real Estate Sales Executive",
+      "url": "https://tolnigeria.com/apply/real-estate-sales-executive/",
+      "applyUrl": "https://tolnigeria.com/apply/real-estate-sales-executive/",
+      "company": "Traction Outsourcing Limited",
+      "location": {
+        "city": "Kado Estate",
+        "state": "Abuja (FCT)",
+        "country": "Nigeria",
+        "countryCode": "NG"
+      },
+      "employmentType": "FULL_TIME",
+      "datePosted": "2027-01-01",
+      "salary": {
+        "currency": "NGN",
+        "amount": 150000,
+        "period": "MONTH",
+        "display": "₦150,000/month"
+      },
+      "description": "We are hiring a Real Estate Sales Executive for a client of Traction Outsourcing in Kado Estate, Abuja. This is a full-time, onsite role.\nResponsibilities: Find and follow up on leads for properties, land and estate units. Present properties to clients, arrange site visits and answer their questions. Negotiate and close sales, and keep clients updated until payment is complete. Keep accurate records of leads, enquiries and sales, and report to the sales manager.\nRequirements: 1 to 3 years' experience in real estate sales or a similar sales role Good communication and negotiation skills Presentable, self-driven and able to meet sales targets Able to commute to Kado Estate, Abuja and resume immediately CV Required (PDF)\nBenefits: Other statutory benefits.",
+      "responsibilities": [
+        "Find and follow up on leads for properties, land and estate units.",
+        "Present properties to clients, arrange site visits and answer their questions.",
+        "Negotiate and close sales, and keep clients updated until payment is complete.",
+        "Keep accurate records of leads, enquiries and sales, and report to the sales manager."
+      ],
+      "qualifications": [
+        "1 to 3 years' experience in real estate sales or a similar sales role",
+        "Good communication and negotiation skills",
+        "Presentable, self-driven and able to meet sales targets",
+        "Able to commute to Kado Estate, Abuja and resume immediately",
+        "CV Required (PDF)"
+      ],
+      "benefits": [
+        "Other statutory benefits."
+      ],
+      "industry": "Real Estate"
     }
   ]
 }
