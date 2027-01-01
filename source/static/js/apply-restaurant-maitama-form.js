@@ -1,11 +1,11 @@
 /* =========================================================
-   Traction Outsourcing Limited — Maitama restaurant roles and Wuse 2 Bartender Application Form
-   Used on /apply/pastry-chef-assistant/, /apply/chef/, /apply/sous-chef/ and /apply/bartender/ (same questions).
+   Traction Outsourcing Limited — Maitama restaurant roles, Wuse 2 Bartender and Kado Estate Real Estate Sales Executive Application Form
+   Used on /apply/pastry-chef-assistant/, /apply/chef/, /apply/sous-chef/, /apply/bartender/ and /apply/real-estate-sales-executive/ (same questions).
    Needs /js/apply-fields.js loaded first (digits-only phone + PDF check).
 
    Submits to the SAME Google Apps Script Web App as the other job
    application forms, but with formType "apply-restaurant-maitama". The script
-   files each role on its own tab ("Pastry Chef (Assistant)", "Chef", "Sous Chef" or "Bartender")
+   files each role on its own tab ("Pastry Chef (Assistant)", "Chef", "Sous Chef", "Bartender" or "Real Estate Sales Executive")
    in the same Google Sheet and saves the uploaded CV (PDF only) to Google
    Drive. The role is chosen from the page address below.
 
@@ -18,7 +18,8 @@ const ROLE_BY_PATH = {
     "/apply/pastry-chef-assistant/": "Pastry Chef (Assistant)",
     "/apply/chef/": "Chef",
     "/apply/sous-chef/": "Sous Chef",
-    "/apply/bartender/": "Bartender"
+    "/apply/bartender/": "Bartender",
+    "/apply/real-estate-sales-executive/": "Real Estate Sales Executive"
 };
 const RESTAURANT_ROLE_TITLE = ROLE_BY_PATH[window.location.pathname.replace(/index\.html$/, "")] || "";
 const RESTAURANT_MAX_CV_BYTES = 5 * 1024 * 1024; // 5MB

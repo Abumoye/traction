@@ -1,0 +1,205 @@
+{
+  "_route": {
+    "template": "flex.html",
+    "output": "apply/real-estate-sales-executive/index.html",
+    "url": "/apply/real-estate-sales-executive/"
+  },
+  "meta": {
+    "title": "Real Estate Sales Executive Job, Kado Estate, Abuja | Traction Outsourcing",
+    "description": "Real Estate Sales Executive job in Kado Estate, Abuja at ₦150,000/month. Full-time onsite role with a Traction Outsourcing client. Apply online.",
+    "image": "/images/jobs/real-estate-sales-executive.jpg",
+    "image_height": 630,
+    "image_alt": "Smiling woman in an orange hijab beside the Traction Outsourcing logo and an Apply Now button, for the Real Estate Sales Executive job"
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tolnigeria.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Careers",
+          "item": "https://tolnigeria.com/apply/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Real Estate Sales Executive",
+          "item": "https://tolnigeria.com/apply/real-estate-sales-executive/"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "back": {
+      "href": "/apply/",
+      "label": "Back to Careers"
+    },
+    "eyebrow": "We Are Hiring",
+    "headline": "Real Estate Sales Executive",
+    "sub": "We are hiring a Real Estate Sales Executive for a client of Traction Outsourcing in Kado Estate, Abuja. Full-time · ₦150,000/month."
+  },
+  "sections": [
+    {
+      "type": "grid",
+      "tight": true,
+      "columns": 3,
+      "style": "icon-list",
+      "entries": [
+        {
+          "icon": "fa-map-marker-alt",
+          "title": "Onsite in Kado Estate, Abuja",
+          "text": ""
+        },
+        {
+          "icon": "fa-briefcase",
+          "title": "Full-Time Role",
+          "text": ""
+        },
+        {
+          "icon": "fa-user-clock",
+          "title": "1 to 3 Years' Experience",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "bullet-columns",
+      "tight": true,
+      "lists": [
+        {
+          "heading": "Job Description",
+          "items": [
+            "Find and follow up on leads for properties, land and estate units.",
+            "Present properties to clients, arrange site visits and answer their questions.",
+            "Negotiate and close sales, and keep clients updated until payment is complete.",
+            "Keep accurate records of leads, enquiries and sales, and report to the sales manager."
+          ]
+        },
+        {
+          "heading": "Requirements",
+          "items": [
+            "1 to 3 years' experience in real estate sales or a similar sales role.",
+            "Good communication and negotiation skills.",
+            "Presentable, self-driven and able to meet sales targets.",
+            "Able to commute to Kado Estate, Abuja and resume immediately."
+          ]
+        },
+        {
+          "heading": "Benefits",
+          "items": [
+            "Other statutory benefits."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "apply-form",
+      "tight": true,
+      "heading": "Application Form",
+      "sub": "Please fill in every field. Your CV must be uploaded as a PDF file.",
+      "notice": "DO NOT APPLY MORE THAN ONCE. DOUBLE APPLICATIONS WILL BE DISQUALIFIED",
+      "form_id": "applyForm",
+      "form_max_width": "720px",
+      "button": "Submit Application",
+      "success_message": "Thank you for your application. We will reach out to qualified candidates.",
+      "fields": [
+        {
+          "name": "fullName",
+          "placeholder": "Full Name",
+          "input_type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        {
+          "name": "gender",
+          "placeholder": "Gender",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "age",
+          "placeholder": "Age (as at 31 October 2026)",
+          "input_type": "number",
+          "required": true,
+          "min": 16,
+          "max": 70,
+          "title": "Enter your age in years, as at 31 October 2026"
+        },
+        {
+          "name": "phone",
+          "placeholder": "Phone Number (11 digits), e.g. 08052033145",
+          "input_type": "tel",
+          "digits": 11,
+          "required": true,
+          "title": "Enter your 11-digit phone number, numbers only (e.g. 08052033145)"
+        },
+        {
+          "name": "email",
+          "placeholder": "Email Address",
+          "input_type": "email",
+          "required": true,
+          "title": "Enter a valid email address"
+        },
+        {
+          "name": "resumeImmediately",
+          "placeholder": "Can you resume immediately?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "livesInAbuja",
+          "placeholder": "Do you currently live in Abuja?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "yearsExperience",
+          "placeholder": "How many years of real estate sales experience do you have?",
+          "input_type": "select",
+          "required": true,
+          "options": [
+            "Less than 1",
+            "1",
+            "2",
+            "3",
+            "More than 3"
+          ]
+        },
+        {
+          "name": "cv",
+          "placeholder": "Upload Your CV",
+          "input_type": "file",
+          "accept": ".pdf,application/pdf",
+          "required": true,
+          "help": "PDF only, max 5MB."
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    "/js/form-guard.js",
+    "/js/apply-fields.js",
+    "/js/apply-restaurant-maitama-form.js"
+  ]
+}

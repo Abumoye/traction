@@ -19,7 +19,7 @@ sheet used by the other forms on the site. It powers:
   (Full Name, Gender, Age as at 31 October 2026, Phone, Email, Can you resume immediately,
   Do you live in Abuja, Years of experience 2 to 10, CV upload as PDF). Both use the formType
   `apply-restaurant-maitama`; each role is saved on its own tab (**Pastry Chef (Assistant)**,
-  **Chef** and **Sous Chef**) in the same Sheet. The script only accepts those three role names plus Bartender (see below).
+  **Chef** and **Sous Chef**) in the same Sheet. The script only accepts those three role names plus Bartender and Real Estate Sales Executive (see below).
   (The Chef page used to be the Wuse 2 hotel role with the plain `apply` form; entries from that
   period are on the original applications tab.)
 - `/apply/social-media-manager/` — the **Social Media Manager (Kado Estate)** application, 9 questions (Full Name,
@@ -37,6 +37,7 @@ sheet used by the other forms on the site. It powers:
   Both use formType `apply-wellness-wuse2`; entries are saved on their own tabs named **Operations Manager**
   and **Customer Service**.
 - `/apply/bartender/` — the **Bartender (Wuse 2, Abuja)** role for a client (added 31 Dec 2026), same 9 questions as the restaurant roles but its own years-of-bartending options (Less than 1, 1 to 2, 3 to 5, More than 5) and no Graduation Class. It shares `apply-restaurant-maitama-form.js` and formType `apply-restaurant-maitama`; entries go to its own tab **Bartender**.
+- `/apply/real-estate-sales-executive/` — the **Real Estate Sales Executive (Kado Estate, Abuja)** role for a client (added 1 Jan 2027), same 9 questions as the restaurant roles but its own years-of-real-estate-sales options (Less than 1, 1, 2, 3, More than 3) and no Graduation Class. It shares `apply-restaurant-maitama-form.js` and formType `apply-restaurant-maitama`; entries go to its own tab **Real Estate Sales Executive**. (A separate, older role, Real Estate Sales Manager, uses its own form.)
 - `/apply/accountant-kado-estate/` — the **Accountant (Kado Estate, Abuja)** role for a client (added 31 Dec 2026), same questions as the Gwarimpa Accountant (name, gender, age, phone, email, resume immediately, lives in Abuja, ICAN certified Yes/No, years of accounting experience Less than 2 / 2 to 3 / 4 to 5 / More than 5, Graduation Class, CV PDF). It shares `apply-accountant-form.js` and formType `apply-accountant`; entries go to its own tab **Accountant (Kado Estate)**.
 - `/apply/office-manager/` — the **Office Manager (Wuse 2, Abuja)** role for a client (added 31 Dec 2026), the same
   questions as the two roles above plus Graduation Class, but its own years-of-experience options (Less than 2,
@@ -487,14 +488,14 @@ function handleApplySalesAssistant(data) {
   ).setMimeType(ContentService.MimeType.JSON);
 }
 
-/* ===================== MAITAMA RESTAURANT ROLES (PASTRY CHEF ASSISTANT, CHEF, SOUS CHEF) AND WUSE 2 BARTENDER ===================== */
+/* ===================== MAITAMA RESTAURANT ROLES (PASTRY CHEF ASSISTANT, CHEF, SOUS CHEF), WUSE 2 BARTENDER AND KADO ESTATE REAL ESTATE SALES EXECUTIVE ===================== */
 
 // All these roles ask the same questions, so one handler serves them all. Each role
-// gets its own tab in this spreadsheet ("Pastry Chef (Assistant)", "Chef", "Sous Chef" and "Bartender"),
+// gets its own tab in this spreadsheet ("Pastry Chef (Assistant)", "Chef", "Sous Chef", "Bartender" and "Real Estate Sales Executive"),
 // created automatically with its header row on the first application.
 // Only the role names below are accepted, so nobody can create stray tabs.
 // CV is PDF only, saved in the same Drive folder as the other CVs.
-var RESTAURANT_ROLES = ['Pastry Chef (Assistant)', 'Chef', 'Sous Chef', 'Bartender'];
+var RESTAURANT_ROLES = ['Pastry Chef (Assistant)', 'Chef', 'Sous Chef', 'Bartender', 'Real Estate Sales Executive'];
 var RESTAURANT_HEADERS = [
   'Timestamp', 'Role', 'Full Name', 'Gender', 'Age (as at 31 Oct 2026)',
   'Phone Number', 'Email', 'Can Resume Immediately', 'Lives in Abuja',
