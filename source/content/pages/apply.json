@@ -40,6 +40,16 @@
       "type": "job-cards",
       "jobs": [
         {
+          "title": "Real Estate Sales Executive",
+          "location": "Kado Estate, Abuja",
+          "salary": "₦150,000/month",
+          "href": "/apply/real-estate-sales-executive/",
+          "active": true,
+          "icon": "fa-house-user",
+          "image": "/images/jobs/real-estate-sales-executive.jpg",
+          "image_alt": "Smiling woman in an orange hijab beside the Traction Outsourcing logo and an Apply Now button, for the Real Estate Sales Executive job"
+        },
+        {
           "title": "Bartender",
           "location": "Wuse 2, Abuja",
           "salary": "₦300,000/month",

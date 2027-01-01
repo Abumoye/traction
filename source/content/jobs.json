@@ -1063,6 +1063,40 @@
       "benefits": [
         "Other statutory benefits."
       ]
+    },
+    {
+      "id": "real-estate-sales-executive",
+      "status": "open",
+      "title": "Real Estate Sales Executive",
+      "url": "/apply/real-estate-sales-executive/",
+      "locality": "Kado Estate",
+      "region": "FCT",
+      "datePosted": "2027-01-01",
+      "employmentType": "FULL_TIME",
+      "industry": "Real Estate",
+      "experienceMonths": 12,
+      "salary": {
+        "value": 150000,
+        "currency": "NGN",
+        "unit": "MONTH"
+      },
+      "summary": "We are hiring a Real Estate Sales Executive for a client of Traction Outsourcing in Kado Estate, Abuja. This is a full-time, onsite role.",
+      "responsibilities": [
+        "Find and follow up on leads for properties, land and estate units.",
+        "Present properties to clients, arrange site visits and answer their questions.",
+        "Negotiate and close sales, and keep clients updated until payment is complete.",
+        "Keep accurate records of leads, enquiries and sales, and report to the sales manager."
+      ],
+      "qualifications": [
+        "1 to 3 years' experience in real estate sales or a similar sales role",
+        "Good communication and negotiation skills",
+        "Presentable, self-driven and able to meet sales targets",
+        "Able to commute to Kado Estate, Abuja and resume immediately",
+        "CV Required (PDF)"
+      ],
+      "benefits": [
+        "Other statutory benefits."
+      ]
     }
   ]
 }
