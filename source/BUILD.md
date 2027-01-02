@@ -256,3 +256,14 @@ the `<script>` line in `flex.html`, delete the old file, and test one real downl
 ## "Careers (N)" in the main menu
 
 `templates/partials/nav.html` has a Careers link to `/apply/` after Articles. The number is the count of open roles (`status` open in `content/jobs.json`), set once per build as the template variable `open_job_count` in `main()` of `build.py`; the nightly rebuild keeps it current, and a role set to closed drops out of the count. It appears on every page that uses the main menu. The Traction Properties pages (`nav-properties.html`) have their own short menu and do not show it. With 7 items the menu no longer fits beside the logo below about 1215px, so the hamburger menu now starts at 1220px (`@media (max-width: 1220px)` in `style.css` and the matching number in `static/js/nav.js`; keep the two in step if items are added).
+
+## YouTube video (Book a Call page)
+
+`/book-a-call/` has a section of type `youtube-strip` (`content/pages/book-a-call.json`). At build time `build.py` (`fetch_youtube_videos`) reads the channel's public video feed, `https://www.youtube.com/feeds/videos.xml?channel_id=UC-kY1EuriOW4wsRINMwWL2Q` (channel https://www.youtube.com/@tractionoutsourcing), and embeds the newest video in a player with its title, date and a "Watch on YouTube" link. The page also gets `VideoObject` markup for the video shown.
+
+Options on the section: `count` (videos shown, now 1; with more than 1 a row of thumbnails appears under the player and `/js/yt-strip.js` must be added to the page's `scripts` so clicking a thumbnail plays it in the player), `heading` and `sub` (optional text above the player, now none), `buttons` (`false` hides the Subscribe and Visit-channel buttons; shown by default), `hide_ids` (video ids to leave out).
+
+- A new upload appears on the next build: the nightly build (00:10 Nigerian time), any push that touches `source/**`, or run the workflow by hand (Actions > Build site from source and publish > Run workflow).
+- If YouTube cannot be reached during a build, the build keeps the video stored in the published page (it reads the `yt-videos-data` block in the repo-root `book-a-call/index.html`). If there is none the section is empty. A failed feed never fails the build.
+- Tests: `YT_FEED_FILE=/path/to/feed.xml python3 build.py` reads a local copy of the feed; `YT_FEED_OFF=1` skips the network.
+- The channel is also in the schema.org `sameAs` of the homepage business entity and of every article publisher (`SITE_SOCIAL_PROFILES`), in the footer, and in `llms.txt`.
