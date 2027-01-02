@@ -25,6 +25,7 @@ import json
 import os
 import re
 import shutil
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
@@ -65,6 +66,9 @@ SITE_SOCIAL_PROFILES = [
 YOUTUBE_CHANNEL_ID = "UC-kY1EuriOW4wsRINMwWL2Q"
 YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@tractionoutsourcing"
 YOUTUBE_FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + YOUTUBE_CHANNEL_ID
+# YouTube keeps an automatic playlist of a channel's long videos only (no Shorts, no
+# live streams): the channel id with "UC" replaced by "UULF".
+YOUTUBE_LONG_FEED_URL = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF" + YOUTUBE_CHANNEL_ID[2:]
 
 # Top-level URL segments that get a named breadcrumb crumb pointing at a
 # real page. Segments not listed here (e.g. "brands", which has no /brands/
@@ -583,8 +587,10 @@ def _yt_parse_feed(xml_text):
         if not _YT_ID.match(vid) or not title or not re.match(r"^\d{4}-\d{2}-\d{2}", published):
             continue
         desc = e.findtext("m:group/m:description", "", ns) or ""
+        links = " ".join(l.get("href", "") for l in e.findall("a:link", ns))
         videos.append({"id": vid, "title": title, "published": published[:10],
-                       "uploaded": published, "description": _yt_clean(desc, 300)})
+                       "uploaded": published, "description": _yt_clean(desc, 300),
+                       "short_link": "/shorts/" in links})
     videos.sort(key=lambda v: v["uploaded"], reverse=True)
     return videos
 
@@ -603,33 +609,93 @@ def _yt_previous_videos():
     return []
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def _yt_read_feed(url):
+    """Download and parse one feed (3 tries). Returns [] if it cannot be read."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (tolnigeria.com site build)"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return _yt_parse_feed(r.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001 - any failure falls back
+            print(f"  YouTube feed attempt {attempt + 1} failed: {exc}")
+    return []
+
+
+def _yt_is_long_form(vid):
+    """True = normal video, False = Short, None = could not tell. YouTube serves a
+    Short at /shorts/<id> (HTTP 200) and sends any other video on to /watch."""
+    if os.environ.get("YT_FEED_FILE") or os.environ.get("YT_FEED_OFF"):
+        try:  # tests: YT_PROBE_FILE = {"<id>": "short" | "long"}
+            kind = json.loads(Path(os.environ["YT_PROBE_FILE"]).read_text(encoding="utf-8")).get(vid)
+            return None if kind is None else kind == "long"
+        except (KeyError, OSError, ValueError):
+            return None
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(f"https://www.youtube.com/shorts/{vid}",
+                                 headers={"User-Agent": "Mozilla/5.0 (tolnigeria.com site build)"})
+    try:
+        with opener.open(req, timeout=20) as r:
+            return False if r.status == 200 else None
+    except urllib.error.HTTPError as e:
+        if 300 <= e.code < 400 and "/watch" in (e.headers.get("Location") or ""):
+            return True
+        return None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def fetch_youtube_videos():
-    """Newest-first list of the channel's public videos (id, title, date,
-    description). Read from the channel's public Atom feed at build time; a
-    failure is never fatal. YT_FEED_FILE=<path> reads a local file instead (tests);
-    YT_FEED_OFF=1 skips the network."""
+    """Newest-first list of the channel's normal (long-form) public videos: id,
+    title, date, description. YouTube Shorts are left out. Read from the channel's
+    public Atom feeds at build time; a failure is never fatal.
+    How Shorts are kept out: (1) videos in YouTube's "long videos only" playlist feed
+    count as normal; (2) a video in the channel feed but not in that list yet (a brand
+    new upload) is asked about at youtube.com/shorts/<id>; (3) anything we cannot tell
+    is left out. YT_FEED_FILE / YT_LONG_FEED_FILE / YT_PROBE_FILE read local files
+    (tests); YT_FEED_OFF=1 skips the network."""
     if "v" in _YT_CACHE:
         return _YT_CACHE["v"]
-    videos = []
+    main, long_feed = [], []
     try:
         if os.environ.get("YT_FEED_FILE"):
-            videos = _yt_parse_feed(Path(os.environ["YT_FEED_FILE"]).read_text(encoding="utf-8"))
+            main = _yt_parse_feed(Path(os.environ["YT_FEED_FILE"]).read_text(encoding="utf-8"))
+            if os.environ.get("YT_LONG_FEED_FILE"):
+                long_feed = _yt_parse_feed(Path(os.environ["YT_LONG_FEED_FILE"]).read_text(encoding="utf-8"))
         elif not os.environ.get("YT_FEED_OFF"):
-            req = urllib.request.Request(YOUTUBE_FEED_URL, headers={"User-Agent": "Mozilla/5.0 (tolnigeria.com site build)"})
-            for attempt in range(3):
-                try:
-                    with urllib.request.urlopen(req, timeout=20) as r:
-                        videos = _yt_parse_feed(r.read().decode("utf-8"))
-                    break
-                except Exception as exc:  # noqa: BLE001 - any failure falls back to the last list
-                    print(f"  YouTube feed attempt {attempt + 1} failed: {exc}")
+            main = _yt_read_feed(YOUTUBE_FEED_URL)
+            long_feed = _yt_read_feed(YOUTUBE_LONG_FEED_URL)
     except Exception as exc:  # noqa: BLE001
         print(f"  YouTube feed unreadable: {exc}")
+    long_ids = {v["id"] for v in long_feed}
+    videos, shorts, unknown = [], 0, 0
+    for v in main:
+        if v["id"] in long_ids:
+            videos.append(v)
+        elif v.get("short_link"):
+            shorts += 1
+        else:
+            kind = _yt_is_long_form(v["id"])
+            if kind:
+                videos.append(v)
+            elif kind is False:
+                shorts += 1
+            else:
+                unknown += 1
+    have = {v["id"] for v in videos}
+    videos += [v for v in long_feed if v["id"] not in have]  # main feed unreadable
+    videos.sort(key=lambda v: v["uploaded"], reverse=True)
+    for v in videos:
+        v.pop("short_link", None)
     if videos:
-        print(f"  YouTube: {len(videos)} videos from the channel feed")
+        print(f"  YouTube: {len(videos)} long videos ({shorts} Shorts left out, {unknown} could not be checked and were left out)")
     else:
         videos = _yt_previous_videos()
-        print(f"  YouTube: feed gave nothing, kept {len(videos)} videos from the last published page")
+        print(f"  YouTube: feed gave nothing usable, kept {len(videos)} videos from the last published page")
     _YT_CACHE["v"] = videos
     return videos
 
