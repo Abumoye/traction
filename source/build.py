@@ -25,6 +25,8 @@ import json
 import os
 import re
 import shutil
+import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from xml.sax.saxutils import escape as xml_escape
@@ -56,7 +58,13 @@ SITE_ADDRESS = {
 SITE_SOCIAL_PROFILES = [
     "https://www.instagram.com/tractionoutsourcing",
     "https://www.tiktok.com/@tractionoutsourcing",
+    "https://www.youtube.com/@tractionoutsourcing",
 ]
+# The company YouTube channel. The video strip on /book-a-call/ reads the channel's
+# public video feed at build time (see fetch_youtube_videos).
+YOUTUBE_CHANNEL_ID = "UC-kY1EuriOW4wsRINMwWL2Q"
+YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@tractionoutsourcing"
+YOUTUBE_FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + YOUTUBE_CHANNEL_ID
 
 # Top-level URL segments that get a named breadcrumb crumb pointing at a
 # real page. Segments not listed here (e.g. "brands", which has no /brands/
@@ -551,6 +559,111 @@ def mark_careers_cards(data, all_jobs):
         cards = sec.get("jobs", [])
         cards.sort(key=lambda c: rank(c)[1], reverse=True)
         cards.sort(key=lambda c: rank(c)[0])
+
+
+_YT_CACHE = {}
+_YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+_YT_DATA = re.compile(r'<script type="application/json" id="yt-videos-data">(.*?)</script>', re.S)
+
+
+def _yt_clean(text, limit):
+    """Plain text safe to print anywhere (page text and JSON-LD)."""
+    text = re.sub(r"\s+", " ", (text or "")).strip().replace("<", "").replace(">", "")
+    return text[:limit].strip()
+
+
+def _yt_parse_feed(xml_text):
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "m": "http://search.yahoo.com/mrss/"}
+    videos = []
+    for e in ET.fromstring(xml_text).findall("a:entry", ns):
+        vid = (e.findtext("yt:videoId", "", ns) or "").strip()
+        title = _yt_clean(e.findtext("a:title", "", ns), 200)
+        published = (e.findtext("a:published", "", ns) or "").strip()
+        if not _YT_ID.match(vid) or not title or not re.match(r"^\d{4}-\d{2}-\d{2}", published):
+            continue
+        desc = e.findtext("m:group/m:description", "", ns) or ""
+        videos.append({"id": vid, "title": title, "published": published[:10],
+                       "uploaded": published, "description": _yt_clean(desc, 300)})
+    videos.sort(key=lambda v: v["uploaded"], reverse=True)
+    return videos
+
+
+def _yt_previous_videos():
+    """If YouTube cannot be reached during a build, keep the list that the last
+    published build put in the page (the repo root holds the published site), so
+    the strip never goes empty because of a network hiccup."""
+    for p in (ROOT.parent / "book-a-call" / "index.html",):
+        try:
+            m = _YT_DATA.search(p.read_text(encoding="utf-8"))
+            if m:
+                return [v for v in json.loads(m.group(1)) if _YT_ID.match(str(v.get("id", "")))]
+        except (OSError, ValueError):
+            pass
+    return []
+
+
+def fetch_youtube_videos():
+    """Newest-first list of the channel's public videos (id, title, date,
+    description). Read from the channel's public Atom feed at build time; a
+    failure is never fatal. YT_FEED_FILE=<path> reads a local file instead (tests);
+    YT_FEED_OFF=1 skips the network."""
+    if "v" in _YT_CACHE:
+        return _YT_CACHE["v"]
+    videos = []
+    try:
+        if os.environ.get("YT_FEED_FILE"):
+            videos = _yt_parse_feed(Path(os.environ["YT_FEED_FILE"]).read_text(encoding="utf-8"))
+        elif not os.environ.get("YT_FEED_OFF"):
+            req = urllib.request.Request(YOUTUBE_FEED_URL, headers={"User-Agent": "Mozilla/5.0 (tolnigeria.com site build)"})
+            for attempt in range(3):
+                try:
+                    with urllib.request.urlopen(req, timeout=20) as r:
+                        videos = _yt_parse_feed(r.read().decode("utf-8"))
+                    break
+                except Exception as exc:  # noqa: BLE001 - any failure falls back to the last list
+                    print(f"  YouTube feed attempt {attempt + 1} failed: {exc}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"  YouTube feed unreadable: {exc}")
+    if videos:
+        print(f"  YouTube: {len(videos)} videos from the channel feed")
+    else:
+        videos = _yt_previous_videos()
+        print(f"  YouTube: feed gave nothing, kept {len(videos)} videos from the last published page")
+    _YT_CACHE["v"] = videos
+    return videos
+
+
+def fill_youtube_strip(data, schema):
+    """A section of type "youtube-strip" shows the channel's newest video in a
+    player plus a row of the next ones, and VideoObject markup for each. "count" = how
+    many videos in total (default 6); "hide_ids" = video ids to leave out."""
+    for sec in data.get("sections", []):
+        if sec.get("type") != "youtube-strip":
+            continue
+        hide = set(sec.get("hide_ids", []))
+        videos = [v for v in fetch_youtube_videos() if v["id"] not in hide][: sec.get("count", 6)]
+        for v in videos:
+            d = date.fromisoformat(v["published"])
+            v["date_text"] = format_long_date(d)
+        sec["videos"] = videos
+        sec["channel_url"] = YOUTUBE_CHANNEL_URL
+        sec["subscribe_url"] = YOUTUBE_CHANNEL_URL + "?sub_confirmation=1"
+        sec["videos_json"] = json.dumps(
+            [{k: v[k] for k in ("id", "title", "published", "uploaded", "description")} for v in videos],
+            ensure_ascii=False).replace("</", "<\\/")
+        for v in videos:
+            schema.append({
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                "name": v["title"],
+                "description": v["description"] or v["title"],
+                "thumbnailUrl": [f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"],
+                "uploadDate": v["uploaded"],
+                "embedUrl": f"https://www.youtube.com/embed/{v['id']}",
+                "url": f"https://www.youtube.com/watch?v={v['id']}",
+                "publisher": build_organization_schema(),
+            })
 
 
 def fill_home_insights(data):
@@ -1089,6 +1202,7 @@ def render_page(data, label):
     mark_event_cards(data)
     if route["url"] == "/":
         fill_home_insights(data)
+    fill_youtube_strip(data, schema)
 
     tpl = env.get_template(route["template"])
     html = tpl.render(path=route["url"], schema=schema, **data)

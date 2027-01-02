@@ -52,6 +52,11 @@
       ]
     },
     {
+      "type": "youtube-strip",
+      "count": 1,
+      "buttons": false
+    },
+    {
       "type": "banner",
       "text": "Need Urgent response? Call us directly 24/7 at",
       "link_text": "0707 870 7777",

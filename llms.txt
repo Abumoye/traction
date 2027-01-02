@@ -4,6 +4,7 @@
 Home page: https://tolnigeria.com/ . Every public page of the site is listed below and in https://tolnigeria.com/sitemap.xml (complete list of pages). Open jobs are also available as data at https://tolnigeria.com/jobs.json and https://tolnigeria.com/jobs.xml; articles as an RSS feed at https://tolnigeria.com/feed.xml.
 
 ## About
+Official profiles: YouTube https://www.youtube.com/@tractionoutsourcing , Instagram https://www.instagram.com/tractionoutsourcing , TikTok https://www.tiktok.com/@tractionoutsourcing .
 Traction Outsourcing Limited helps Nigerian businesses fix structure, leadership, and staffing problems through HR outsourcing, corporate restructuring, staff recruitment, and executive advisory work. Its real estate arm, Traction Properties and Managers, manages property for owners and helps buyers find verified homes and land (see the Traction Properties section below). Founded by Prince Elijah Abumoye.
 
 ## Books & Resources
@@ -180,7 +181,7 @@ Every article on tolnigeria.com, newest first. Full list also at https://tolnige
 
 ## Other
 - [Articles & Insights](https://tolnigeria.com/articles/): Articles on HR, leadership, business structure, and outsourcing in Nigeria.
-- [Book a Call](https://tolnigeria.com/book-a-call/): Book a free clarity call with the Traction Outsourcing team.
+- [Book a Call](https://tolnigeria.com/book-a-call/): Book a free clarity call with the Traction Outsourcing team. The page also shows our newest YouTube videos.
 - [Privacy Policy](https://tolnigeria.com/privacy-policy/): How Traction Outsourcing Limited collects, uses and protects information submitted through tolnigeria.com.
 
 ## Contact
